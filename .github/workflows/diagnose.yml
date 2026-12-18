@@ -1,0 +1,12 @@
+name: Diagnose data sources
+on: workflow_dispatch
+jobs:
+  diagnose:
+    runs-on: self-hosted
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv .venv && . .venv/bin/activate
+          pip install -q requests
+          python tools/diagnose.py
