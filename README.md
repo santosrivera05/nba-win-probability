@@ -1,0 +1,42 @@
+# Tipline: daily NBA win probabilities
+
+A static site that lists today's NBA games with the home/away win probability from Santos's RAPTOR + Elo
+logistic model, next to the no-vig probability at DraftKings, FanDuel, BetMGM and Caesars, plus a
+season-to-date player RAPTOR table.
+
+## How it updates
+`.github/workflows/update.yml` runs `python -m updater.main` three times a day (8:00 AM, 4:30 PM, 6:30 PM ET),
+commits the new data and redeploys the site to GitHub Pages.
+
+Each run:
+1. Pulls the schedule, team game log and new box scores (stats.nba.com / cdn.nba.com). Box scores are cached in `data/cache/`.
+2. Pulls season totals: NBA advanced (possessions), hustle (charges, contests, defensive box outs), opponent shooting
+   by zone while each player is on court, and Basketball-Reference per-100 and advanced (ORtg, DRtg, DWS, DBPM, BPM).
+3. Computes each player's offensive and defensive RAPTOR with the formulas in `updater/config.py`
+   (`adj_fg_pct` = opponent makes by zone x 0.5 / league zone FG%, over opponent attempts; DWS scaled to an 82-game pace),
+   re-centres each half to a minutes-weighted mean of 0, then shrinks toward last season's shrunk rating
+   (k = 980 offense, 1450 defense; new players toward the 25th percentile).
+4. Runs Elo (K 20, home advantage 60, no margin multiplier) from the end of 2025-26, regressed 25% to 1500.
+5. Projects lineups: last game's starters minus players ESPN lists as Out (next-most-used player fills in); bench =
+   non-starters with 5+ minutes in 3 of the last 5 games.
+6. Builds the 14 model features (home - away) and the win probability; fetches h2h odds from The Odds API and removes the vig.
+7. Writes `site/data/today.json` and `site/data/ratings.json`, and appends `data/predictions.csv` and `data/ratings_daily.csv`.
+
+If a source fails, the last cached copy is used and a warning is written into `today.json`.
+
+## Setup
+- Repository secret `ODDS_API_KEY` (Settings > Secrets and variables > Actions).
+- Settings > Pages > Source: GitHub Actions.
+- Run it by hand from Actions > Daily update > Run workflow.
+
+## Run locally
+```
+pip install -r requirements.txt
+ODDS_API_KEY=... python -m updater.main            # or --date 2026-12-25
+python -m http.server -d site 8000                  # open http://localhost:8000
+```
+
+## Files
+- `seeds/elo_end_2025-26.json`: team Elo after the 2025-26 playoffs (from game_winner/tlogs.txt).
+- `seeds/prior_ratings_2026.csv`: 2025-26 shrunk off/def RAPTOR by NBA player id (from raptor_shrunk.csv + match.csv).
+- `updater/config.py`: model coefficients, RAPTOR formulas, shrinkage and lineup settings.

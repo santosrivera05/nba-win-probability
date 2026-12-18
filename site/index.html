@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipline · NBA win probabilities</title>
+<meta name="description" content="Today's NBA games with win probabilities from a RAPTOR-based model, next to the no-vig line at DraftKings, FanDuel, BetMGM and Caesars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11.5' fill='%23fff4cc' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M13 1.5v23M1.5 13h23' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M13 13 L13 1.5 A11.5 11.5 0 0 1 24.1 16 Z' fill='%2315803d'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="#games" aria-label="Tipline, today's games">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 1.5v23M1.5 13h23" stroke="currentColor" stroke-width="2"/><path d="M13 13 L13 1.5 A11.5 11.5 0 0 1 24.1 16 Z" fill="#15803d"/></svg>
+      Tipline
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#games" data-tab="games">Today<span class="long">'s games</span></a>
+      <a href="#ratings" data-tab="ratings"><span class="long">Player ratings</span><span class="short">Ratings</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="view-games" class="view" aria-labelledby="games-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" id="updated">Loading today's games…</p>
+          <h1 id="games-title" class="display">Today</h1>
+        </div>
+        <div class="books" role="radiogroup" aria-label="Compare with sportsbook" id="books"></div>
+      </div>
+      <div id="games" class="games" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="view-ratings" class="view" aria-labelledby="ratings-title" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" id="r-updated">Season to date</p>
+          <h1 id="ratings-title" class="display">Player RAPTOR ratings</h1>
+        </div>
+        <div class="filters">
+          <label class="field"><span>Search</span><input id="q" type="search" placeholder="Player" autocomplete="off"></label>
+          <label class="field"><span>Team</span><select id="team"><option value="">All teams</option></select></label>
+          <label class="field"><span>Min. minutes</span><select id="minmin"><option value="0">Any</option><option value="100">100</option><option value="250" selected>250</option><option value="500">500</option></select></label>
+        </div>
+      </div>
+      <p class="note">Total = shrunk offense + shrunk defense, points per 100 possessions above an average player. Each half blends this season's estimate with last season's rating, weighted by minutes (half weight at 980 minutes on offense, 1,450 on defense).</p>
+      <div class="table-box"><table id="rtable"><thead></thead><tbody></tbody></table></div>
+      <p id="r-count" class="note"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2 class="foot-h">How the number is made</h2>
+        <ol class="steps">
+          <li>Box scores, hustle stats and on-court opponent shooting are pulled every morning and before tip-off.</li>
+          <li>Each player's offensive and defensive RAPTOR is estimated from them, then shrunk toward last season by minutes played.</li>
+          <li>Projected starters and bench come from each team's last games, minus players ruled out.</li>
+          <li>Starter and bench rating spreads, rest and team Elo go into a logistic model for the home team's chance to win.</li>
+        </ol>
+      </div>
+      <div>
+        <h2 class="foot-h">This season</h2>
+        <p id="record" class="record">No finished games logged yet.</p>
+        <p class="fine">Book probabilities have the bookmaker's margin removed so both sides add up to 100%. Odds from The Odds API. Stats from NBA.com and Basketball-Reference. Not betting advice.</p>
+      </div>
+    </div>
+    <p class="brand-foot" aria-hidden="true">Tipline</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
