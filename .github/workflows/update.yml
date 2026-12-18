@@ -1,5 +1,7 @@
 name: Daily update
 
+# NBA.com blocks GitHub's own servers, so the data step runs on a self-hosted runner
+# (Santos's computer). Publishing to GitHub Pages runs on GitHub's servers.
 on:
   schedule:
     # times are UTC: 8:00 AM, 4:30 PM and 6:30 PM US Eastern (standard time)
@@ -23,32 +25,42 @@ concurrency:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
+      - name: Python environment
+        run: |
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install -q -r requirements.txt
       - name: Rebuild ratings, Elo and today's probabilities
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          PRICE_DATE: ${{ github.event.inputs.date }}
         run: |
-          if [ -n "${{ github.event.inputs.date }}" ]; then
-            python -m updater.main --date "${{ github.event.inputs.date }}"
-          else
-            python -m updater.main
-          fi
+          . .venv/bin/activate
+          if [ -n "$PRICE_DATE" ]; then python -m updater.main --date "$PRICE_DATE"; else python -m updater.main; fi
       - name: Save data
         run: |
           git config user.name "tipline-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data site/data
           git diff --cached --quiet || git commit -m "Data update $(TZ=America/New_York date +'%Y-%m-%d %H:%M')"
-          git push
+          git pull --rebase -q && git push
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v4
