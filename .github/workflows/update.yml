@@ -40,7 +40,9 @@ jobs:
           PRICE_DATE: ${{ github.event.inputs.date }}
         run: |
           . .venv/bin/activate
-          if [ -n "$PRICE_DATE" ]; then python -m updater.main --date "$PRICE_DATE"; else python -m updater.main; fi
+          # keep a Mac from idle-sleeping mid-run (no-op elsewhere)
+          KEEP=""; command -v caffeinate >/dev/null && KEEP="caffeinate -i"
+          if [ -n "$PRICE_DATE" ]; then $KEEP python -m updater.main --date "$PRICE_DATE"; else $KEEP python -m updater.main; fi
       - name: Save data
         run: |
           git config user.name "tipline-bot"
