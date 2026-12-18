@@ -1,6 +1,7 @@
 """Settings for the daily updater. Everything the model depends on lives here."""
 SEASON = "2026-27"          # NBA season string
 SEASON_END = 2027           # RAPTOR season label (2026-27 -> 2027)
+SEASON_START = "2026-10-01" # first date scanned for results (preseason games are filtered out)
 BBREF_YEAR = 2027           # basketball-reference season year
 PRIOR_FILE = "seeds/prior_ratings_2026.csv"   # last season's shrunk RAPTOR by NBA player id
 ELO_SEED = "seeds/elo_end_2025-26.json"        # team Elo after the 2025-26 playoffs

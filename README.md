@@ -13,9 +13,9 @@ and awake at the scheduled times; a missed run just means the site shows the las
 commits the new data and redeploys the site to GitHub Pages.
 
 Each run:
-1. Pulls the schedule, team game log and new box scores (stats.nba.com / cdn.nba.com). Box scores are cached in `data/cache/`.
-2. Pulls season totals: NBA advanced (possessions), hustle (charges, contests, defensive box outs), opponent shooting
-   by zone while each player is on court, and Basketball-Reference per-100 and advanced (ORtg, DRtg, DWS, DBPM, BPM).
+1. Pulls the schedule, scores and new box scores from ESPN (cached in `data/cache/`).
+2. Pulls season totals: Basketball-Reference per-100, totals (for possessions) and advanced; NBA.com hustle (charges, contests, defensive box outs), opponent shooting
+   by zone while each player is on court (the only two NBA.com requests; if refused, the last copy or league averages are used).
 3. Computes each player's offensive and defensive RAPTOR with the formulas in `updater/config.py`
    (`adj_fg_pct` = opponent makes by zone x 0.5 / league zone FG%, over opponent attempts; DWS scaled to an 82-game pace),
    re-centres each half to a minutes-weighted mean of 0, then shrinks toward last season's shrunk rating

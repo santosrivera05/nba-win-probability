@@ -19,64 +19,77 @@ def _pick(df, *names):
     return pd.Series(np.nan, index=df.index)
 
 
-def build_inputs(adv, hustle, zones, per_poss, advanced_bb, team_games):
-    """One row per NBA player id with every formula input.
+def build_inputs(per_poss, advanced_bb, totals_bb, hustle, zones, team_games):
+    """One row per player (keyed by normalised name) with every formula input.
 
-    adv: stats.nba.com advanced totals (PLAYER_ID, PLAYER_NAME, TEAM_ID, TEAM_ABBREVIATION, GP, MIN, POSS)
-    hustle: stats.nba.com hustle totals; zones: opponent FGM/FGA by zone while on court
-    per_poss / advanced_bb: basketball-reference per-100 and advanced tables
-    team_games: {team_id: games played so far}
+    per_poss / advanced_bb / totals_bb: Basketball-Reference season tables
+    hustle, zones: stats.nba.com hustle totals and opponent FGM/FGA by zone while on court (may be None)
+    team_games: {tricode: games played so far}
     """
-    p = adv[["PLAYER_ID", "PLAYER_NAME", "TEAM_ID", "TEAM_ABBREVIATION", "GP", "MIN", "POSS"]].copy()
-    p.columns = ["pid", "name", "team_id", "team", "gp", "min", "poss"]
-    p[["min", "poss", "gp"]] = p[["min", "poss", "gp"]].apply(_num)
+    from .teams import from_bbref
+    pp = per_poss.copy()
+    pp["key"] = pp.player.map(norm)
+    tot = totals_bb.copy()
+    tot["key"] = tot.player.map(norm)
+    ad = advanced_bb.copy()
+    ad["key"] = ad.player.map(norm)
 
-    h = hustle.rename(columns=str.upper)
-    h = pd.DataFrame({"pid": h["PLAYER_ID"], "charges_tot": _pick(h, "CHARGES_DRAWN"),
-                      "contested_tot": _pick(h, "CONTESTED_SHOTS"), "dbox_tot": _pick(h, "DEF_BOXOUTS")})
-    p = p.merge(h, on="pid", how="left")
+    fga, fg, fg3, fg3a = (_pick(pp, "fga_per_poss"), _pick(pp, "fg_per_poss"), _pick(pp, "fg3_per_poss"),
+                          _pick(pp, "fg3a_per_poss"))
+    p = pd.DataFrame({"key": pp.key, "name": pp.player, "team": pp.current_team.map(from_bbref),
+                      "gp": _pick(pp, "games", "g"), "min": _pick(pp, "mp"),
+                      "2pa": _pick(pp, "fg2a_per_poss").fillna(fga - fg3a), "3pa": fg3a,
+                      "efg": (fg + 0.5 * fg3) / fga.where(fga > 0),
+                      "tov": _pick(pp, "tov_per_poss"), "pts100": _pick(pp, "pts_per_poss"), "pts": _pick(pp, "pts_per_poss"),
+                      "fta": _pick(pp, "fta_per_poss"), "orb": _pick(pp, "orb_per_poss"),
+                      "ast": _pick(pp, "ast_per_poss"), "drb": _pick(pp, "drb_per_poss"),
+                      "stl": _pick(pp, "stl_per_poss"),
+                      "ortg": _pick(pp, "off_rtg", "ortg"), "drtg": _pick(pp, "def_rtg", "drtg")}).drop_duplicates("key")
+    p = p.merge(pd.DataFrame({"key": ad.key, "dws": _pick(ad, "dws"), "dbpm": _pick(ad, "dbpm"),
+                              "bpm": _pick(ad, "bpm")}).drop_duplicates("key"), on="key", how="left")
+    p = p.merge(pd.DataFrame({"key": tot.key, "pts_tot": _pick(tot, "pts"), "min_tot": _pick(tot, "mp")})
+                .drop_duplicates("key"), on="key", how="left")
+    p["min"] = p["min"].fillna(p.min_tot)
+    # possessions: season points / points per 100 possessions; fall back to minutes x league pace
+    p["poss"] = (100 * p.pts_tot / p.pts100.where(p.pts100 > 0)).fillna(p["min"] * 2.07)
+
+    if hustle is not None and len(hustle):
+        h = hustle.rename(columns=str.upper)
+        h = pd.DataFrame({"key": h["PLAYER_NAME"].map(norm), "charges_tot": _pick(h, "CHARGES_DRAWN"),
+                          "contested_tot": _pick(h, "CONTESTED_SHOTS"), "dbox_tot": _pick(h, "DEF_BOXOUTS")})
+        p = p.merge(h.drop_duplicates("key"), on="key", how="left")
+    else:
+        p[["charges_tot", "contested_tot", "dbox_tot"]] = np.nan
     per100 = 100 / p.poss.where(p.poss > 0)
     p["charges"] = p.charges_tot * per100
     p["contested"] = p.contested_tot * per100
     p["def_box_outs"] = p.dbox_tot * per100
 
     # adj_fg_pct: opponent makes in each zone weighted by 0.5 / league FG% in that zone, over opponent attempts
-    z = zones.copy()
-    num, den = 0, 0
-    for zn in ZONES:
-        fgm, fga = _num(z[zn + "|FGM"]).fillna(0), _num(z[zn + "|FGA"]).fillna(0)
-        lg = fgm.sum() / fga.sum() if fga.sum() else 0.5
-        num = num + fgm * (0.5 / lg)
-        den = den + fga
-    z["adj_fg_pct"] = (num / den.where(den > 0))
-    p = p.merge(z[["PLAYER_ID", "adj_fg_pct"]].rename(columns={"PLAYER_ID": "pid"}), on="pid", how="left")
-
-    # basketball-reference, joined on normalised name
-    bb = per_poss.copy()
-    bb["key"] = bb.player.map(norm)
-    fga, fg, fg3, fg3a = (_pick(bb, "fga_per_poss"), _pick(bb, "fg_per_poss"), _pick(bb, "fg3_per_poss"),
-                          _pick(bb, "fg3a_per_poss"))
-    bbx = pd.DataFrame({"key": bb.key,
-                        "2pa": _pick(bb, "fg2a_per_poss").fillna(fga - fg3a), "3pa": fg3a,
-                        "efg": (fg + 0.5 * fg3) / fga.where(fga > 0),
-                        "tov": _pick(bb, "tov_per_poss"), "pts": _pick(bb, "pts_per_poss"),
-                        "fta": _pick(bb, "fta_per_poss"), "orb": _pick(bb, "orb_per_poss"),
-                        "ast": _pick(bb, "ast_per_poss"), "drb": _pick(bb, "drb_per_poss"),
-                        "stl": _pick(bb, "stl_per_poss"),
-                        "ortg": _pick(bb, "off_rtg", "ortg"), "drtg": _pick(bb, "def_rtg", "drtg")})
-    ad = advanced_bb.copy()
-    ad["key"] = ad.player.map(norm)
-    adx = pd.DataFrame({"key": ad.key, "dws": _pick(ad, "dws"), "dbpm": _pick(ad, "dbpm"), "bpm": _pick(ad, "bpm")})
-    bbx = bbx.drop_duplicates("key").merge(adx.drop_duplicates("key"), on="key", how="outer")
-    p["key"] = p.name.map(norm)
-    p = p.merge(bbx, on="key", how="left")
+    if zones is not None and len(zones):
+        z = zones.copy()
+        num, den = 0, 0
+        for zn in ZONES:
+            zm, za = _num(z[zn + "|FGM"]).fillna(0), _num(z[zn + "|FGA"]).fillna(0)
+            lg = zm.sum() / za.sum() if za.sum() else 0.5
+            num = num + zm * (0.5 / lg)
+            den = den + za
+        z["adj_fg_pct"] = num / den.where(den > 0)
+        z["key"] = z.PLAYER_NAME.map(norm)
+        p = p.merge(z[["key", "adj_fg_pct"]].drop_duplicates("key"), on="key", how="left")
+    else:
+        p["adj_fg_pct"] = np.nan
 
     # dws is a season total: scale to a full-season pace
-    tg = p.team_id.map(team_games).astype(float)
+    tg = p.team.map(team_games).astype(float)
+    tg = tg.fillna(float(np.median(list(team_games.values()))) if team_games else np.nan)
     p["dws_raw"] = p.dws
     p["dws"] = p.dws * C.FULL_SEASON_GAMES / tg.where(tg > 0)
-    p["bbref_matched"] = p.bpm.notna()
     return p
+
+
+# Typical 2017-22 values (minutes-weighted), used only if a source has never returned data
+TYPICAL = {"charges": 0.11, "contested": 11.9, "def_box_outs": 3.0, "adj_fg_pct": 0.5}
 
 
 def raptor_estimates(p):
@@ -86,23 +99,24 @@ def raptor_estimates(p):
     for col in list(C.OFF)[1:] + list(C.DEF)[1:]:
         v = p[col]
         ok = v.notna() & (w > 0)
-        fill = np.average(v[ok], weights=w[ok]) if ok.any() else 0
+        fill = np.average(v[ok], weights=w[ok]) if ok.any() else TYPICAL.get(col, 0)
         p[col + "_filled"] = v.isna()
         p[col] = v.fillna(fill)
     p["off_raw"] = C.OFF["const"] + sum(C.OFF[k] * p[k] for k in list(C.OFF)[1:])
     p["def_raw"] = C.DEF["const"] + sum(C.DEF[k] * p[k] for k in list(C.DEF)[1:])
-    p[["off_raw", "def_raw"]] = p[["off_raw", "def_raw"]].clip(-15, 15)
-    # re-centre each half to a minutes-weighted league mean of 0 (raptor_shrinkage.R does this for estimated seasons)
+    # re-centre each half to a minutes-weighted league mean of 0 (raptor_shrinkage.R does this for estimated
+    # seasons), then cap tiny-sample outliers
     for side in ("off", "def"):
         m = np.average(p[side + "_raw"], weights=w) if w.sum() else 0
-        p[side + "_c"] = p[side + "_raw"] - m
+        p[side + "_c"] = (p[side + "_raw"] - m).clip(-15, 15)
     return p
 
 
 def shrink(p, prior):
     """In-season shrinkage toward last season's shrunk rating (k 980 / 1450)."""
-    p = p.merge(prior[["pid", "off_shr", "def_shr"]].rename(columns={"off_shr": "prior_off", "def_shr": "prior_def"}),
-                on="pid", how="left")
+    pr = prior.assign(key=prior.name.map(norm)).drop_duplicates("key")
+    p = p.merge(pr[["key", "off_shr", "def_shr"]].rename(columns={"off_shr": "prior_off", "def_shr": "prior_def"}),
+                on="key", how="left")
     p["has_prior"] = p.prior_off.notna()
     p["prior_off"] = p.prior_off.fillna(C.NEW_PLAYER_PRIOR["off"])
     p["prior_def"] = p.prior_def.fillna(C.NEW_PLAYER_PRIOR["def"])
@@ -122,40 +136,27 @@ def _expected(r0, ropp, home):
     return round(1 / (1 + 10 ** (((ropp + C.ELO_HOME_ADV) - r0) / 400)), 2)
 
 
-def games_from_log(log):
-    """Team game log (two rows per game) -> one row per finished game."""
-    t = log.copy()
-    t["home"] = t.MATCHUP.str.contains(" vs. ")
-    h = t[t.home].set_index("GAME_ID")
-    a = t[~t.home].set_index("GAME_ID")
-    g = h[["GAME_DATE", "TEAM_ID", "TEAM_ABBREVIATION", "PTS"]].rename(
-        columns={"GAME_DATE": "date", "TEAM_ID": "home_id", "TEAM_ABBREVIATION": "home", "PTS": "home_pts"}).join(
-        a[["TEAM_ID", "TEAM_ABBREVIATION", "PTS"]].rename(
-            columns={"TEAM_ID": "away_id", "TEAM_ABBREVIATION": "away", "PTS": "away_pts"}), how="inner")
-    g = g.reset_index().rename(columns={"GAME_ID": "game_id"})
-    g["date"] = pd.to_datetime(g.date)
-    return g.sort_values(["date", "game_id"]).reset_index(drop=True)
-
-
 def run_elo(seed, games):
     """Start from last season's final Elo, regress 25% to 1500, then play this season's games."""
-    elo = {int(k): round((1 - C.ELO_REGRESS) * v + C.ELO_REGRESS * 1500, 2) for k, v in seed["elo"].items()}
+    from .teams import NBA_ID
+    tri = {v: k for k, v in NBA_ID.items()}
+    elo = {tri[int(k)]: round((1 - C.ELO_REGRESS) * v + C.ELO_REGRESS * 1500, 2) for k, v in seed["elo"].items()}
     hist = []
     for r in games.itertuples():
-        rh, ra = elo.setdefault(r.home_id, 1500.0), elo.setdefault(r.away_id, 1500.0)
+        rh, ra = elo.setdefault(r.home, 1500.0), elo.setdefault(r.away, 1500.0)
         wh = int(r.home_pts > r.away_pts)
-        elo[r.home_id] = round(rh + C.ELO_K * (wh - _expected(rh, ra, True)), 2)
-        elo[r.away_id] = round(ra + C.ELO_K * ((1 - wh) - _expected(ra, rh, False)), 2)
+        elo[r.home] = round(rh + C.ELO_K * (wh - _expected(rh, ra, True)), 2)
+        elo[r.away] = round(ra + C.ELO_K * ((1 - wh) - _expected(ra, rh, False)), 2)
         hist.append((r.game_id, rh, ra))
     return elo, hist
 
 
-def team_summary(games, team_id, elo):
-    g = games[(games.home_id == team_id) | (games.away_id == team_id)].sort_values("date")
-    won = np.where(g.home_id == team_id, g.home_pts > g.away_pts, g.away_pts > g.home_pts)
-    pf = np.where(g.home_id == team_id, g.home_pts, g.away_pts)
-    pa = np.where(g.home_id == team_id, g.away_pts, g.home_pts)
-    home = (g.home_id == team_id).values
+def team_summary(games, team, elo):
+    g = games[(games.home == team) | (games.away == team)].sort_values("date")
+    won = np.where(g.home == team, g.home_pts > g.away_pts, g.away_pts > g.home_pts)
+    pf = np.where(g.home == team, g.home_pts, g.away_pts)
+    pa = np.where(g.home == team, g.away_pts, g.home_pts)
+    home = (g.home == team).values
     streak = ""
     if len(won):
         last, n = won[-1], 0
@@ -171,33 +172,34 @@ def team_summary(games, team_id, elo):
             "away_rec": f"{int(won[~home].sum())}-{int((~won[~home]).sum())}",
             "ppg": round(float(pf.mean()), 1) if len(pf) else None,
             "oppg": round(float(pa.mean()), 1) if len(pa) else None,
-            "elo": round(elo.get(team_id, 1500.0), 1),
+            "elo": round(elo.get(team, 1500.0), 1),
             "last_date": g.date.iloc[-1].strftime("%Y-%m-%d") if len(g) else None}
 
 
 # ------------------------------------------------------------------ lineups
-def project_lineup(box_cache, team_id, out_pids):
+def project_lineup(box_cache, team, out_keys):
     """Starters = last game's starters minus players ruled out (replaced by the next-most-used player);
     bench = non-starters with >= 5 min in >= 3 of the team's last 5 games, minus players ruled out."""
-    games = [b for b in box_cache if b["H"]["team_id"] == team_id or b["A"]["team_id"] == team_id]
+    games = [b for b in box_cache if b["H"]["tri"] == team or b["A"]["tri"] == team]
     games.sort(key=lambda b: (b["date"], b["game_id"]))
     games = games[-C.BENCH_LOOKBACK:]
     if not games:
         return [], [], {}
-    sides = [b["H"] if b["H"]["team_id"] == team_id else b["A"] for b in games]
+    sides = [b["H"] if b["H"]["tri"] == team else b["A"] for b in games]
     info, mins, played = {}, {}, {}
     for s in sides:
-        for pid, name, starter, sec, pos in s["players"]:
-            info[pid] = {"name": name, "pos": pos or info.get(pid, {}).get("pos", "")}
-            mins[pid] = mins.get(pid, 0) + sec / 60
+        for name, starter, sec, pos in s["players"]:
+            k = norm(name)
+            info[k] = {"name": name, "pos": pos or info.get(k, {}).get("pos", "")}
+            mins[k] = mins.get(k, 0) + sec / 60
             if sec / 60 >= C.BENCH_MIN_MINUTES:
-                played[pid] = played.get(pid, 0) + 1
+                played[k] = played.get(k, 0) + 1
     last = sides[-1]
-    starters = [pid for pid, _, st, _, _ in last["players"] if st and pid not in out_pids]
-    pool = sorted([pid for pid in mins if pid not in starters and pid not in out_pids], key=lambda x: -mins[x])
+    starters = [norm(n) for n, st, _, _ in last["players"] if st and norm(n) not in out_keys]
+    pool = sorted([k for k in mins if k not in starters and k not in out_keys], key=lambda x: -mins[x])
     while len(starters) < 5 and pool:
         starters.append(pool.pop(0))
-    bench = [pid for pid in pool if played.get(pid, 0) >= C.BENCH_MIN_GAMES]
+    bench = [k for k in pool if played.get(k, 0) >= C.BENCH_MIN_GAMES]
     return starters, bench, info
 
 

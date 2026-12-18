@@ -88,7 +88,7 @@
     const mark = b ? `<span class="mark" style="left:calc(${(b.away * 100).toFixed(1)}% - 1px)" title="${esc(bookName)}"></span>` : '';
     const main = `
       <div>
-        <p class="meta num">${featured && b ? '<span class="tag">Biggest gap</span>' : ''}${esc(t)}${g.arena ? ' · ' + esc(g.arena) : ''}${g.label ? ' · ' + esc(g.label) : ''}</p>
+        <p class="meta num">${featured && b ? '<span class="tag">Biggest gap</span>' : ''}${g.state && g.state !== 'pre' ? '<span class="tag">' + esc(g.status) + '</span>' : ''}${esc(t)}${g.arena ? ' · ' + esc(g.arena) : ''}${g.label ? ' · ' + esc(g.label) : ''}</p>
         <div class="score">
           <span></span><span class="h">Model</span><span class="h">${esc(bookName)}</span>
           ${row('away')}${row('home')}
