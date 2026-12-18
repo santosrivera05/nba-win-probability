@@ -82,7 +82,7 @@
       const diff = Math.round((g.model.home - b.home) * 100);
       const who = diff >= 0 ? g.home : g.away;
       edgeTxt = Math.abs(diff) < 1 ? `The model and ${esc(bookName)} agree on this one.`
-        : `The model gives the ${esc(who.name)} <strong>${Math.abs(diff)} points</strong> more win chance than ${esc(bookName)}.`;
+        : `The model gives the ${esc(who.name)} <strong>${Math.abs(diff)} point${Math.abs(diff) === 1 ? '' : 's'}</strong> more win chance than ${esc(bookName)}.`;
       if (b.ml_home != null) edgeTxt += ` <span class="num" style="color:var(--muted)">(${esc(g.away.abbr)} ${b.ml_away > 0 ? '+' : ''}${b.ml_away}, ${esc(g.home.abbr)} ${b.ml_home > 0 ? '+' : ''}${b.ml_home})</span>`;
     } else edgeTxt = `<span style="color:var(--muted)">No ${esc(bookName)} line posted yet.</span>`;
     const mark = b ? `<span class="mark" style="left:calc(${(b.away * 100).toFixed(1)}% - 1px)" title="${esc(bookName)}"></span>` : '';
