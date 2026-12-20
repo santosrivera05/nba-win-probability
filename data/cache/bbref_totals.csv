@@ -1,6 +1,6 @@
 ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,fg3,fg3a,fg3_pct,fg2,fg2a,fg2_pct,efg_pct,ft,fta,ft_pct,orb,drb,trb,ast,stl,blk,tov,pf,pts,tpl_dbl,awards,bbref_id,player,team,current_team
 1,Victor Wembanyama,23,SAS,C,27,27,852,317,595,.533,60,174,.345,257,421,.610,.583,171,217,.788,71,268,339,85,37,101,58,56,865,0,,wembavi01,Victor Wembanyama,SAS,SAS
-2,Luka DonÄiÄ,27,LAL,PG,23,23,837,268,586,.457,110,305,.361,158,281,.562,.551,191,223,.857,11,143,154,180,41,12,114,71,837,1,,doncilu01,Luka DonÄiÄ,LAL,LAL
+2,Luka Dončić,27,LAL,PG,23,23,837,268,586,.457,110,305,.361,158,281,.562,.551,191,223,.857,11,143,154,180,41,12,114,71,837,1,,doncilu01,Luka Dončić,LAL,LAL
 3,Shai Gilgeous-Alexander,28,OKC,PG,26,26,889,282,611,.462,59,164,.360,223,447,.499,.510,176,209,.842,20,88,108,134,23,22,53,50,799,0,,gilgesh01,Shai Gilgeous-Alexander,OKC,OKC
 4,Jalen Brunson,30,NYK,PG,28,28,988,252,589,.428,68,192,.354,184,397,.463,.486,138,173,.798,15,65,80,169,22,8,60,60,710,0,,brunsja01,Jalen Brunson,NYK,NYK
 5,Devin Booker,30,PHO,SG,27,27,947,231,503,.459,59,169,.349,172,334,.515,.518,173,196,.883,18,58,76,136,27,6,69,68,694,0,,bookede01,Devin Booker,PHO,PHO
@@ -11,7 +11,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 10,Tyrese Maxey,26,PHI,PG,27,27,947,215,461,.466,57,176,.324,158,285,.554,.528,175,195,.897,12,77,89,142,32,13,50,60,662,0,,maxeyty01,Tyrese Maxey,PHI,PHI
 11,Jamal Murray,29,DEN,PG,25,25,908,218,436,.500,78,179,.436,140,257,.545,.589,137,153,.895,11,101,112,138,35,24,60,52,651,0,,murraja01,Jamal Murray,DEN,DEN
 12,Darius Acuff Jr.,20,SAC,PG,26,26,959,237,594,.399,75,235,.319,162,359,.451,.462,94,110,.855,8,87,95,182,21,7,87,57,643,0,,acuffda01,Darius Acuff Jr.,SAC,SAC
-13,Nikola JokiÄ,31,DEN,C,26,26,946,238,451,.528,34,105,.324,204,346,.590,.565,115,134,.858,50,215,265,227,39,20,99,72,625,6,,jokicni01,Nikola JokiÄ,DEN,DEN
+13,Nikola Jokić,31,DEN,C,26,26,946,238,451,.528,34,105,.324,204,346,.590,.565,115,134,.858,50,215,265,227,39,20,99,72,625,6,,jokicni01,Nikola Jokić,DEN,DEN
 14,Julius Randle,32,BRK,PF,27,27,921,210,429,.490,48,139,.345,162,290,.559,.545,151,182,.830,42,129,171,116,28,3,99,81,619,0,,randlju01,Julius Randle,BRK,BRK
 15,Deni Avdija,26,POR,SF,26,26,862,202,420,.481,56,155,.361,146,265,.551,.548,156,225,.693,32,161,193,164,27,13,95,63,616,0,,avdijde01,Deni Avdija,POR,POR
 16,Zion Williamson,26,NOP,PF,26,26,874,219,375,.584,13,31,.419,206,344,.599,.601,153,203,.754,59,89,148,80,38,23,59,79,604,0,,willizi01,Zion Williamson,NOP,NOP
@@ -23,7 +23,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 22,Franz Wagner,25,ORL,SF,23,23,818,212,445,.476,25,103,.243,187,342,.547,.504,119,139,.856,31,125,156,177,25,9,84,57,568,0,,wagnefr01,Franz Wagner,ORL,ORL
 23,Nickeil Alexander-Walker,28,ATL,SG,27,27,859,182,455,.400,86,256,.336,96,199,.482,.495,113,125,.904,30,64,94,81,30,13,49,68,563,0,,alexani01,Nickeil Alexander-Walker,ATL,ATL
 24,Scottie Barnes,25,TOR,PF,20,20,699,224,442,.507,18,63,.286,206,379,.544,.527,95,128,.742,43,93,136,111,31,23,55,57,561,0,,barnesc01,Scottie Barnes,TOR,TOR
-25,Alperen ÅengÃ¼n,24,HOU,C,25,25,826,213,376,.566,22,55,.400,191,321,.595,.596,107,149,.718,75,144,219,185,22,20,69,77,555,4,,sengual01,Alperen ÅengÃ¼n,HOU,HOU
+25,Alperen Şengün,24,HOU,C,25,25,826,213,376,.566,22,55,.400,191,321,.595,.596,107,149,.718,75,144,219,185,22,20,69,77,555,4,,sengual01,Alperen Şengün,HOU,HOU
 26,Karl-Anthony Towns,31,NYK,C,26,26,851,198,360,.550,47,121,.388,151,239,.632,.615,111,142,.782,79,264,343,105,21,21,74,90,554,0,,townska01,Karl-Anthony Towns,NYK,NYK
 27,Tyler Herro,27,MIL,SG,26,26,821,188,423,.444,77,192,.401,111,231,.481,.535,91,107,.850,24,81,105,119,22,6,72,33,544,0,,herroty01,Tyler Herro,MIL,MIL
 28,Ayo Dosunmu,27,MIN,SG,29,25,967,209,410,.510,63,149,.423,146,261,.559,.587,55,64,.859,22,102,124,105,37,12,62,82,536,0,,dosunay01,Ayo Dosunmu,MIN,MIN
@@ -155,7 +155,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 154,Jalen Suggs,25,ORL,PG,19,18,545,88,215,.409,33,101,.327,55,114,.482,.486,36,49,.735,23,85,108,90,26,7,62,59,245,0,,suggsja01,Jalen Suggs,ORL,ORL
 155,Jamison Battle,25,TOR,SF,25,3,506,86,175,.491,53,124,.427,33,51,.647,.643,19,23,.826,22,52,74,12,13,1,13,45,244,0,,battlja01,Jamison Battle,TOR,TOR
 156,Ja Morant,27,POR,PG,13,13,400,96,199,.482,23,64,.359,73,135,.541,.540,29,32,.906,14,26,40,71,14,2,40,28,244,0,,moranja01,Ja Morant,POR,POR
-157,Moussa DiabatÃ©,25,CHO,C,24,24,719,96,151,.636,0,0,,96,151,.636,.636,51,67,.761,128,119,247,52,27,23,44,59,243,0,,diabamo01,Moussa DiabatÃ©,CHO,CHO
+157,Moussa Diabaté,25,CHO,C,24,24,719,96,151,.636,0,0,,96,151,.636,.636,51,67,.761,128,119,247,52,27,23,44,59,243,0,,diabamo01,Moussa Diabaté,CHO,CHO
 158,Day'Ron Sharpe,25,BRK,C,27,27,695,93,170,.547,8,25,.320,85,145,.586,.571,49,66,.742,107,111,218,108,33,34,44,86,243,1,,sharpda01,Day'Ron Sharpe,BRK,BRK
 159,Sam Hauser,29,BOS,PF,28,6,604,84,184,.457,66,152,.434,18,32,.563,.636,6,7,.857,15,67,82,36,16,5,5,39,240,0,,hausesa01,Sam Hauser,BOS,BOS
 160,Aday Mara,21,OKC,C,22,8,519,104,166,.627,1,1,1.000,103,165,.624,.630,31,58,.534,73,98,171,42,5,38,35,46,240,0,,maraad01,Aday Mara,OKC,OKC
@@ -180,7 +180,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 179,Brandon Williams,27,GSW,PG,20,1,314,74,169,.438,15,50,.300,59,119,.496,.482,57,69,.826,12,28,40,41,11,8,25,30,220,0,,willibr03,Brandon Williams,GSW,GSW
 180,Khaman Maluach,20,PHO,C,27,13,541,86,135,.637,2,9,.222,84,126,.667,.644,45,59,.763,62,115,177,23,11,23,33,71,219,0,,maluakh01,Khaman Maluach,PHO,PHO
 181,Ryan Conwell,22,MIA,SG,25,0,502,67,163,.411,49,123,.398,18,40,.450,.561,35,42,.833,18,29,47,37,21,3,26,51,218,0,,conwery01,Ryan Conwell,MIA,MIA
-182,Egor DÃ«min,20,BRK,PG,20,8,445,64,181,.354,35,117,.299,29,64,.453,.450,54,61,.885,10,30,40,59,18,5,47,45,217,0,,demineg01,Egor DÃ«min,BRK,BRK
+182,Egor Dëmin,20,BRK,PG,20,8,445,64,181,.354,35,117,.299,29,64,.453,.450,54,61,.885,10,30,40,59,18,5,47,45,217,0,,demineg01,Egor Dëmin,BRK,BRK
 183,Collin Murray-Boyles,21,TOR,PF,21,8,497,74,158,.468,11,35,.314,63,123,.512,.503,58,70,.829,38,70,108,37,32,25,37,66,217,0,,murraco01,Collin Murray-Boyles,TOR,TOR
 184,Sidy Cissoko,22,POR,SF,28,15,709,68,165,.412,37,111,.333,31,54,.574,.524,43,57,.754,34,73,107,50,21,10,20,75,216,0,,cissosi01,Sidy Cissoko,POR,POR
 185,Trey Lyles,31,MIN,PF,29,1,600,74,160,.463,38,102,.373,36,58,.621,.581,30,45,.667,39,99,138,36,13,11,23,36,216,0,,lylestr01,Trey Lyles,MIN,MIN
@@ -213,7 +213,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 212,Matisse Thybulle,29,LAL,SF,27,27,636,65,146,.445,38,106,.358,27,40,.675,.575,14,16,.875,16,50,66,27,62,21,27,45,182,0,,thybuma01,Matisse Thybulle,LAL,LAL
 213,Sam Merrill,30,CLE,SG,22,7,542,60,143,.420,40,109,.367,20,34,.588,.559,21,26,.808,18,42,60,47,25,7,11,70,181,0,,merrisa01,Sam Merrill,CLE,CLE
 214,A.J. Green,27,MIL,SG,28,0,441,59,132,.447,52,119,.437,7,13,.538,.644,10,10,1.000,8,34,42,35,3,3,15,48,180,0,,greenaj01,A.J. Green,MIL,MIL
-215,Nolan TraorÃ©,20,BRK,PG,14,10,312,69,135,.511,21,52,.404,48,83,.578,.589,21,30,.700,6,17,23,38,16,6,20,29,180,0,,traorno01,Nolan TraorÃ©,BRK,BRK
+215,Nolan Traoré,20,BRK,PG,14,10,312,69,135,.511,21,52,.404,48,83,.578,.589,21,30,.700,6,17,23,38,16,6,20,29,180,0,,traorno01,Nolan Traoré,BRK,BRK
 216,Alex Caruso,32,OKC,SG,20,5,430,57,121,.471,31,74,.419,26,47,.553,.599,32,38,.842,16,56,72,56,24,12,27,31,177,0,,carusal01,Alex Caruso,OKC,OKC
 217,Nate Ament,20,MIL,SF,25,5,477,59,139,.424,21,66,.318,38,73,.521,.500,37,48,.771,21,58,79,15,10,6,25,53,176,0,,amentna01,Nate Ament,MIL,MIL
 218,Morez Johnson Jr.,21,DAL,C,26,3,486,70,160,.438,5,28,.179,65,132,.492,.453,31,41,.756,50,78,128,41,18,9,30,71,176,0,,johnsmo01,Morez Johnson Jr.,DAL,DAL
@@ -226,7 +226,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 225,Svi Mykhailiuk,29,UTA,SF,24,1,483,57,147,.388,39,104,.375,18,43,.419,.520,15,19,.789,11,40,51,38,13,1,21,38,168,0,,mykhasv01,Svi Mykhailiuk,UTA,UTA
 226,Dejounte Murray,30,2TM,PG,14,11,389,61,145,.421,12,37,.324,49,108,.454,.462,34,39,.872,9,50,59,51,17,5,32,31,168,0,,murrade01,Dejounte Murray,2TM,PHO
 227,Brandon Ingram,29,LAC,SF,10,10,297,59,143,.413,12,42,.286,47,101,.465,.455,37,43,.860,4,48,52,46,8,6,31,17,167,0,,ingrabr01,Brandon Ingram,LAC,LAC
-228,Kasparas JakuÄionis,20,MIL,SG,20,0,339,52,115,.452,18,62,.290,34,53,.642,.530,43,50,.860,15,34,49,60,14,1,32,39,165,0,,jakucka01,Kasparas JakuÄionis,MIL,MIL
+228,Kasparas Jakučionis,20,MIL,SG,20,0,339,52,115,.452,18,62,.290,34,53,.642,.530,43,50,.860,15,34,49,60,14,1,32,39,165,0,,jakucka01,Kasparas Jakučionis,MIL,MIL
 229,Moritz Wagner,29,BRK,C,18,0,296,57,96,.594,20,34,.588,37,62,.597,.698,29,40,.725,14,40,54,25,12,1,21,37,163,0,,wagnemo01,Moritz Wagner,BRK,BRK
 230,Marcus Smart,32,HOU,PG,22,3,493,53,144,.368,28,93,.301,25,51,.490,.465,28,36,.778,13,42,55,65,16,10,43,52,162,0,,smartma01,Marcus Smart,HOU,HOU
 231,Herbert Jones,28,NOP,SF,27,17,673,60,183,.328,26,87,.299,34,96,.354,.399,15,22,.682,25,51,76,41,36,8,34,95,161,0,,joneshe01,Herbert Jones,NOP,NOP
@@ -260,24 +260,24 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 259,Jabari Walker,24,PHI,PF,23,5,334,50,104,.481,11,40,.275,39,64,.609,.534,20,31,.645,29,69,98,19,8,1,9,33,131,0,,walkeja01,Jabari Walker,PHI,PHI
 260,Isaiah Collier,22,UTA,PG,20,1,315,44,92,.478,12,23,.522,32,69,.464,.543,30,51,.588,8,49,57,79,6,1,33,41,130,0,,colliis01,Isaiah Collier,UTA,UTA
 261,Caleb Martin,31,DAL,SG,20,17,461,49,108,.454,24,60,.400,25,48,.521,.565,7,8,.875,19,49,68,57,25,4,14,38,129,0,,martica02,Caleb Martin,DAL,DAL
-262,Dennis SchrÃ¶der,33,CHO,PG,16,8,391,41,122,.336,12,48,.250,29,74,.392,.385,34,40,.850,7,33,40,65,11,1,34,33,128,0,,schrode01,Dennis SchrÃ¶der,CHO,CHO
+262,Dennis Schröder,33,CHO,PG,16,8,391,41,122,.336,12,48,.250,29,74,.392,.385,34,40,.850,7,33,40,65,11,1,34,33,128,0,,schrode01,Dennis Schröder,CHO,CHO
 263,Robert Williams,29,POR,C,22,0,367,55,88,.625,0,1,.000,55,87,.632,.625,17,23,.739,57,88,145,21,13,24,18,31,127,0,,williro04,Robert Williams,POR,POR
 264,Ryan Kalkbrenner,25,CHO,C,26,3,459,50,71,.704,0,1,.000,50,70,.714,.704,26,31,.839,75,62,137,33,10,31,25,45,126,0,,kalkbry01,Ryan Kalkbrenner,CHO,CHO
 265,Alijah Martin,25,TOR,SG,25,0,330,46,85,.541,18,41,.439,28,44,.636,.647,16,25,.640,16,34,50,19,11,2,23,34,126,0,,martial01,Alijah Martin,TOR,TOR
-266,Tidjane SalaÃ¼n,21,CHO,PF,23,0,302,42,84,.500,28,62,.452,14,22,.636,.667,13,18,.722,21,49,70,8,11,8,10,32,125,0,,salauti01,Tidjane SalaÃ¼n,CHO,CHO
+266,Tidjane Salaün,21,CHO,PF,23,0,302,42,84,.500,28,62,.452,14,22,.636,.667,13,18,.722,21,49,70,8,11,8,10,32,125,0,,salauti01,Tidjane Salaün,CHO,CHO
 267,Gradey Dick,23,LAC,SG,19,1,280,47,92,.511,14,27,.519,33,65,.508,.587,16,20,.800,19,29,48,12,10,2,13,33,124,0,,dickgr01,Gradey Dick,LAC,LAC
-268,Hugo GonzÃ¡lez,20,BOS,SG,28,7,418,44,104,.423,17,61,.279,27,43,.628,.505,18,28,.643,29,51,80,22,14,11,21,40,123,0,,gonzahu01,Hugo GonzÃ¡lez,BOS,BOS
+268,Hugo González,20,BOS,SG,28,7,418,44,104,.423,17,61,.279,27,43,.628,.505,18,28,.643,29,51,80,22,14,11,21,40,123,0,,gonzahu01,Hugo González,BOS,BOS
 269,Gary Payton II,34,GSW,SG,24,0,345,53,105,.505,10,41,.244,43,64,.672,.552,6,6,1.000,19,33,52,21,20,3,21,33,122,0,,paytoga02,Gary Payton II,GSW,GSW
 270,Sion James,24,CHO,SG,26,15,573,43,128,.336,20,85,.235,23,43,.535,.414,11,18,.611,16,70,86,58,14,0,26,53,117,0,,jamessi01,Sion James,CHO,CHO
 271,Zuby Ejiofor,22,ATL,PF,21,0,315,42,89,.472,13,38,.342,29,51,.569,.545,19,31,.613,37,40,77,25,8,7,13,30,116,0,,ejiofzu01,Zuby Ejiofor,ATL,ATL
 272,Carter Bryant,21,SAS,PF,28,1,426,39,107,.364,28,84,.333,11,23,.478,.495,9,14,.643,16,44,60,26,11,8,13,53,115,0,,bryanca01,Carter Bryant,SAS,SAS
 273,Harrison Barnes,34,SAS,PF,25,3,351,36,97,.371,21,62,.339,15,35,.429,.479,21,31,.677,19,12,31,21,2,2,6,16,114,0,,barneha02,Harrison Barnes,SAS,SAS
-274,Bogdan BogdanoviÄ,34,HOU,SG,24,0,285,38,86,.442,24,63,.381,14,23,.609,.581,13,16,.813,4,25,29,26,9,2,15,30,113,0,,bogdabo01,Bogdan BogdanoviÄ,HOU,HOU
+274,Bogdan Bogdanović,34,HOU,SG,24,0,285,38,86,.442,24,63,.381,14,23,.609,.581,13,16,.813,4,25,29,26,9,2,15,30,113,0,,bogdabo01,Bogdan Bogdanović,HOU,HOU
 275,Jordan Hawkins,24,CHI,SG,17,0,242,42,99,.424,20,66,.303,22,33,.667,.525,9,10,.900,4,18,22,18,8,3,7,10,113,0,,hawkijo01,Jordan Hawkins,CHI,CHI
 276,Jaylon Tyson,24,CLE,SF,17,6,385,41,121,.339,20,74,.270,21,47,.447,.421,11,13,.846,12,40,52,34,11,5,25,51,113,0,,tysonja01,Jaylon Tyson,CLE,CLE
 277,Jarace Walker,23,IND,PF,22,2,352,38,112,.339,15,58,.259,23,54,.426,.406,22,35,.629,19,72,91,35,9,8,23,27,113,0,,walkeja02,Jarace Walker,IND,IND
 278,Ryan Dunn,24,PHO,SF,27,0,432,42,89,.472,18,42,.429,24,47,.511,.573,10,19,.526,33,72,105,30,13,12,9,26,112,0,,dunnry01,Ryan Dunn,PHO,PHO
-279,Karlo MatkoviÄ,25,NOP,PF,20,8,320,42,87,.483,19,54,.352,23,33,.697,.592,9,15,.600,18,51,69,15,10,9,20,41,112,0,,matkoka01,Karlo MatkoviÄ,NOP,NOP
+279,Karlo Matković,25,NOP,PF,20,8,320,42,87,.483,19,54,.352,23,33,.697,.592,9,15,.600,18,51,69,15,10,9,20,41,112,0,,matkoka01,Karlo Matković,NOP,NOP
 280,Jalen Slawson,27,IND,SF,24,1,353,39,75,.520,11,27,.407,28,48,.583,.593,22,32,.688,30,58,88,36,21,19,17,36,111,0,,slawsja01,Jalen Slawson,IND,IND
 281,Will Riley,20,WAS,SF,25,1,298,41,87,.471,14,41,.341,27,46,.587,.552,14,20,.700,12,16,28,13,8,3,7,28,110,0,,rileywi01,Will Riley,WAS,WAS
 282,Mitchell Robinson,28,BOS,C,21,6,393,45,66,.682,0,0,,45,66,.682,.682,20,49,.408,50,77,127,15,15,22,18,51,110,0,,robinmi01,Mitchell Robinson,BOS,BOS
@@ -293,14 +293,14 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 292,Al Horford,40,GSW,C,24,2,396,39,112,.348,24,75,.320,15,37,.405,.455,1,2,.500,12,78,90,47,7,23,12,27,103,0,,horfoal01,Al Horford,GSW,GSW
 293,Jock Landale,31,ATL,C,14,0,218,38,73,.521,11,34,.324,27,39,.692,.596,15,23,.652,27,38,65,22,5,7,16,27,102,0,,landajo01,Jock Landale,ATL,ATL
 294,T.J. McConnell,34,IND,PG,14,0,210,48,99,.485,1,4,.250,47,95,.495,.490,5,6,.833,6,23,29,60,17,3,18,11,102,0,,mccontj01,T.J. McConnell,IND,IND
-295,Nikola VuÄeviÄ,36,ORL,C,24,1,338,39,107,.364,12,50,.240,27,57,.474,.421,12,13,.923,35,65,100,33,4,6,11,25,102,0,,vucevni01,Nikola VuÄeviÄ,ORL,ORL
+295,Nikola Vučević,36,ORL,C,24,1,338,39,107,.364,12,50,.240,27,57,.474,.421,12,13,.923,35,65,100,33,4,6,11,25,102,0,,vucevni01,Nikola Vučević,ORL,ORL
 296,Jevon Carter,31,ORL,PG,21,0,284,33,83,.398,26,68,.382,7,15,.467,.554,6,7,.857,7,14,21,33,14,3,7,27,98,0,,carteje01,Jevon Carter,ORL,ORL
 297,Luke Kornet,31,SAS,C,26,2,385,36,63,.571,0,0,,36,63,.571,.571,26,31,.839,45,50,95,31,4,12,7,35,98,0,,kornelu01,Luke Kornet,SAS,SAS
 298,Julian Strawther,24,DEN,SG,10,1,175,34,78,.436,15,46,.326,19,32,.594,.532,15,18,.833,4,25,29,21,5,0,12,26,98,0,,strawju01,Julian Strawther,DEN,DEN
 299,Bryce McGowens,24,NOP,SG,15,2,218,30,56,.536,13,29,.448,17,27,.630,.652,23,26,.885,4,18,22,16,15,3,8,27,96,0,,mcgowbr01,Bryce McGowens,NOP,NOP
 300,Bub Carrington,21,WAS,PG,22,0,328,30,78,.385,26,58,.448,4,20,.200,.551,8,9,.889,8,22,30,34,8,4,13,31,94,0,,carrica01,Bub Carrington,WAS,WAS
 301,Leonard Miller,23,CHI,SF,16,0,217,36,79,.456,7,37,.189,29,42,.690,.500,14,18,.778,16,35,51,17,7,9,12,32,93,0,,millele01,Leonard Miller,CHI,CHI
-302,Nikola JoviÄ,23,MIA,PF,18,0,252,29,67,.433,18,43,.419,11,24,.458,.567,15,21,.714,12,37,49,37,5,8,15,25,91,0,,jovicni01,Nikola JoviÄ,MIA,MIA
+302,Nikola Jović,23,MIA,PF,18,0,252,29,67,.433,18,43,.419,11,24,.458,.567,15,21,.714,12,37,49,37,5,8,15,25,91,0,,jovicni01,Nikola Jović,MIA,MIA
 303,Yves Missi,22,NOP,C,17,17,349,37,82,.451,0,0,,37,82,.451,.451,17,32,.531,58,73,131,21,8,19,13,40,91,0,,missiyv01,Yves Missi,NOP,NOP
 304,Dominick Barlow,23,PHI,C,10,5,186,42,65,.646,2,6,.333,40,59,.678,.662,3,7,.429,28,21,49,6,8,12,5,21,89,0,,barlodo01,Dominick Barlow,PHI,PHI
 305,Tyler Kolek,25,NYK,PG,23,0,289,34,84,.405,11,41,.268,23,43,.535,.470,10,10,1.000,14,25,39,84,10,2,15,27,89,0,,kolekty01,Tyler Kolek,NYK,NYK
@@ -321,7 +321,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 320,Cam Thomas,25,UTA,SG,8,0,127,26,56,.464,10,22,.455,16,34,.471,.554,15,18,.833,2,14,16,25,3,1,3,9,77,0,,thomaca02,Cam Thomas,UTA,UTA
 321,Nique Clifford,24,2TM,SG,24,0,280,33,79,.418,6,27,.222,27,52,.519,.456,5,8,.625,14,36,50,14,8,1,8,35,77,0,,cliffni01,Nique Clifford,2TM,OKC
 322,Andre Drummond,33,NYK,C,21,1,282,32,76,.421,2,5,.400,30,71,.423,.434,9,14,.643,50,95,145,18,6,15,19,36,75,0,,drumman01,Andre Drummond,NYK,NYK
-323,Jusuf NurkiÄ,32,UTA,C,10,9,216,30,51,.588,6,14,.429,24,37,.649,.647,9,18,.500,12,74,86,70,13,3,33,31,75,1,,nurkiju01,Jusuf NurkiÄ,UTA,UTA
+323,Jusuf Nurkić,32,UTA,C,10,9,216,30,51,.588,6,14,.429,24,37,.649,.647,9,18,.500,12,74,86,70,13,3,33,31,75,1,,nurkiju01,Jusuf Nurkić,UTA,UTA
 324,Zyon Pullin,25,MIN,SG,14,0,153,25,41,.610,2,6,.333,23,35,.657,.634,22,30,.733,4,15,19,20,6,1,4,12,74,0,,pullizy01,Zyon Pullin,MIN,MIN
 325,Khris Middleton,35,WAS,SF,20,0,294,25,58,.431,13,31,.419,12,27,.444,.543,10,16,.625,4,33,37,23,11,0,18,36,73,0,,middlkh01,Khris Middleton,WAS,WAS
 326,Pete Nance,26,MIL,PF,12,3,242,25,54,.463,15,39,.385,10,15,.667,.602,8,9,.889,9,25,34,19,4,4,8,23,73,0,,nancepe01,Pete Nance,MIL,MIL
@@ -363,7 +363,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 362,Chris Youngblood,24,POR,SG,11,0,113,13,39,.333,10,33,.303,3,6,.500,.462,8,10,.800,3,9,12,7,3,1,9,21,44,0,,youngch01,Chris Youngblood,POR,POR
 363,Jaron Pierre Jr.,24,NOP,SG,7,0,99,16,47,.340,9,26,.346,7,21,.333,.436,2,4,.500,7,10,17,1,3,1,5,14,43,0,,pierrja01,Jaron Pierre Jr.,NOP,NOP
 364,Jamaree Bouyea,27,PHO,PG,14,0,102,16,25,.640,2,5,.400,14,20,.700,.680,8,8,1.000,0,11,11,23,3,3,7,4,42,0,,bouyeja01,Jamaree Bouyea,PHO,PHO
-365,PacÃ´me Dadiet,21,NYK,SG,13,0,113,17,39,.436,6,18,.333,11,21,.524,.513,1,1,1.000,4,7,11,8,3,1,3,15,41,0,,dadiepa01,PacÃ´me Dadiet,NYK,NYK
+365,Pacôme Dadiet,21,NYK,SG,13,0,113,17,39,.436,6,18,.333,11,21,.524,.513,1,1,1.000,4,7,11,8,3,1,3,15,41,0,,dadiepa01,Pacôme Dadiet,NYK,NYK
 366,Jalen Williams,25,OKC,SF,3,3,95,15,39,.385,3,9,.333,12,30,.400,.423,8,10,.800,0,14,14,10,4,2,4,10,41,0,,willija06,Jalen Williams,OKC,OKC
 367,Justin Edwards,23,PHI,SF,14,0,106,15,34,.441,8,22,.364,7,12,.583,.559,2,4,.500,4,10,14,2,4,1,5,9,40,0,,edwarju01,Justin Edwards,PHI,PHI
 368,Bryce Hopkins,24,DEN,SF,9,2,120,15,29,.517,2,6,.333,13,23,.565,.552,8,11,.727,5,13,18,3,2,0,6,12,40,0,,hopkibr01,Bryce Hopkins,DEN,DEN
@@ -382,7 +382,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 381,Tyus Jones,30,DEN,PG,19,0,187,13,42,.310,4,19,.211,9,23,.391,.357,6,6,1.000,3,9,12,34,7,3,11,8,36,0,,jonesty01,Tyus Jones,DEN,DEN
 382,Branden Carlson,27,POR,C,18,0,143,14,36,.389,3,20,.150,11,16,.688,.431,4,6,.667,7,29,36,6,0,7,10,15,35,0,,carlsbr01,Branden Carlson,POR,POR
 383,Kobe Brown,27,IND,PF,10,0,95,13,27,.481,3,12,.250,10,15,.667,.537,5,6,.833,4,11,15,7,1,0,3,8,34,0,,brownko01,Kobe Brown,IND,IND
-384,Nikola TopiÄ,21,OKC,PG,7,0,81,16,27,.593,1,7,.143,15,20,.750,.611,0,1,.000,3,7,10,8,3,0,9,12,33,0,,topicni01,Nikola TopiÄ,OKC,OKC
+384,Nikola Topić,21,OKC,PG,7,0,81,16,27,.593,1,7,.143,15,20,.750,.611,0,1,.000,3,7,10,8,3,0,9,12,33,0,,topicni01,Nikola Topić,OKC,OKC
 385,Jaylin Williams,24,OKC,C,12,1,207,9,47,.191,8,39,.205,1,8,.125,.277,7,10,.700,3,45,48,17,5,2,10,11,33,0,,willija07,Jaylin Williams,OKC,OKC
 386,Josh Dix,22,OKC,SG,12,0,176,13,41,.317,6,26,.231,7,15,.467,.390,0,0,,8,10,18,10,3,1,2,12,32,0,,dixjo01,Josh Dix,OKC,OKC
 387,Yang Hansen,21,POR,C,11,0,92,10,22,.455,5,10,.500,5,12,.417,.568,7,10,.700,7,18,25,9,3,1,10,13,32,0,,yangha01,Yang Hansen,POR,POR
@@ -405,7 +405,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 404,Tobias Harris,34,SAS,PF,3,0,60,11,24,.458,2,6,.333,9,18,.500,.500,3,4,.750,4,18,22,4,5,1,6,4,27,0,,harrito02,Tobias Harris,SAS,SAS
 405,Chris Cenac Jr.,19,BOS,PF,10,0,81,11,26,.423,2,11,.182,9,15,.600,.462,2,4,.500,6,20,26,4,2,1,7,11,26,0,,cenacch01,Chris Cenac Jr.,BOS,BOS
 406,Malachi Smith,27,TOR,SG,8,0,68,9,21,.429,3,9,.333,6,12,.500,.500,5,6,.833,3,5,8,5,5,1,1,6,26,0,,smithma02,Malachi Smith,TOR,TOR
-407,Yanic Konan NiederhÃ¤user,23,LAC,C,6,0,82,10,24,.417,0,4,.000,10,20,.500,.417,5,8,.625,5,16,21,2,2,6,9,18,25,0,,konanya01,Yanic Konan NiederhÃ¤user,LAC,LAC
+407,Yanic Konan Niederhäuser,23,LAC,C,6,0,82,10,24,.417,0,4,.000,10,20,.500,.417,5,8,.625,5,16,21,2,2,6,9,18,25,0,,konanya01,Yanic Konan Niederhäuser,LAC,LAC
 408,Cameron Carr,22,LAL,SG,9,0,55,9,23,.391,4,17,.235,5,6,.833,.478,2,2,1.000,1,7,8,1,1,0,4,6,24,0,,carrca01,Cameron Carr,LAL,LAL
 409,Dalton Knecht,25,NYK,SF,8,0,68,9,21,.429,5,13,.385,4,8,.500,.548,0,0,,3,8,11,2,0,2,4,8,23,0,,knechda01,Dalton Knecht,NYK,NYK
 410,Sergio de Larrea,21,DAL,PG,4,0,46,9,18,.500,3,5,.600,6,13,.462,.583,0,0,,2,6,8,5,0,0,4,3,21,0,,delarse01,Sergio de Larrea,DAL,DAL
@@ -413,9 +413,9 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 412,Jahmai Mashack,24,MEM,SG,18,1,207,7,26,.269,3,10,.300,4,16,.250,.327,4,7,.571,10,20,30,21,13,6,7,28,21,0,,mashaja01,Jahmai Mashack,MEM,MEM
 413,Duop Reath,30,PHO,C,9,0,39,8,16,.500,3,10,.300,5,6,.833,.594,2,2,1.000,2,8,10,0,0,1,2,4,21,0,,reathdu01,Duop Reath,PHO,PHO
 414,Cam Christie,21,LAC,SG,10,0,58,7,22,.318,4,11,.364,3,11,.273,.409,2,3,.667,2,2,4,4,2,1,4,1,20,0,,chrisca02,Cam Christie,LAC,LAC
-415,Moussa CissÃ©,24,DAL,C,16,0,76,7,15,.467,0,0,,7,15,.467,.467,6,10,.600,11,13,24,2,1,3,2,7,20,0,,cissemo01,Moussa CissÃ©,DAL,DAL
+415,Moussa Cissé,24,DAL,C,16,0,76,7,15,.467,0,0,,7,15,.467,.467,6,10,.600,11,13,24,2,1,3,2,7,20,0,,cissemo01,Moussa Cissé,DAL,DAL
 416,Tacko Fall,31,PHI,C,11,0,66,10,12,.833,0,0,,10,12,.833,.833,0,2,.000,4,15,19,1,0,9,7,14,20,0,,fallta01,Tacko Fall,PHI,PHI
-417,VÃ­t KrejÄÃ­,26,POR,PG,7,0,72,6,20,.300,3,15,.200,3,5,.600,.375,4,6,.667,2,9,11,8,3,0,2,10,19,0,,krejcvi01,VÃ­t KrejÄÃ­,POR,POR
+417,Vít Krejčí,26,POR,PG,7,0,72,6,20,.300,3,15,.200,3,5,.600,.375,4,6,.667,2,9,11,8,3,0,2,10,19,0,,krejcvi01,Vít Krejčí,POR,POR
 418,Jericho Sims,28,MIL,C,16,2,154,7,18,.389,0,1,.000,7,17,.412,.389,5,6,.833,12,19,31,9,3,1,9,21,19,0,,simsje01,Jericho Sims,MIL,MIL
 419,John Tonje,25,POR,SG,8,0,31,6,19,.316,3,12,.250,3,7,.429,.395,4,4,1.000,3,6,9,4,0,0,1,2,19,0,,tonjejo01,John Tonje,POR,POR
 420,Cason Wallace,23,OKC,SG,3,3,49,8,20,.400,3,10,.300,5,10,.500,.475,0,0,,1,7,8,4,7,0,3,7,19,0,,wallaca01,Cason Wallace,OKC,OKC
@@ -447,7 +447,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 446,Jae'Sean Tate,31,HOU,SF,15,0,54,4,14,.286,0,3,.000,4,11,.364,.286,2,4,.500,7,6,13,5,2,0,6,8,10,0,,tateja01,Jae'Sean Tate,HOU,HOU
 447,Carson Cooper,22,2TM,PF,4,0,36,2,4,.500,0,0,,2,4,.500,.500,6,10,.600,4,7,11,7,1,0,2,4,10,0,,coopeca02,Carson Cooper,2TM,LAL
 448,Johni Broome,24,MIN,PF,6,0,40,4,8,.500,0,2,.000,4,6,.667,.500,1,2,.500,6,7,13,0,1,0,4,11,9,0,,broomjo01,Johni Broome,MIN,MIN
-449,Karim LÃ³pez,19,MEM,SF,7,0,21,3,7,.429,1,5,.200,2,2,1.000,.500,2,2,1.000,2,4,6,0,0,2,0,3,9,0,,lopezka01,Karim LÃ³pez,MEM,MEM
+449,Karim López,19,MEM,SF,7,0,21,3,7,.429,1,5,.200,2,2,1.000,.500,2,2,1.000,2,4,6,0,0,2,0,3,9,0,,lopezka01,Karim López,MEM,MEM
 450,Tobe Awaka,23,CHI,PF,4,0,41,3,4,.750,0,0,,3,4,.750,.750,2,6,.333,14,7,21,3,1,3,2,9,8,0,,awakato01,Tobe Awaka,CHI,CHI
 451,Anthony Gill,34,WAS,PF,8,0,27,2,6,.333,0,1,.000,2,5,.400,.333,4,5,.800,4,2,6,1,0,0,2,1,8,0,,gillan01,Anthony Gill,WAS,WAS
 452,Bronny James,22,LAL,SG,7,0,19,2,4,.500,0,2,.000,2,2,1.000,.500,4,4,1.000,0,0,0,0,0,1,2,6,8,0,,jamesbr02,Bronny James,LAL,LAL
@@ -457,7 +457,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 456,Alex Karaban,24,SAC,SF,10,0,88,2,11,.182,2,10,.200,0,1,.000,.273,1,2,.500,8,4,12,3,2,0,6,9,7,0,,karabal01,Alex Karaban,SAC,SAC
 457,Lawson Lovering,23,2TM,C,7,1,55,3,7,.429,0,0,,3,7,.429,.429,1,2,.500,4,6,10,2,2,2,7,14,7,0,,loverla01,Lawson Lovering,2TM,MEM
 458,Felix Okpara,22,WAS,C,4,0,8,3,4,.750,0,0,,3,4,.750,.750,1,2,.500,0,2,2,0,0,0,0,1,7,0,,okparfe01,Felix Okpara,WAS,WAS
-459,David Jones GarcÃ­a,25,SAS,SF,8,0,24,2,12,.167,0,4,.000,2,8,.250,.167,2,2,1.000,1,3,4,0,2,0,2,2,6,0,,jonesda06,David Jones GarcÃ­a,SAS,SAS
+459,David Jones García,25,SAS,SF,8,0,24,2,12,.167,0,4,.000,2,8,.250,.167,2,2,1.000,1,3,4,0,2,0,2,2,6,0,,jonesda06,David Jones García,SAS,SAS
 460,Isaac Jones,26,DET,PF,8,0,21,2,4,.500,0,1,.000,2,3,.667,.500,2,2,1.000,3,4,7,1,0,2,2,3,6,0,,jonesis01,Isaac Jones,DET,DET
 461,Taurean Prince,32,DET,SF,3,0,22,2,6,.333,1,4,.250,1,2,.500,.417,1,2,.500,0,2,2,1,2,0,0,2,6,0,,princta02,Taurean Prince,DET,DET
 462,Julian Reese,23,NOP,C,6,0,32,2,5,.400,0,0,,2,5,.400,.400,2,2,1.000,3,3,6,1,1,2,1,7,6,0,,reeseju01,Julian Reese,NOP,NOP
@@ -474,7 +474,7 @@ ranker,name_display,age,team_name_abbr,pos,games,games_started,mp,fg,fga,fg_pct,
 473,Ben Sheppard,25,IND,SG,1,0,12,1,3,.333,1,2,.500,0,1,.000,.500,0,0,,1,0,1,0,0,0,0,4,3,0,,sheppbe01,Ben Sheppard,IND,IND
 474,Jalen Wilson,26,ATL,PF,2,0,8,1,3,.333,1,2,.500,0,1,.000,.500,0,0,,1,0,1,0,0,0,0,1,3,0,,wilsoja03,Jalen Wilson,ATL,ATL
 475,Tre Donaldson,23,MIA,PG,4,0,7,0,5,.000,0,3,.000,0,2,.000,.000,2,2,1.000,0,0,0,0,0,0,2,1,2,0,,donaltr01,Tre Donaldson,MIA,MIA
-476,Chris MaÃ±on,25,LAL,SG,2,0,7,1,3,.333,0,1,.000,1,2,.500,.333,0,0,,1,0,1,0,0,0,0,1,2,0,,manonch01,Chris MaÃ±on,LAL,LAL
+476,Chris Mañon,25,LAL,SG,2,0,7,1,3,.333,0,1,.000,1,2,.500,.333,0,0,,1,0,1,0,0,0,0,1,2,0,,manonch01,Chris Mañon,LAL,LAL
 477,Bogoljub Markovic,21,MIL,PF,3,0,13,1,1,1.000,0,0,,1,1,1.000,1.000,0,0,,1,2,3,1,0,0,0,0,2,0,,markobo01,Bogoljub Markovic,MIL,MIL
 478,Dillon Mitchell,23,BOS,SF,2,0,9,1,1,1.000,0,0,,1,1,1.000,1.000,0,0,,0,0,0,1,0,0,0,0,2,0,,mitchdi01,Dillon Mitchell,BOS,BOS
 479,Drew Peterson,27,CHI,PF,1,0,5,1,2,.500,0,0,,1,2,.500,.500,0,0,,1,1,2,0,0,0,0,1,2,0,,peterdr01,Drew Peterson,CHI,CHI
