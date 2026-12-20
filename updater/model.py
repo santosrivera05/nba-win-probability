@@ -230,21 +230,37 @@ def features(home_r, away_r, home_bench_r, away_bench_r, elo_h, elo_a, hb2b, ab2
 
 
 class Ensemble:
-    """Average of the logistic regression and XGBoost home-win probabilities."""
+    """Average of the logistic regression and XGBoost home-win probabilities.
+
+    The XGBoost model is evaluated straight from its saved JSON (same result as xgboost's predict to 1e-6),
+    so the runner doesn't need the xgboost library or OpenMP installed.
+    """
 
     def __init__(self, root):
-        import json, os, xgboost as xgb
+        import json, os
         self.lr = json.load(open(os.path.join(root, C.LOGREG_FILE)))
-        self.booster = xgb.Booster()
-        self.booster.load_model(os.path.join(root, C.XGB_FILE))
-        self.xgb = xgb
+        learner = json.load(open(os.path.join(root, C.XGB_FILE)))["learner"]
+        bs = float(str(learner["learner_model_param"]["base_score"]).strip("[]"))
+        self.base_margin = math.log(bs / (1 - bs))
+        self.trees = [(t["left_children"], t["right_children"], t["split_indices"],
+                       [np.float32(v) for v in t["split_conditions"]])
+                      for t in learner["gradient_booster"]["model"]["trees"]]
+
+    def _xgb(self, x):
+        x = np.asarray(x, dtype=np.float32)
+        margin = self.base_margin
+        for lc, rc, si, sc in self.trees:
+            i = 0
+            while lc[i] != -1:
+                i = lc[i] if x[si[i]] < sc[i] else rc[i]
+            margin += float(sc[i])
+        return 1 / (1 + math.exp(-margin))
 
     def predict(self, f):
         x = [float(f[k]) for k in C.MODEL_FEATURES]
         z = self.lr["intercept"] + sum(self.lr["coef"][k] * v for k, v in zip(C.MODEL_FEATURES, x))
         p_lr = 1 / (1 + math.exp(-z))
-        dm = self.xgb.DMatrix(pd.DataFrame([x], columns=C.MODEL_FEATURES))
-        p_xgb = float(self.booster.predict(dm)[0])
+        p_xgb = self._xgb(x)
         return (p_lr + p_xgb) / 2, {"logreg": round(p_lr, 4), "xgb": round(p_xgb, 4)}
 
 
