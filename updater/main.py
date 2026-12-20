@@ -121,7 +121,7 @@ def main():
 
     # ---------------- results, Elo, today's slate (ESPN)
     games = season_results(day)
-    elo, _ = M.run_elo(json.load(open(os.path.join(ROOT, C.ELO_SEED))), games)
+    elo, elo_hist = M.run_elo(json.load(open(os.path.join(ROOT, C.ELO_SEED))), games)
     team_games = pd.concat([games.home, games.away]).value_counts().to_dict()
     today = pd.DataFrame(F.espn_day(day_s))
     log(f"{len(games)} finished games this season; {len(today)} games on {day_s}")
@@ -167,6 +167,7 @@ def main():
     yesterday = (day - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
     played_yday = set(games[games.date_et == yesterday].home) | set(games[games.date_et == yesterday].away) \
         if "date_et" in games else set()
+    ens = M.Ensemble(ROOT)
     out_games = []
     for g in (today.sort_values(["time_utc", "game_id"]).itertuples() if len(today) else []):
         sides = {}
@@ -191,25 +192,29 @@ def main():
         f = M.features([p["rating"] for p in h["starters"]], [p["rating"] for p in a["starters"]],
                        [p["rating"] for p in h["bench"]], [p["rating"] for p in a["bench"]],
                        elo.get(g.home, 1500.0), elo.get(g.away, 1500.0), h["b2b"], a["b2b"])
-        p_home, contrib = M.win_prob(f)
+        p_home, parts = ens.predict(f)
         books = M.book_probs(odds_json, g.home_name, g.away_name, C.BOOKS, g.time_utc)
         out_games.append({"game_id": g.game_id, "time_utc": g.time_utc, "arena": g.arena, "city": g.arena_city,
                           "label": "", "status": g.status, "state": g.state, "home": h, "away": a,
                           "model": {"home": round(p_home, 4), "away": round(1 - p_home, 4)},
-                          "features": {k: round(float(v), 3) for k, v in f.items()},
-                          "contrib": {k: round(float(v), 3) for k, v in contrib.items()},
+                          "features": {k: round(float(f[k]), 3) for k in C.MODEL_FEATURES}, "parts": parts,
                           "books": books})
 
     # ---------------- history: predictions and daily ratings
     pred_path = os.path.join(ROOT, "data", "predictions.csv")
     rows = [{"date": day_s, "run_at": now.strftime("%Y-%m-%d %H:%M"), "game_id": g["game_id"],
-             "home": g["home"]["abbr"], "away": g["away"]["abbr"], "p_model": g["model"]["home"],
+             "home": g["home"]["abbr"], "away": g["away"]["abbr"], "p_model": g["model"]["home"], "model": "ensemble",
              **{f"p_{k}": g["books"].get(k, {}).get("home") for k in C.BOOKS}} for g in out_games
             if g.get("state") in (None, "pre")]
     if rows:
         old = pd.read_csv(pred_path, dtype={"game_id": str}) if os.path.exists(pred_path) else pd.DataFrame()
         pd.concat([old, pd.DataFrame(rows)], ignore_index=True).to_csv(pred_path, index=False)
     record = track_record(pred_path, games)
+    results = recent_results(pred_path, games, names_by_tri(games, today))
+    json.dump({"days": results}, open(os.path.join(SITE_DATA, "results.json"), "w"), default=_j)
+    json.dump({"updated": now.strftime("%Y-%m-%d %H:%M %Z"), "season": C.SEASON,
+               "teams": team_table(games, elo, elo_hist, names_by_tri(games, today))},
+              open(os.path.join(SITE_DATA, "teams.json"), "w"), default=_j)
 
     rd_path = os.path.join(ROOT, "data", "ratings_daily.csv")
     rd_old = pd.read_csv(rd_path) if os.path.exists(rd_path) else pd.DataFrame(columns=["date", "key", "total"])
@@ -225,7 +230,18 @@ def main():
         if not r["min"] or r["min"] <= 0:
             continue
         pid = r["key"]
-        players.append({"name": r["name"], "team": r["team"], "gp": int(r["gp"] or 0), "min": int(r["min"]),
+        gp = int(r["gp"] or 0)
+        per_g = lambda col: round(r[col] / gp, 1) if gp and pd.notna(r.get(col)) else None
+        pct = lambda col: round(float(r[col]), 3) if pd.notna(r.get(col)) else None
+        players.append({"name": r["name"], "team": r["team"], "gp": gp, "min": int(r["min"]),
+                        "mpg": round(r["min"] / gp, 1) if gp else None,
+                        "stats": {"pos": r.get("pos") if isinstance(r.get("pos"), str) else "",
+                                  "age": int(r["age"]) if pd.notna(r.get("age")) else None,
+                                  "gs": int(r["gs"]) if pd.notna(r.get("gs")) else None,
+                                  "ppg": per_g("pts_tot"), "rpg": per_g("trb_tot"), "apg": per_g("ast_tot"),
+                                  "spg": per_g("stl_tot"), "bpg": per_g("blk_tot"), "tpg": per_g("tov_tot"),
+                                  "fg": pct("fg_pct"), "fg3": pct("fg3_pct"), "ft": pct("ft_pct"), "ts": pct("ts"),
+                                  "usg": pct("usg"), "per": pct("per"), "bpm": pct("bpm")},
                         "off": round(r["off"], 2), "def": round(r["def"], 2), "total": round(r["total"], 2),
                         "off_est": round(r["off_c"], 2), "def_est": round(r["def_c"], 2),
                         "prior": round(r["prior_off"] + r["prior_def"], 2), "has_prior": bool(r["has_prior"]),
@@ -253,6 +269,56 @@ def _j(o):
     return str(o)
 
 
+def names_by_tri(games, today):
+    out = {}
+    for df in (games, today):
+        if df is None or not len(df):
+            continue
+        for side in ("home", "away"):
+            for t, c, n in zip(df[side], df[side + "_city"], df[side + "_name"]):
+                out[t] = {"city": c, "name": n}
+    return out
+
+
+def team_table(games, elo, elo_hist, names):
+    h = pd.DataFrame(elo_hist, columns=["date", "team", "pre", "post"])
+    rows = []
+    for t, e in elo.items():
+        th = h[h.team == t]
+        s = M.team_summary(games, t, elo)
+        last10 = th.tail(10)
+        rows.append({"abbr": t, **names.get(t, {"city": t, "name": ""}), "elo": round(e, 1),
+                     "change10": round(e - last10.pre.iloc[0], 1) if len(last10) else 0.0,
+                     "spark": [round(x, 1) for x in th.post.tail(30)], "w": s["w"], "l": s["l"],
+                     "l10": s["l10"], "streak": s["streak"], "ppg": s["ppg"], "oppg": s["oppg"]})
+    rows.sort(key=lambda r: -r["elo"])
+    for i, r in enumerate(rows):
+        r["rank"] = i + 1
+    return rows
+
+
+def recent_results(pred_path, games, names, days=14):
+    """Last pre-game prediction vs the final score, for the most recent days with finished games."""
+    if not os.path.exists(pred_path):
+        return []
+    p = pd.read_csv(pred_path, dtype={"game_id": str}).sort_values("run_at").drop_duplicates("game_id", keep="last")
+    m = p.merge(games[["game_id", "home_pts", "away_pts"]], on="game_id")
+    out = []
+    for d in sorted(m.date.unique())[-days:]:
+        dd = m[m.date == d]
+        gl = []
+        for r in dd.itertuples():
+            hw = r.home_pts > r.away_pts
+            gl.append({"home": {"abbr": r.home, **names.get(r.home, {}), "pts": int(r.home_pts)},
+                       "away": {"abbr": r.away, **names.get(r.away, {}), "pts": int(r.away_pts)},
+                       "model": round(float(r.p_model), 4), "correct": bool((r.p_model > 0.5) == hw),
+                       "model_name": getattr(r, "model", None) if isinstance(getattr(r, "model", None), str) else "formula",
+                       "books": {k: round(float(getattr(r, "p_" + k)), 4) for k in C.BOOKS
+                                 if hasattr(r, "p_" + k) and pd.notna(getattr(r, "p_" + k))}})
+        out.append({"date": d, "games": gl, "correct": sum(g["correct"] for g in gl), "n": len(gl)})
+    return out[::-1]
+
+
 def track_record(pred_path, games):
     """Season record of the last pre-game prediction for each finished game."""
     if not os.path.exists(pred_path):
@@ -263,7 +329,8 @@ def track_record(pred_path, games):
     if m.empty:
         return {"games": 0}
     win = (m.home_pts > m.away_pts).astype(int)
-    out = {"games": int(len(m)), "model_correct": int(((m.p_model > 0.5).astype(int) == win).sum()),
+    out = {"games": int(len(m)), "since": str(m.date.min()),
+           "model_correct": int(((m.p_model > 0.5).astype(int) == win).sum()),
            "model_logloss": round(float(-np.mean(win * np.log(m.p_model) + (1 - win) * np.log(1 - m.p_model))), 3)}
     if "p_draftkings" in m and m.p_draftkings.notna().any():
         d = m[m.p_draftkings.notna()]

@@ -46,8 +46,15 @@ def build_inputs(per_poss, advanced_bb, totals_bb, hustle, zones, team_games):
                       "stl": _pick(pp, "stl_per_poss"),
                       "ortg": _pick(pp, "off_rtg", "ortg"), "drtg": _pick(pp, "def_rtg", "drtg")}).drop_duplicates("key")
     p = p.merge(pd.DataFrame({"key": ad.key, "dws": _pick(ad, "dws"), "dbpm": _pick(ad, "dbpm"),
-                              "bpm": _pick(ad, "bpm")}).drop_duplicates("key"), on="key", how="left")
-    p = p.merge(pd.DataFrame({"key": tot.key, "pts_tot": _pick(tot, "pts"), "min_tot": _pick(tot, "mp")})
+                              "ows": _pick(ad, "ows"), "obpm": _pick(ad, "obpm"), "bpm": _pick(ad, "bpm"),
+                              "usg": _pick(ad, "usg_pct"), "ts": _pick(ad, "ts_pct"), "per": _pick(ad, "per")})
+                .drop_duplicates("key"), on="key", how="left")
+    p = p.merge(pd.DataFrame({"key": tot.key, "pts_tot": _pick(tot, "pts"), "min_tot": _pick(tot, "mp"),
+                              "gs": _pick(tot, "games_started", "gs"), "trb_tot": _pick(tot, "trb"),
+                              "ast_tot": _pick(tot, "ast"), "stl_tot": _pick(tot, "stl"), "blk_tot": _pick(tot, "blk"),
+                              "tov_tot": _pick(tot, "tov"), "fg_pct": _pick(tot, "fg_pct"),
+                              "fg3_pct": _pick(tot, "fg3_pct"), "ft_pct": _pick(tot, "ft_pct"),
+                              "age": _pick(tot, "age"), "pos": tot.get("pos")})
                 .drop_duplicates("key"), on="key", how="left")
     p["min"] = p["min"].fillna(p.min_tot)
     # possessions: season points / points per 100 possessions; fall back to minutes x league pace
@@ -83,8 +90,9 @@ def build_inputs(per_poss, advanced_bb, totals_bb, hustle, zones, team_games):
     # dws is a season total: scale to a full-season pace
     tg = p.team.map(team_games).astype(float)
     tg = tg.fillna(float(np.median(list(team_games.values()))) if team_games else np.nan)
-    p["dws_raw"] = p.dws
-    p["dws"] = p.dws * C.FULL_SEASON_GAMES / tg.where(tg > 0)
+    for col in ("dws", "ows"):
+        p[col + "_raw"] = p[col]
+        p[col] = p[col] * C.FULL_SEASON_GAMES / tg.where(tg > 0)
     return p
 
 
@@ -147,7 +155,8 @@ def run_elo(seed, games):
         wh = int(r.home_pts > r.away_pts)
         elo[r.home] = round(rh + C.ELO_K * (wh - _expected(rh, ra, True)), 2)
         elo[r.away] = round(ra + C.ELO_K * ((1 - wh) - _expected(ra, rh, False)), 2)
-        hist.append((r.game_id, rh, ra))
+        hist.append((r.date, r.home, rh, elo[r.home]))
+        hist.append((r.date, r.away, ra, elo[r.away]))
     return elo, hist
 
 
@@ -215,16 +224,28 @@ def features(home_r, away_r, home_bench_r, away_bench_r, elo_h, elo_a, hb2b, ab2
     H = {**_agg(home_r, "Starters"), **_agg(home_bench_r, "Bench")}
     A = {**_agg(away_r, "Starters"), **_agg(away_bench_r, "Bench")}
     f = {"AB2B": ab2b, "HB2B": hb2b, "Elo Diff noG": elo_h - elo_a}
-    for k in C.COEF:
-        if k.startswith(("Starters", "Bench")):
-            base = k.replace(" rtg Diff", "").replace(" Diff", "")
-            f[k] = H[base] - A[base]
+    for k in H:
+        f[k + (" Diff" if "Std" in k else " rtg Diff")] = H[k] - A[k]
     return f
 
 
-def win_prob(f):
-    z = C.INTERCEPT + sum(C.COEF[k] * f[k] for k in C.COEF)
-    return 1 / (1 + math.exp(-z)), {k: C.COEF[k] * f[k] for k in C.COEF}
+class Ensemble:
+    """Average of the logistic regression and XGBoost home-win probabilities."""
+
+    def __init__(self, root):
+        import json, os, xgboost as xgb
+        self.lr = json.load(open(os.path.join(root, C.LOGREG_FILE)))
+        self.booster = xgb.Booster()
+        self.booster.load_model(os.path.join(root, C.XGB_FILE))
+        self.xgb = xgb
+
+    def predict(self, f):
+        x = [float(f[k]) for k in C.MODEL_FEATURES]
+        z = self.lr["intercept"] + sum(self.lr["coef"][k] * v for k, v in zip(C.MODEL_FEATURES, x))
+        p_lr = 1 / (1 + math.exp(-z))
+        dm = self.xgb.DMatrix(pd.DataFrame([x], columns=C.MODEL_FEATURES))
+        p_xgb = float(self.booster.predict(dm)[0])
+        return (p_lr + p_xgb) / 2, {"logreg": round(p_lr, 4), "xgb": round(p_xgb, 4)}
 
 
 # ------------------------------------------------------------------ odds

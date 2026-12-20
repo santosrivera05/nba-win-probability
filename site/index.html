@@ -20,9 +20,11 @@
       Tipline
     </a>
     <nav class="tabs" aria-label="Sections">
-      <a href="#games" data-tab="games">Today<span class="long">'s games</span></a>
-      <a href="#ratings" data-tab="ratings"><span class="long">Player ratings</span><span class="short">Ratings</span></a>
+      <a href="#games" data-tab="games">Games</a>
+      <a href="#ratings" data-tab="ratings"><span class="long">Player ratings</span><span class="short">Players</span></a>
+      <a href="#elo" data-tab="elo"><span class="long">Team Elo</span><span class="short">Elo</span></a>
     </nav>
+    <p class="record-chip num" id="record-chip" hidden></p>
   </div>
 </header>
 
@@ -31,11 +33,16 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow" id="updated">Loading today's games…</p>
+          <div class="daynav">
+            <button type="button" id="day-prev" aria-label="Previous day">‹</button>
+            <p class="eyebrow" id="updated">Loading today's games…</p>
+            <button type="button" id="day-next" aria-label="Next day">›</button>
+          </div>
           <h1 id="games-title" class="display">Today</h1>
         </div>
         <div class="books" role="radiogroup" aria-label="Compare with sportsbook" id="books"></div>
       </div>
+      <p id="day-summary" class="day-summary" hidden></p>
       <div id="games" class="games" aria-live="polite"></div>
     </div>
   </section>
@@ -53,12 +60,25 @@
           <label class="field"><span>Min. minutes</span><select id="minmin"><option value="0">Any</option><option value="100">100</option><option value="250" selected>250</option><option value="500">500</option></select></label>
         </div>
       </div>
-      <p class="note">Total = shrunk offense + shrunk defense, points per 100 possessions above an average player. Each half blends this season's estimate with last season's rating, weighted by minutes (half weight at 980 minutes on offense, 1,450 on defense).</p>
       <div class="table-box"><table id="rtable"><thead></thead><tbody></tbody></table></div>
       <p id="r-count" class="note"></p>
     </div>
   </section>
+
+  <section id="view-elo" class="view" aria-labelledby="elo-title" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" id="e-updated">Season to date</p>
+          <h1 id="elo-title" class="display">Team Elo ratings</h1>
+        </div>
+      </div>
+      <div class="table-box"><table id="etable" class="etable"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </section>
 </main>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -69,7 +89,7 @@
           <li>Box scores, hustle stats and on-court opponent shooting are pulled every morning and before tip-off.</li>
           <li>Each player's offensive and defensive RAPTOR is estimated from them, then shrunk toward last season by minutes played.</li>
           <li>Projected starters and bench come from each team's last games, minus players ruled out.</li>
-          <li>Starter and bench rating spreads, rest and team Elo go into a logistic model for the home team's chance to win.</li>
+          <li>Starter and bench ratings, rest and team Elo go into two models, a logistic regression and a gradient-boosted tree model, and their probabilities are averaged.</li>
         </ol>
       </div>
       <div>

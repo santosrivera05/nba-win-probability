@@ -23,7 +23,9 @@ def _get(url, params=None, headers=None, timeout=30, tries=3, pause=3.0, as_json
         try:
             r = S.get(url, params=params, headers=headers or {"User-Agent": UA}, timeout=timeout)
             if r.status_code == 200:
-                return r.json() if as_json else r.text
+                # decode as UTF-8 ourselves: requests guesses ISO-8859-1 for some pages, which turns
+                # "Şengün" into "ÅengÃ¼n"
+                return r.json() if as_json else r.content.decode("utf-8", errors="replace")
             last = f"HTTP {r.status_code}"
             if r.status_code in (403, 404):
                 break

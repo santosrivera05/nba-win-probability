@@ -14,27 +14,25 @@ ELO_REGRESS = 0.25          # share pulled back to 1500 at a new season
 # In-season shrinkage (raptor_shrinkage.R, prior = last season's shrunk rating)
 K_OFF = 980
 K_DEF = 1450
-NEW_PLAYER_PRIOR = {"off": -1.227, "def": -0.554}   # 25th percentile of 2026 shrunk off/def
-FULL_SEASON_GAMES = 82      # dws is scaled to a full-season pace: dws * 82 / team games played
+NEW_PLAYER_PRIOR = {"off": -1.236, "def": -0.554}   # 25th percentile of 2026 shrunk off/def
+FULL_SEASON_GAMES = 82      # ows/dws are scaled to a full-season pace: x * 82 / team games played
 
 # Lineup projection
 BENCH_MIN_MINUTES = 5       # same cutoff as the training data
 BENCH_LOOKBACK = 5          # bench = >= 5 minutes in >= BENCH_MIN_GAMES of the team's last 5 games
 BENCH_MIN_GAMES = 3
 
-# Santos's final model: log-odds(home win)
-INTERCEPT = 0.2922
-COEF = {
-    "AB2B": 0.2408, "HB2B": -0.1639, "Elo Diff noG": 0.0001,
-    "Starters Mean rtg Diff": 0.4683, "Starters Max rtg Diff": 0.0253, "Starters Min rtg Diff": 0.0605,
-    "Bench Mean rtg Diff": -0.0740, "Bench Max rtg Diff": -0.2059, "Bench Std Diff": 0.8637,
-    "Starters Std Diff": -0.0964, "Starters Top2 rtg Diff": 0.0606, "Starters Bottom2 rtg Diff": -0.0860,
-    "Bench Top2 rtg Diff": 0.0053, "Bench Bottom2 rtg Diff": 0.6063,
-}
+# Santos's final model: average of XGB v3 and logistic regression (game_winner/Model_v3.ipynb),
+# refit on all 2013-14..2025-26 games. Both files are made by tools/train_model.py.
+MODEL_FEATURES = ["AB2B", "HB2B", "Elo Diff noG", "Starters Mean rtg Diff", "Bench Mean rtg Diff",
+                  "Bench Std Diff", "Starters Std Diff"]
+LOGREG_FILE = "seeds/logreg.json"
+XGB_FILE = "seeds/xgb_v3.json"
 
 # RAPTOR formulas (inputs per 100 possessions unless noted)
-OFF = {"const": -0.697, "2pa": -0.233, "3pa": -0.152, "efg": -7.789, "tov": -0.157, "pts": 0.203,
-       "fta": -0.098, "orb": -0.078, "ast": 0.151, "ortg": 0.039, "bpm": 0.664}
+# ows and dws are season totals, scaled to an 82-game pace
+OFF = {"const": -0.579, "2pa": -0.115, "efg": -1.676, "tov": -0.324, "pts": 0.102, "ast": 0.207,
+       "obpm": 0.531, "ows": 0.223}
 DEF = {"const": 3.155, "charges": 1.967, "contested": 0.150, "def_box_outs": -0.039, "drb": 0.091,
        "stl": 1.070, "drtg": 0.121, "dws": 0.315, "dbpm": 0.503, "adj_fg_pct": -42.260}
 

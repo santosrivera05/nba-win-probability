@@ -23,8 +23,9 @@ Each run:
 4. Runs Elo (K 20, home advantage 60, no margin multiplier) from the end of 2025-26, regressed 25% to 1500.
 5. Projects lineups: last game's starters minus players ESPN lists as Out (next-most-used player fills in); bench =
    non-starters with 5+ minutes in 3 of the last 5 games.
-6. Builds the 14 model features (home - away) and the win probability; fetches h2h odds from The Odds API and removes the vig.
-7. Writes `site/data/today.json` and `site/data/ratings.json`, and appends `data/predictions.csv` and `data/ratings_daily.csv`.
+6. Builds the 7 model features (home - away) and the win probability: the average of a logistic regression and an
+   XGBoost model (settings from Model_v3.ipynb, refit on all 2013-14..2025-26 games by `tools/train_model.py`); fetches h2h odds from The Odds API and removes the vig.
+7. Writes `site/data/today.json`, `ratings.json`, `teams.json` (Elo) and `results.json` (last 14 days of picks vs results), and appends `data/predictions.csv` and `data/ratings_daily.csv`.
 
 If a source fails, the last cached copy is used and a warning is written into `today.json`.
 
