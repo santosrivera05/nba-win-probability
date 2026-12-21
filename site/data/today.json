@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "updated": "2026-12-20 19:32 EST",
+ "updated": "2026-12-20 21:31 EST",
  "season": "2026-27",
  "games_played": 415,
  "books": {
@@ -13,7 +13,7 @@
   "hustle": false,
   "opp_zones": false
  },
- "odds_remaining": "493",
+ "odds_remaining": "492",
  "record": {
   "games": 12,
   "since": "2026-12-18",
@@ -754,8 +754,8 @@
    "arena": "Rocket Arena",
    "city": "Cleveland",
    "label": "",
-   "status": "7:55 - 3rd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "CLE",
     "city": "Cleveland",
@@ -983,29 +983,7 @@
     "logreg": 0.8716,
     "xgb": 0.8465
    },
-   "books": {
-    "fanduel": {
-     "home": 0.3894,
-     "away": 0.6106,
-     "ml_home": 142,
-     "ml_away": -184,
-     "updated": "2026-12-21T00:36:11Z"
-    },
-    "draftkings": {
-     "home": 0.3843,
-     "away": 0.6157,
-     "ml_home": 145,
-     "ml_away": -189,
-     "updated": "2026-12-21T00:36:29Z"
-    },
-    "betmgm": {
-     "home": 0.5306,
-     "away": 0.4694,
-     "ml_home": -130,
-     "ml_away": 100,
-     "updated": "2026-12-21T00:34:59Z"
-    }
-   }
+   "books": {}
   },
   {
    "game_id": "401910153",
@@ -1013,8 +991,8 @@
    "arena": "Kaseya Center",
    "city": "Miami",
    "label": "",
-   "status": "6:02 - 3rd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "MIA",
     "city": "Miami",
@@ -1228,29 +1206,7 @@
     "logreg": 0.9304,
     "xgb": 0.9548
    },
-   "books": {
-    "fanduel": {
-     "home": 0.9213,
-     "away": 0.0787,
-     "ml_home": -4000,
-     "ml_away": 1100,
-     "updated": "2026-12-21T00:36:11Z"
-    },
-    "draftkings": {
-     "home": 0.9185,
-     "away": 0.0815,
-     "ml_home": -2100,
-     "ml_away": 1080,
-     "updated": "2026-12-21T00:36:29Z"
-    },
-    "betmgm": {
-     "home": 0.9418,
-     "away": 0.0582,
-     "ml_home": -5000,
-     "ml_away": 1550,
-     "updated": "2026-12-21T00:34:59Z"
-    }
-   }
+   "books": {}
   },
   {
    "game_id": "401910154",
@@ -1258,8 +1214,8 @@
    "arena": "State Farm Arena",
    "city": "Atlanta",
    "label": "",
-   "status": "1:13 - 1st",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "ATL",
     "city": "Atlanta",
@@ -1524,8 +1480,8 @@
    "arena": "Smoothie King Center",
    "city": "New Orleans",
    "label": "",
-   "status": "2:10 - 1st",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "NOP",
     "city": "New Orleans",
@@ -1786,8 +1742,8 @@
    "arena": "TD Garden",
    "city": "Boston",
    "label": "",
-   "status": "12/20 - 8:00 PM EST",
-   "state": "pre",
+   "status": "8:13 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "BOS",
     "city": "Boston",
@@ -2014,28 +1970,20 @@
     "xgb": 0.7118
    },
    "books": {
-    "fanduel": {
-     "home": 0.7654,
-     "away": 0.2346,
-     "ml_home": -390,
-     "ml_away": 310,
-     "updated": "2026-12-21T00:36:11Z"
-    },
     "draftkings": {
      "home": 0.7478,
-     "away": 0.2522,
-     "ml_home": -351,
-     "ml_away": 281,
-     "updated": "2026-12-21T00:36:29Z"
+     "away": 0.2522
+    },
+    "fanduel": {
+     "home": 0.7654,
+     "away": 0.2346
     },
     "betmgm": {
      "home": 0.7548,
-     "away": 0.2452,
-     "ml_home": -375,
-     "ml_away": 290,
-     "updated": "2026-12-21T00:34:59Z"
+     "away": 0.2452
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910157",
@@ -2043,8 +1991,8 @@
    "arena": "Fiserv Forum",
    "city": "Milwaukee",
    "label": "",
-   "status": "12/20 - 8:00 PM EST",
-   "state": "pre",
+   "status": "7:30 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "MIL",
     "city": "Milwaukee",
@@ -2280,28 +2228,20 @@
     "xgb": 0.3053
    },
    "books": {
-    "fanduel": {
-     "home": 0.2598,
-     "away": 0.7402,
-     "ml_home": 270,
-     "ml_away": -335,
-     "updated": "2026-12-21T00:36:11Z"
-    },
     "draftkings": {
      "home": 0.2676,
-     "away": 0.7324,
-     "ml_home": 259,
-     "ml_away": -321,
-     "updated": "2026-12-21T00:36:29Z"
+     "away": 0.7324
+    },
+    "fanduel": {
+     "home": 0.2598,
+     "away": 0.7402
     },
     "betmgm": {
      "home": 0.2611,
-     "away": 0.7389,
-     "ml_home": 270,
-     "ml_away": -325,
-     "updated": "2026-12-21T00:34:59Z"
+     "away": 0.7389
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910158",
@@ -2334,14 +2274,14 @@
       "pos": "F",
       "rating": -0.88,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Isaiah Jackson",
       "pos": "F",
       "rating": -0.88,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Brook Lopez",
@@ -2414,16 +2354,6 @@
       "name": "Yanic Konan Niederhauser",
       "status": "Out",
       "detail": "Niederhauser (toe) is listed as out for Sunday's game versus the Pacers, NBA writer Justin Russo reports."
-     },
-     {
-      "name": "Brandon Ingram",
-      "status": "Day-To-Day",
-      "detail": "Ingram (head) is listed as probable for Sunday's game versus Indiana, NBA writer Justin Russo reports."
-     },
-     {
-      "name": "Isaiah Jackson",
-      "status": "Day-To-Day",
-      "detail": "Jackson (head) has been upgraded to probable for Sunday's game against Indiana, NBA writer Justin Russo reports."
      },
      {
       "name": "Aaron Gordon",
@@ -2547,11 +2477,6 @@
       "detail": "Smith (shoulder) is listed as questionable for Sunday's game against the Clippers."
      },
      {
-      "name": "Johnny Furphy",
-      "status": "Out",
-      "detail": "Furphy (reconditioning) is listed as questionable for Sunday's game against the Clippers."
-     },
-     {
       "name": "Tyrese Haliburton",
       "status": "Out",
       "detail": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
@@ -2587,25 +2512,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.3874,
-     "away": 0.6126,
-     "ml_home": 148,
-     "ml_away": -176,
-     "updated": "2026-12-21T00:36:11Z"
+     "home": 0.3726,
+     "away": 0.6274,
+     "ml_home": 158,
+     "ml_away": -188,
+     "updated": "2026-12-21T02:34:54Z"
     },
     "draftkings": {
-     "home": 0.3766,
-     "away": 0.6234,
-     "ml_home": 155,
-     "ml_away": -185,
-     "updated": "2026-12-21T00:36:29Z"
+     "home": 0.3708,
+     "away": 0.6292,
+     "ml_home": 159,
+     "ml_away": -190,
+     "updated": "2026-12-21T02:33:17Z"
     },
     "betmgm": {
-     "home": 0.3813,
-     "away": 0.6187,
-     "ml_home": 150,
-     "ml_away": -185,
-     "updated": "2026-12-21T00:34:59Z"
+     "home": 0.3699,
+     "away": 0.6301,
+     "ml_home": 160,
+     "ml_away": -190,
+     "updated": "2026-12-21T02:34:38Z"
     }
    }
   }
