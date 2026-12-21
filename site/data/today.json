@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "updated": "2026-12-20 18:22 EST",
+ "updated": "2026-12-20 19:32 EST",
  "season": "2026-27",
  "games_played": 415,
  "books": {
@@ -13,7 +13,7 @@
   "hustle": false,
   "opp_zones": false
  },
- "odds_remaining": "494",
+ "odds_remaining": "493",
  "record": {
   "games": 12,
   "since": "2026-12-18",
@@ -754,7 +754,7 @@
    "arena": "Rocket Arena",
    "city": "Cleveland",
    "label": "",
-   "status": "7:09 - 1st",
+   "status": "7:55 - 3rd",
    "state": "in",
    "home": {
     "abbr": "CLE",
@@ -985,25 +985,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.6067,
-     "away": 0.3933,
-     "ml_home": -180,
-     "ml_away": 140,
-     "updated": "2026-12-20T23:26:13Z"
+     "home": 0.3894,
+     "away": 0.6106,
+     "ml_home": 142,
+     "ml_away": -184,
+     "updated": "2026-12-21T00:36:11Z"
     },
     "draftkings": {
-     "home": 0.5608,
-     "away": 0.4392,
-     "ml_home": -148,
-     "ml_away": 114,
-     "updated": "2026-12-20T23:24:54Z"
+     "home": 0.3843,
+     "away": 0.6157,
+     "ml_home": 145,
+     "ml_away": -189,
+     "updated": "2026-12-21T00:36:29Z"
     },
     "betmgm": {
-     "home": 0.6296,
-     "away": 0.3704,
-     "ml_home": -200,
-     "ml_away": 155,
-     "updated": "2026-12-20T23:26:13Z"
+     "home": 0.5306,
+     "away": 0.4694,
+     "ml_home": -130,
+     "ml_away": 100,
+     "updated": "2026-12-21T00:34:59Z"
     }
    }
   },
@@ -1013,7 +1013,7 @@
    "arena": "Kaseya Center",
    "city": "Miami",
    "label": "",
-   "status": "6:45 - 1st",
+   "status": "6:02 - 3rd",
    "state": "in",
    "home": {
     "abbr": "MIA",
@@ -1230,25 +1230,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.9271,
-     "away": 0.0729,
-     "ml_home": -4500,
-     "ml_away": 1200,
-     "updated": "2026-12-20T23:26:13Z"
+     "home": 0.9213,
+     "away": 0.0787,
+     "ml_home": -4000,
+     "ml_away": 1100,
+     "updated": "2026-12-21T00:36:11Z"
     },
     "draftkings": {
-     "home": 0.9224,
-     "away": 0.0776,
-     "ml_home": -2300,
-     "ml_away": 1140,
-     "updated": "2026-12-20T23:24:54Z"
+     "home": 0.9185,
+     "away": 0.0815,
+     "ml_home": -2100,
+     "ml_away": 1080,
+     "updated": "2026-12-21T00:36:29Z"
     },
     "betmgm": {
-     "home": 0.9356,
-     "away": 0.0644,
-     "ml_home": -3000,
-     "ml_away": 1400,
-     "updated": "2026-12-20T23:26:13Z"
+     "home": 0.9418,
+     "away": 0.0582,
+     "ml_home": -5000,
+     "ml_away": 1550,
+     "updated": "2026-12-21T00:34:59Z"
     }
    }
   },
@@ -1258,8 +1258,8 @@
    "arena": "State Farm Arena",
    "city": "Atlanta",
    "label": "",
-   "status": "12/20 - 7:00 PM EST",
-   "state": "pre",
+   "status": "1:13 - 1st",
+   "state": "in",
    "home": {
     "abbr": "ATL",
     "city": "Atlanta",
@@ -1503,28 +1503,20 @@
     "xgb": 0.537
    },
    "books": {
-    "fanduel": {
-     "home": 0.5,
-     "away": 0.5,
-     "ml_home": -108,
-     "ml_away": -108,
-     "updated": "2026-12-20T23:26:13Z"
-    },
     "draftkings": {
      "home": 0.4967,
-     "away": 0.5033,
-     "ml_home": -107,
-     "ml_away": -110,
-     "updated": "2026-12-20T23:24:54Z"
+     "away": 0.5033
+    },
+    "fanduel": {
+     "home": 0.5,
+     "away": 0.5
     },
     "betmgm": {
      "home": 0.5325,
-     "away": 0.4675,
-     "ml_home": -125,
-     "ml_away": 105,
-     "updated": "2026-12-20T23:26:13Z"
+     "away": 0.4675
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910155",
@@ -1532,8 +1524,8 @@
    "arena": "Smoothie King Center",
    "city": "New Orleans",
    "label": "",
-   "status": "12/20 - 7:00 PM EST",
-   "state": "pre",
+   "status": "2:10 - 1st",
+   "state": "in",
    "home": {
     "abbr": "NOP",
     "city": "New Orleans",
@@ -1773,28 +1765,20 @@
     "xgb": 0.2094
    },
    "books": {
-    "fanduel": {
-     "home": 0.2188,
-     "away": 0.7812,
-     "ml_home": 340,
-     "ml_away": -430,
-     "updated": "2026-12-20T23:26:13Z"
-    },
     "draftkings": {
      "home": 0.2184,
-     "away": 0.7816,
-     "ml_home": 340,
-     "ml_away": -436,
-     "updated": "2026-12-20T23:24:54Z"
+     "away": 0.7816
+    },
+    "fanduel": {
+     "home": 0.2188,
+     "away": 0.7812
     },
     "betmgm": {
      "home": 0.2174,
-     "away": 0.7826,
-     "ml_home": 340,
-     "ml_away": -450,
-     "updated": "2026-12-20T23:26:13Z"
+     "away": 0.7826
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910156",
@@ -2001,16 +1985,6 @@
       "detail": "Duren (hamstring) has been ruled out for Sunday's game against the Celtics."
      },
      {
-      "name": "Javonte Green",
-      "status": "Out",
-      "detail": "Green (adductor) is questionable for Sunday's game against the Celtics."
-     },
-     {
-      "name": "Paul Reed",
-      "status": "Out",
-      "detail": "Reed (ankle) is questionable to face the Celtics on Sunday."
-     },
-     {
       "name": "Cade Cunningham",
       "status": "Out",
       "detail": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN."
@@ -2041,25 +2015,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.7595,
-     "away": 0.2405,
-     "ml_home": -375,
-     "ml_away": 300,
-     "updated": "2026-12-20T23:26:13Z"
+     "home": 0.7654,
+     "away": 0.2346,
+     "ml_home": -390,
+     "ml_away": 310,
+     "updated": "2026-12-21T00:36:11Z"
     },
     "draftkings": {
      "home": 0.7478,
      "away": 0.2522,
      "ml_home": -351,
      "ml_away": 281,
-     "updated": "2026-12-20T23:24:54Z"
+     "updated": "2026-12-21T00:36:29Z"
     },
     "betmgm": {
-     "home": 0.7521,
-     "away": 0.2479,
-     "ml_home": -350,
+     "home": 0.7548,
+     "away": 0.2452,
+     "ml_home": -375,
      "ml_away": 290,
-     "updated": "2026-12-20T23:26:13Z"
+     "updated": "2026-12-21T00:34:59Z"
     }
    }
   },
@@ -2127,13 +2101,6 @@
     ],
     "bench": [
      {
-      "name": "Tyler Herro",
-      "pos": "G",
-      "rating": 0.36,
-      "rated": true,
-      "questionable": false
-     },
-     {
       "name": "Pete Nance",
       "pos": "F",
       "rating": -1.81,
@@ -2149,6 +2116,11 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Tyler Herro",
+      "status": "Out",
+      "detail": "Herro (back) is listed as out for Sunday's game against the Warriors."
+     },
      {
       "name": "Caris LeVert",
       "status": "Out",
@@ -2194,7 +2166,7 @@
       "pos": "F",
       "rating": -0.47,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Yaxel Lendeborg",
@@ -2215,7 +2187,7 @@
       "pos": "G",
       "rating": 5.13,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Brandin Podziemski",
@@ -2264,24 +2236,14 @@
     ],
     "injuries": [
      {
-      "name": "Gui Santos",
-      "status": "Day-To-Day",
-      "detail": "Santos (pelvis) has been upgraded to probable for Sunday's game against Milwaukee."
+      "name": "De'Anthony Melton",
+      "status": "Out",
+      "detail": "Melton (knee) is listed as out for Sunday's game versus Milwaukee."
      },
      {
       "name": "Draymond Green",
       "status": "Out",
       "detail": "Green (abdomen) has been ruled out for Sunday's game against the Bucks."
-     },
-     {
-      "name": "De'Anthony Melton",
-      "status": "Day-To-Day",
-      "detail": "Melton (knee) is listed as questionable for Sunday's game against the Bucks."
-     },
-     {
-      "name": "Stephen Curry",
-      "status": "Day-To-Day",
-      "detail": "Curry (elbow) is questionable for Sunday's game against the Bucks."
      },
      {
       "name": "Moses Moody",
@@ -2301,43 +2263,43 @@
     ]
    },
    "model": {
-    "home": 0.3563,
-    "away": 0.6437
+    "home": 0.2977,
+    "away": 0.7023
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": -129.09,
     "Starters Mean rtg Diff": -1.644,
-    "Bench Mean rtg Diff": -0.219,
-    "Bench Std Diff": 0.123,
+    "Bench Mean rtg Diff": -0.992,
+    "Bench Std Diff": -0.828,
     "Starters Std Diff": -1.298
    },
    "parts": {
-    "logreg": 0.3421,
-    "xgb": 0.3704
+    "logreg": 0.2902,
+    "xgb": 0.3053
    },
    "books": {
     "fanduel": {
-     "home": 0.3717,
-     "away": 0.6283,
-     "ml_home": 158,
-     "ml_away": -190,
-     "updated": "2026-12-20T23:26:13Z"
+     "home": 0.2598,
+     "away": 0.7402,
+     "ml_home": 270,
+     "ml_away": -335,
+     "updated": "2026-12-21T00:36:11Z"
     },
     "draftkings": {
-     "home": 0.3704,
-     "away": 0.6296,
-     "ml_home": 159,
-     "ml_away": -191,
-     "updated": "2026-12-20T23:24:54Z"
+     "home": 0.2676,
+     "away": 0.7324,
+     "ml_home": 259,
+     "ml_away": -321,
+     "updated": "2026-12-21T00:36:29Z"
     },
     "betmgm": {
-     "home": 0.3614,
-     "away": 0.6386,
-     "ml_home": 165,
-     "ml_away": -200,
-     "updated": "2026-12-20T23:26:13Z"
+     "home": 0.2611,
+     "away": 0.7389,
+     "ml_home": 270,
+     "ml_away": -325,
+     "updated": "2026-12-21T00:34:59Z"
     }
    }
   },
@@ -2625,25 +2587,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.3845,
-     "away": 0.6155,
-     "ml_home": 150,
-     "ml_away": -178,
-     "updated": "2026-12-20T23:26:13Z"
+     "home": 0.3874,
+     "away": 0.6126,
+     "ml_home": 148,
+     "ml_away": -176,
+     "updated": "2026-12-21T00:36:11Z"
     },
     "draftkings": {
      "home": 0.3766,
      "away": 0.6234,
      "ml_home": 155,
      "ml_away": -185,
-     "updated": "2026-12-20T23:24:54Z"
+     "updated": "2026-12-21T00:36:29Z"
     },
     "betmgm": {
-     "home": 0.3744,
-     "away": 0.6256,
-     "ml_home": 155,
-     "ml_away": -190,
-     "updated": "2026-12-20T23:26:13Z"
+     "home": 0.3813,
+     "away": 0.6187,
+     "ml_home": 150,
+     "ml_away": -185,
+     "updated": "2026-12-21T00:34:59Z"
     }
    }
   }
