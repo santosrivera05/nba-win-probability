@@ -59,13 +59,26 @@
 
   function renderRecord() {
     const r = state.today.record;
-    if (!r || !r.games) return;
+    if (!r || !(r.games || r.season_games)) return;
     const since = r.since ? shortDay.format(new Date(r.since + 'T12:00:00Z')) : '';
+    const pct = (c, n) => Math.round(100 * c / n) + '%';
+    const wl = (c, n) => `${c}-${n - c}`;
+    const bt = r.backtest || { games: 0, correct: 0 };
     const chip = $('#record-chip');
-    chip.innerHTML = `<strong>${r.model_correct}-${r.games - r.model_correct} · ${Math.round(100 * r.model_correct / r.games)}%</strong>model picks since ${esc(since)}`;
+    let t = '';
+    if (r.season_games) {
+      chip.innerHTML = `<strong>${wl(r.season_correct, r.season_games)} · ${pct(r.season_correct, r.season_games)}</strong>` +
+        (r.games ? `season · live ${wl(r.model_correct, r.games)} since ${esc(since)}` : 'season (backtested)');
+      t = `This season the model has picked the winner in <strong>${r.season_correct} of ${r.season_games}</strong> games (${pct(r.season_correct, r.season_games)}).`;
+      if (bt.games) t += ` <strong>${bt.correct} of ${bt.games}</strong> of those are backtested: games from before the site logged its picks, re-run with today's player ratings and each game's actual lineup, so they flatter the model a little.`;
+      if (r.games) t += ` The other <strong>${r.model_correct} of ${r.games}</strong> (${pct(r.model_correct, r.games)}) are live picks made before tip-off since ${esc(since)}.`;
+    } else {
+      chip.innerHTML = `<strong>${wl(r.model_correct, r.games)} · ${pct(r.model_correct, r.games)}</strong>model picks since ${esc(since)}`;
+      t = `The model picked the winner in <strong>${r.model_correct} of ${r.games}</strong> games since ${esc(since)} (${pct(r.model_correct, r.games)}).`;
+    }
+    chip.title = bt.games ? `Season record = ${bt.games} backtested games + ${r.games || 0} live pre-game picks` : '';
     chip.hidden = false;
-    let t = `The model picked the winner in <strong>${r.model_correct} of ${r.games}</strong> games since ${esc(since)} (${Math.round(100 * r.model_correct / r.games)}%).`;
-    if (r.dk_games) t += ` In the ${r.dk_games} games with a DraftKings line, the DraftKings favourite won ${r.dk_correct} and the model's pick won ${r.model_correct_same}.`;
+    if (r.dk_games) t += ` In the ${r.dk_games} live games with a DraftKings line, the DraftKings favourite won ${r.dk_correct} and the model's pick won ${r.model_correct_same}.`;
     $('#record').innerHTML = t;
   }
 
@@ -263,8 +276,7 @@
       item('GP', `${p.gp}${s.gs != null ? ` (${s.gs} GS)` : ''}`), item('MPG', one(p.mpg)),
       item('PTS', one(s.ppg)), item('REB', one(s.rpg)), item('AST', one(s.apg)), item('STL', one(s.spg)),
       item('BLK', one(s.bpg)), item('TOV', one(s.tpg)), item('FG', pc(s.fg)), item('3P', pc(s.fg3)),
-      item('FT', pc(s.ft)), item('TS', pc(s.ts)), item('USG', s.usg == null ? '–' : s.usg.toFixed(1) + '%'),
-      item('PER', one(s.per)), item('BPM', s.bpm == null ? '–' : sgn(s.bpm))].join('');
+      item('FT', pc(s.ft)), item('eFG', pc(s.efg)), item('BPM', s.bpm == null ? '–' : sgn(s.bpm))].join('');
   }
 
   function renderRatings() {

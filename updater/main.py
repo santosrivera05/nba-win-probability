@@ -222,6 +222,10 @@ def main():
         old = pd.read_csv(pred_path, dtype={"game_id": str}) if os.path.exists(pred_path) else pd.DataFrame()
         pd.concat([old, pd.DataFrame(rows)], ignore_index=True).to_csv(pred_path, index=False)
     record = track_record(pred_path, games)
+    try:
+        record = season_record(record, pred_path, games, elo_hist, box, rating, fallback, ens)
+    except Exception as e:
+        WARN.append(f"season record: {e}")
     results = recent_results(pred_path, games, names_by_tri(games, today))
     json.dump({"days": results}, open(os.path.join(SITE_DATA, "results.json"), "w"), default=_j)
     json.dump({"updated": now.strftime("%Y-%m-%d %H:%M %Z"), "season": C.SEASON,
@@ -252,8 +256,8 @@ def main():
                                   "gs": int(r["gs"]) if pd.notna(r.get("gs")) else None,
                                   "ppg": per_g("pts_tot"), "rpg": per_g("trb_tot"), "apg": per_g("ast_tot"),
                                   "spg": per_g("stl_tot"), "bpg": per_g("blk_tot"), "tpg": per_g("tov_tot"),
-                                  "fg": pct("fg_pct"), "fg3": pct("fg3_pct"), "ft": pct("ft_pct"), "ts": pct("ts"),
-                                  "usg": pct("usg"), "per": pct("per"), "bpm": pct("bpm")},
+                                  "fg": pct("fg_pct"), "fg3": pct("fg3_pct"), "ft": pct("ft_pct"), "efg": pct("efg"),
+                                  "bpm": pct("bpm")},
                         "off": round(r["off"], 2), "def": round(r["def"], 2), "total": round(r["total"], 2),
                         "off_est": round(r["off_c"], 2), "def_est": round(r["def_c"], 2),
                         "prior": round(r["prior_off"] + r["prior_def"], 2), "has_prior": bool(r["has_prior"]),
@@ -350,6 +354,46 @@ def track_record(pred_path, games):
         out.update(dk_games=int(len(d)), dk_correct=int(((d.p_draftkings > 0.5).astype(int) == w2).sum()),
                    model_correct_same=int(((d.p_model > 0.5).astype(int) == w2).sum()))
     return out
+
+
+def season_record(live, pred_path, games, elo_hist, box, rating, fallback, ens):
+    """Add a whole-season record: live picks where we logged one, plus a backtest for earlier finished games.
+
+    Backtested games use today's player ratings with each game's actual starters and bench (5+ minutes)
+    from the box score, pre-game Elo and back-to-backs, so they know things that weren't known on game day."""
+    live = dict(live or {"games": 0})
+    logged = set()
+    if os.path.exists(pred_path):
+        logged = set(pd.read_csv(pred_path, dtype={"game_id": str}).game_id)
+    pre = {(str(d)[:10], t): e for d, t, e, _ in elo_hist}
+    by_id = {b["game_id"]: b for b in box}
+    g = games.sort_values(["date", "game_id"])
+    last, n, correct, ll = {}, 0, 0, 0.0
+    for r in g.itertuples():
+        d = pd.Timestamp(r.date)
+        hb2b = int(r.home in last and (d - last[r.home]).days == 1)
+        ab2b = int(r.away in last and (d - last[r.away]).days == 1)
+        last[r.home] = last[r.away] = d
+        b = by_id.get(r.game_id)
+        if r.game_id in logged or b is None:
+            continue
+        def side(s):
+            pl = s["players"]
+            return ([rating.get(norm(x[0]), fallback) for x in pl if x[1]],
+                    [rating.get(norm(x[0]), fallback) for x in pl if not x[1] and x[2] >= 300])
+        hs, hb = side(b["H"])
+        as_, ab_ = side(b["A"])
+        ds = str(r.date)[:10]
+        f = M.features(hs, as_, hb, ab_, pre.get((ds, r.home), 1500.0), pre.get((ds, r.away), 1500.0), hb2b, ab2b)
+        p, _ = ens.predict(f)
+        w = int(r.home_pts > r.away_pts)
+        n += 1
+        correct += int((p > 0.5) == w)
+        ll += -(w * np.log(p) + (1 - w) * np.log(1 - p))
+    live["backtest"] = {"games": n, "correct": correct, "logloss": round(float(ll / n), 3) if n else None}
+    live["season_games"] = n + live.get("games", 0)
+    live["season_correct"] = correct + live.get("model_correct", 0)
+    return live
 
 
 if __name__ == "__main__":
