@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21 20:16 EST",
+ "updated": "2026-12-21 21:46 EST",
  "season": "2026-27",
  "games_played": 425,
  "books": {
@@ -13,7 +13,7 @@
   "hustle": false,
   "opp_zones": false
  },
- "odds_remaining": "490",
+ "odds_remaining": "489",
  "record": {
   "games": 17,
   "since": "2026-12-18",
@@ -41,8 +41,8 @@
    "arena": "Spectrum Center",
    "city": "Charlotte",
    "label": "",
-   "status": "Halftime",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "CHA",
     "city": "Charlotte",
@@ -290,8 +290,8 @@
    "arena": "Rocket Arena",
    "city": "Cleveland",
    "label": "",
-   "status": "Halftime",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "CLE",
     "city": "Cleveland",
@@ -519,8 +519,8 @@
    "arena": "Kia Center",
    "city": "Orlando",
    "label": "",
-   "status": "Halftime",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "ORL",
     "city": "Orlando",
@@ -774,7 +774,7 @@
    "arena": "Barclays Center",
    "city": "Brooklyn",
    "label": "",
-   "status": "9:18 - 2nd",
+   "status": "6:01 - 4th",
    "state": "in",
    "home": {
     "abbr": "BKN",
@@ -909,28 +909,21 @@
       "questionable": false
      },
      {
-      "name": "Ja Morant",
-      "pos": "G",
-      "rating": -0.58,
-      "rated": true,
-      "questionable": false
-     },
-     {
       "name": "Jayson Kent",
       "pos": "G",
       "rating": -0.5,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Scoot Henderson",
       "pos": "G",
       "rating": -2.34,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Sidy Cissoko",
       "pos": "G",
@@ -943,10 +936,20 @@
       "pos": "C",
       "rating": 1.43,
       "rated": true,
-      "questionable": false
+      "questionable": true
      }
     ],
     "injuries": [
+     {
+      "name": "Robert Williams III",
+      "status": "Day-To-Day",
+      "detail": "Williams (knee) has been ruled out for the remainder of Monday's game against Brooklyn."
+     },
+     {
+      "name": "Ja Morant",
+      "status": "Out",
+      "detail": "Morant (nose) won't return to Monday's game versus the Nets."
+     },
      {
       "name": "Damian Lillard",
       "status": "Out",
@@ -972,14 +975,14 @@
     "AB2B": 0.0,
     "HB2B": 1.0,
     "Elo Diff noG": -179.36,
-    "Starters Mean rtg Diff": -1.702,
-    "Bench Mean rtg Diff": 0.113,
-    "Bench Std Diff": -1.119,
-    "Starters Std Diff": -0.491
+    "Starters Mean rtg Diff": -1.35,
+    "Bench Mean rtg Diff": -0.575,
+    "Bench Std Diff": -1.125,
+    "Starters Std Diff": -0.908
    },
    "parts": {
-    "logreg": 0.3157,
-    "xgb": 0.3576
+    "logreg": 0.307,
+    "xgb": 0.3665
    },
    "books": {
     "draftkings": {
@@ -1003,7 +1006,7 @@
    "arena": "Kaseya Center",
    "city": "Miami",
    "label": "",
-   "status": "8:16 - 2nd",
+   "status": "6:38 - 4th",
    "state": "in",
    "home": {
     "abbr": "MIA",
@@ -1234,7 +1237,7 @@
    "arena": "Target Center",
    "city": "Minneapolis",
    "label": "",
-   "status": "7:58 - 1st",
+   "status": "3:28 - 3rd",
    "state": "in",
    "home": {
     "abbr": "MIN",
@@ -1475,7 +1478,7 @@
    "arena": "Smoothie King Center",
    "city": "New Orleans",
    "label": "",
-   "status": "7:53 - 1st",
+   "status": "22.0 - 3rd",
    "state": "in",
    "home": {
     "abbr": "NOP",
@@ -1618,7 +1621,7 @@
       "pos": "F",
       "rating": -1.56,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Zach Edey",
@@ -1680,6 +1683,11 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Jaylen Wells",
+      "status": "Day-To-Day",
+      "detail": "Wells is doubtful to return to Monday's game in New Orleans due to a neck injury."
+     },
      {
       "name": "Karim Lopez",
       "status": "Out",
@@ -1751,7 +1759,7 @@
    "arena": "Frost Bank Center",
    "city": "San Antonio",
    "label": "",
-   "status": "8:16 - 1st",
+   "status": "11:50 - 4th",
    "state": "in",
    "home": {
     "abbr": "SAS",
@@ -2078,7 +2086,7 @@
       "pos": "G",
       "rating": 2.45,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Sandro Mamukelashvili",
@@ -2093,11 +2101,6 @@
       "name": "Adou Thiero",
       "status": "Out",
       "detail": "Thiero (face) has been ruled out for Monday's game against the Pacers."
-     },
-     {
-      "name": "Matisse Thybulle",
-      "status": "Day-To-Day",
-      "detail": "Thybulle (knee) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times reports."
      }
     ]
    },
@@ -2171,13 +2174,6 @@
       "questionable": false
      },
      {
-      "name": "T.J. McConnell",
-      "pos": "G",
-      "rating": 1.49,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Jay Huff",
       "pos": "C",
       "rating": 0.33,
@@ -2194,14 +2190,9 @@
     ],
     "injuries": [
      {
-      "name": "Johnny Furphy",
-      "status": "Day-To-Day",
-      "detail": "Furphy (left knee injury management) is listed as questionable for Monday's game against the Lakers."
-     },
-     {
       "name": "T.J. McConnell",
-      "status": "Day-To-Day",
-      "detail": "McConnell (hamstring) is questionable for Monday's game against the Lakers."
+      "status": "Out",
+      "detail": "McConnell (hamstring) is out for Monday's meeting with the Lakers."
      },
      {
       "name": "Braden Smith",
@@ -2226,43 +2217,43 @@
     ]
    },
    "model": {
-    "home": 0.8287,
-    "away": 0.1713
+    "home": 0.8414,
+    "away": 0.1586
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": 230.23,
     "Starters Mean rtg Diff": 1.14,
-    "Bench Mean rtg Diff": 1.131,
-    "Bench Std Diff": 0.082,
+    "Bench Mean rtg Diff": 1.481,
+    "Bench Std Diff": 0.273,
     "Starters Std Diff": -0.167
    },
    "parts": {
-    "logreg": 0.8144,
-    "xgb": 0.8429
+    "logreg": 0.8304,
+    "xgb": 0.8523
    },
    "books": {
     "fanduel": {
-     "home": 0.7723,
-     "away": 0.2277,
-     "ml_home": -420,
-     "ml_away": 320,
-     "updated": "2026-12-22T01:20:17Z"
+     "home": 0.7685,
+     "away": 0.2315,
+     "ml_home": -400,
+     "ml_away": 315,
+     "updated": "2026-12-22T02:50:05Z"
     },
     "draftkings": {
      "home": 0.7707,
      "away": 0.2293,
      "ml_home": -406,
      "ml_away": 319,
-     "updated": "2026-12-22T01:19:38Z"
+     "updated": "2026-12-22T02:49:59Z"
     },
     "betmgm": {
-     "home": 0.7706,
-     "away": 0.2294,
-     "ml_home": -400,
-     "ml_away": 320,
-     "updated": "2026-12-22T01:20:04Z"
+     "home": 0.778,
+     "away": 0.222,
+     "ml_home": -425,
+     "ml_away": 333,
+     "updated": "2026-12-22T02:50:13Z"
     }
    }
   },
@@ -2506,25 +2497,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.2093,
-     "away": 0.7907,
-     "ml_home": 360,
-     "ml_away": -460,
-     "updated": "2026-12-22T01:20:17Z"
+     "home": 0.2236,
+     "away": 0.7764,
+     "ml_home": 330,
+     "ml_away": -420,
+     "updated": "2026-12-22T02:50:05Z"
     },
     "draftkings": {
      "home": 0.214,
      "away": 0.786,
      "ml_home": 349,
      "ml_away": -449,
-     "updated": "2026-12-22T01:19:38Z"
+     "updated": "2026-12-22T02:49:59Z"
     },
     "betmgm": {
-     "home": 0.2099,
-     "away": 0.7901,
-     "ml_home": 360,
+     "home": 0.2136,
+     "away": 0.7864,
+     "ml_home": 350,
      "ml_away": -450,
-     "updated": "2026-12-22T01:20:04Z"
+     "updated": "2026-12-22T02:50:13Z"
     }
    }
   }
