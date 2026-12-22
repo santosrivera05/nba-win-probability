@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21 16:21 EST",
+ "updated": "2026-12-21 20:16 EST",
  "season": "2026-27",
  "games_played": 425,
  "books": {
@@ -13,7 +13,7 @@
   "hustle": false,
   "opp_zones": false
  },
- "odds_remaining": "491",
+ "odds_remaining": "490",
  "record": {
   "games": 17,
   "since": "2026-12-18",
@@ -21,7 +21,14 @@
   "model_logloss": 0.74,
   "dk_games": 17,
   "dk_correct": 11,
-  "model_correct_same": 10
+  "model_correct_same": 10,
+  "backtest": {
+   "games": 408,
+   "correct": 284,
+   "logloss": 0.582
+  },
+  "season_games": 425,
+  "season_correct": 294
  },
  "warnings": [
   "nba_hustle: unavailable (https://stats.nba.com/stats/leaguehustlestatsplayer failed: ReadTimeout); its inputs use the league average",
@@ -34,8 +41,8 @@
    "arena": "Spectrum Center",
    "city": "Charlotte",
    "label": "",
-   "status": "12/21 - 7:00 PM EST",
-   "state": "pre",
+   "status": "Halftime",
+   "state": "in",
    "home": {
     "abbr": "CHA",
     "city": "Charlotte",
@@ -202,7 +209,7 @@
       "pos": "F",
       "rating": -0.13,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Adem Bona",
@@ -238,11 +245,6 @@
       "detail": "Embiid will be re-evaluated in one week due to a left ankle sprain/bone bruise, Kris Rhim of ESPN reports."
      },
      {
-      "name": "Dominick Barlow",
-      "status": "Day-To-Day",
-      "detail": "Barlow (illness) is probable for Monday's game against the Hornets."
-     },
-     {
       "name": "Ariel Hukporti",
       "status": "Out",
       "detail": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
@@ -267,28 +269,20 @@
     "xgb": 0.5865
    },
    "books": {
-    "fanduel": {
-     "home": 0.463,
-     "away": 0.537,
-     "ml_home": 108,
-     "ml_away": -126,
-     "updated": "2026-12-21T21:25:21Z"
-    },
     "draftkings": {
      "home": 0.4696,
-     "away": 0.5304,
-     "ml_home": 104,
-     "ml_away": -124,
-     "updated": "2026-12-21T21:25:28Z"
+     "away": 0.5304
+    },
+    "fanduel": {
+     "home": 0.463,
+     "away": 0.537
     },
     "betmgm": {
      "home": 0.4675,
-     "away": 0.5325,
-     "ml_home": 105,
-     "ml_away": -125,
-     "updated": "2026-12-21T21:25:10Z"
+     "away": 0.5325
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910160",
@@ -296,8 +290,8 @@
    "arena": "Rocket Arena",
    "city": "Cleveland",
    "label": "",
-   "status": "12/21 - 7:00 PM EST",
-   "state": "pre",
+   "status": "Halftime",
+   "state": "in",
    "home": {
     "abbr": "CLE",
     "city": "Cleveland",
@@ -354,13 +348,6 @@
     ],
     "bench": [
      {
-      "name": "Peyton Watson",
-      "pos": "G",
-      "rating": -1.73,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Meleek Thomas",
       "pos": "G",
       "rating": -1.21,
@@ -385,8 +372,8 @@
     "injuries": [
      {
       "name": "Peyton Watson",
-      "status": "Day-To-Day",
-      "detail": "Watson is listed as questionable for Monday's game against the Knicks due to lower-back soreness."
+      "status": "Out",
+      "detail": "Watson (back) has been ruled out for Monday's game against New York, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports."
      },
      {
       "name": "Nae'Qwan Tomlin",
@@ -467,6 +454,11 @@
     ],
     "injuries": [
      {
+      "name": "Jalen Brunson",
+      "status": "Out",
+      "detail": "Brunson received a cortisone shot to relieve the discomfort in his left wrist and is considered day-to-day, Stefan Bondy of The New York Post reports Monday."
+     },
+     {
       "name": "Miles McBride",
       "status": "Out",
       "detail": "McBride (groin) is listed as out for Monday's game versus Cleveland, Stefan Bondy of The New York Post reports."
@@ -475,11 +467,6 @@
       "name": "Landry Shamet",
       "status": "Out",
       "detail": "Shamet (calf) is out for Monday's game against the Cavaliers."
-     },
-     {
-      "name": "Jalen Brunson",
-      "status": "Out",
-      "detail": "Brunson (wrist) won't play in Monday's game against Cleveland, Stefan Bondy of The New York Post reports."
      },
      {
       "name": "Mohamed Diawara",
@@ -502,37 +489,29 @@
     "HB2B": 1.0,
     "Elo Diff noG": -95.68,
     "Starters Mean rtg Diff": 0.542,
-    "Bench Mean rtg Diff": 0.262,
-    "Bench Std Diff": -0.138,
+    "Bench Mean rtg Diff": 0.622,
+    "Bench Std Diff": -0.321,
     "Starters Std Diff": 0.169
    },
    "parts": {
-    "logreg": 0.6092,
-    "xgb": 0.6111
+    "logreg": 0.6358,
+    "xgb": 0.626
    },
    "books": {
-    "fanduel": {
-     "home": 0.5198,
-     "away": 0.4802,
-     "ml_home": -118,
-     "ml_away": 100,
-     "updated": "2026-12-21T21:25:21Z"
-    },
     "draftkings": {
      "home": 0.5252,
-     "away": 0.4748,
-     "ml_home": -121,
-     "ml_away": 102,
-     "updated": "2026-12-21T21:25:28Z"
+     "away": 0.4748
+    },
+    "fanduel": {
+     "home": 0.5198,
+     "away": 0.4802
     },
     "betmgm": {
      "home": 0.5217,
-     "away": 0.4783,
-     "ml_home": -120,
-     "ml_away": 100,
-     "updated": "2026-12-21T21:25:10Z"
+     "away": 0.4783
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910161",
@@ -540,8 +519,8 @@
    "arena": "Kia Center",
    "city": "Orlando",
    "label": "",
-   "status": "12/21 - 7:00 PM EST",
-   "state": "pre",
+   "status": "Halftime",
+   "state": "in",
    "home": {
     "abbr": "ORL",
     "city": "Orlando",
@@ -774,28 +753,20 @@
     "xgb": 0.87
    },
    "books": {
-    "fanduel": {
-     "home": 0.8119,
-     "away": 0.1881,
-     "ml_home": -550,
-     "ml_away": 410,
-     "updated": "2026-12-21T21:25:21Z"
-    },
     "draftkings": {
      "home": 0.8101,
-     "away": 0.1899,
-     "ml_home": -537,
-     "ml_away": 406,
-     "updated": "2026-12-21T21:25:28Z"
+     "away": 0.1899
+    },
+    "fanduel": {
+     "home": 0.8119,
+     "away": 0.1881
     },
     "betmgm": {
      "home": 0.8077,
-     "away": 0.1923,
-     "ml_home": -525,
-     "ml_away": 400,
-     "updated": "2026-12-21T21:25:10Z"
+     "away": 0.1923
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910162",
@@ -803,8 +774,8 @@
    "arena": "Barclays Center",
    "city": "Brooklyn",
    "label": "",
-   "status": "12/21 - 7:30 PM EST",
-   "state": "pre",
+   "status": "9:18 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "BKN",
     "city": "Brooklyn",
@@ -838,13 +809,6 @@
       "questionable": false
      },
      {
-      "name": "Day'Ron Sharpe",
-      "pos": "C",
-      "rating": 1.63,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Noah Clowney",
       "pos": "F",
       "rating": -2.04,
@@ -856,17 +820,17 @@
       "pos": "G",
       "rating": -1.35,
       "rated": true,
-      "questionable": true
-     }
-    ],
-    "bench": [
+      "questionable": false
+     },
      {
       "name": "Jordan Poole",
       "pos": "G",
       "rating": -0.81,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Keon Ellis",
       "pos": "G",
@@ -884,14 +848,9 @@
     ],
     "injuries": [
      {
-      "name": "Egor Demin",
-      "status": "Day-To-Day",
-      "detail": "Demin is listed as probable for Monday's game against Portland due to a right hip contusion."
-     },
-     {
       "name": "Day'Ron Sharpe",
-      "status": "Day-To-Day",
-      "detail": "Sharpe is listed as doubtful for Monday's game against Portland due to right hip impingement."
+      "status": "Out",
+      "detail": "Sharpe (hip) has been ruled out for Monday's game against the Trail Blazers."
      },
      {
       "name": "Mikel Brown Jr.",
@@ -989,11 +948,6 @@
     ],
     "injuries": [
      {
-      "name": "Jrue Holiday",
-      "status": "Day-To-Day",
-      "detail": "Holiday is questionable for Monday's game against the Nets due to left shoulder soreness."
-     },
-     {
       "name": "Damian Lillard",
       "status": "Out",
       "detail": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
@@ -1018,38 +972,30 @@
     "AB2B": 0.0,
     "HB2B": 1.0,
     "Elo Diff noG": -179.36,
-    "Starters Mean rtg Diff": -1.214,
-    "Bench Mean rtg Diff": 0.127,
-    "Bench Std Diff": -1.225,
-    "Starters Std Diff": -0.076
+    "Starters Mean rtg Diff": -1.702,
+    "Bench Mean rtg Diff": 0.113,
+    "Bench Std Diff": -1.119,
+    "Starters Std Diff": -0.491
    },
    "parts": {
-    "logreg": 0.3747,
-    "xgb": 0.4418
+    "logreg": 0.3157,
+    "xgb": 0.3576
    },
    "books": {
-    "fanduel": {
-     "home": 0.2631,
-     "away": 0.7369,
-     "ml_home": 265,
-     "ml_away": -330,
-     "updated": "2026-12-21T21:25:21Z"
-    },
     "draftkings": {
      "home": 0.254,
-     "away": 0.746,
-     "ml_home": 278,
-     "ml_away": -348,
-     "updated": "2026-12-21T21:25:28Z"
+     "away": 0.746
+    },
+    "fanduel": {
+     "home": 0.2631,
+     "away": 0.7369
     },
     "betmgm": {
      "home": 0.2611,
-     "away": 0.7389,
-     "ml_home": 270,
-     "ml_away": -325,
-     "updated": "2026-12-21T21:25:10Z"
+     "away": 0.7389
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910163",
@@ -1057,8 +1003,8 @@
    "arena": "Kaseya Center",
    "city": "Miami",
    "label": "",
-   "status": "12/21 - 7:30 PM EST",
-   "state": "pre",
+   "status": "8:16 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "MIA",
     "city": "Miami",
@@ -1147,16 +1093,10 @@
       "pos": "F",
       "rating": -0.48,
       "rated": true,
-      "questionable": true
+      "questionable": false
      }
     ],
-    "injuries": [
-     {
-      "name": "Andrew Wiggins",
-      "status": "Day-To-Day",
-      "detail": "Wiggins (back) is listed as questionable for Monday's game against the Bulls."
-     }
-    ]
+    "injuries": []
    },
    "away": {
     "abbr": "CHI",
@@ -1195,7 +1135,7 @@
       "pos": "C",
       "rating": -0.39,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Norman Powell",
@@ -1239,20 +1179,10 @@
       "pos": "F",
       "rating": -1.13,
       "rated": true,
-      "questionable": true
+      "questionable": false
      }
     ],
     "injuries": [
-     {
-      "name": "Noa Essengue",
-      "status": "Day-To-Day",
-      "detail": "Essengue (pelvis) is listed as questionable for Monday's game against Miami."
-     },
-     {
-      "name": "Nic Claxton",
-      "status": "Day-To-Day",
-      "detail": "Claxton is probable for Monday's game against the Heat due to right groin soreness."
-     },
      {
       "name": "Jalen Smith",
       "status": "Out",
@@ -1283,28 +1213,20 @@
     "xgb": 0.7367
    },
    "books": {
-    "fanduel": {
-     "home": 0.6947,
-     "away": 0.3053,
-     "ml_home": -260,
-     "ml_away": 215,
-     "updated": "2026-12-21T21:25:21Z"
-    },
     "draftkings": {
      "home": 0.7082,
-     "away": 0.2918,
-     "ml_home": -281,
-     "ml_away": 229,
-     "updated": "2026-12-21T21:25:28Z"
+     "away": 0.2918
+    },
+    "fanduel": {
+     "home": 0.6947,
+     "away": 0.3053
     },
     "betmgm": {
      "home": 0.7012,
-     "away": 0.2988,
-     "ml_home": -275,
-     "ml_away": 220,
-     "updated": "2026-12-21T21:25:10Z"
+     "away": 0.2988
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910164",
@@ -1312,8 +1234,8 @@
    "arena": "Target Center",
    "city": "Minneapolis",
    "label": "",
-   "status": "12/21 - 8:00 PM EST",
-   "state": "pre",
+   "status": "7:58 - 1st",
+   "state": "in",
    "home": {
     "abbr": "MIN",
     "city": "Minnesota",
@@ -1396,11 +1318,6 @@
       "name": "Bones Hyland",
       "status": "Out",
       "detail": "Hyland (ankle) has been ruled out for Monday's game against the Suns."
-     },
-     {
-      "name": "Terrence Shannon Jr.",
-      "status": "Out",
-      "detail": "Shannon (wrist) is questionable for Monday's game against Phoenix."
      },
      {
       "name": "Anthony Edwards",
@@ -1498,14 +1415,14 @@
     ],
     "injuries": [
      {
+      "name": "Collin Gillespie",
+      "status": "Out",
+      "detail": "Gillespie (ankle) has been ruled out for Monday's game against the Timberwolves."
+     },
+     {
       "name": "Koa Peat",
       "status": "Out",
       "detail": "Peat (ankle) has been ruled out for Monday's game against Minnesota due to left ankle bone edema."
-     },
-     {
-      "name": "Collin Gillespie",
-      "status": "Out",
-      "detail": "Gillespie (ankle) is listed as doubtful for Monday's game at Minnesota."
      },
      {
       "name": "Dillon Brooks",
@@ -1537,28 +1454,20 @@
     "xgb": 0.6059
    },
    "books": {
-    "fanduel": {
-     "home": 0.7369,
-     "away": 0.2631,
-     "ml_home": -330,
-     "ml_away": 265,
-     "updated": "2026-12-21T21:25:21Z"
-    },
     "draftkings": {
      "home": 0.7416,
-     "away": 0.2584,
-     "ml_home": -338,
-     "ml_away": 272,
-     "updated": "2026-12-21T21:25:28Z"
+     "away": 0.2584
+    },
+    "fanduel": {
+     "home": 0.7369,
+     "away": 0.2631
     },
     "betmgm": {
      "home": 0.7389,
-     "away": 0.2611,
-     "ml_home": -325,
-     "ml_away": 270,
-     "updated": "2026-12-21T21:25:10Z"
+     "away": 0.2611
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910165",
@@ -1566,8 +1475,8 @@
    "arena": "Smoothie King Center",
    "city": "New Orleans",
    "label": "",
-   "status": "12/21 - 8:00 PM EST",
-   "state": "pre",
+   "status": "7:53 - 1st",
+   "state": "in",
    "home": {
     "abbr": "NOP",
     "city": "New Orleans",
@@ -1591,7 +1500,7 @@
       "pos": "F",
       "rating": 1.06,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Zion Williamson",
@@ -1656,20 +1565,10 @@
       "pos": "F",
       "rating": -1.73,
       "rated": true,
-      "questionable": true
+      "questionable": false
      }
     ],
     "injuries": [
-     {
-      "name": "Trendon Watford",
-      "status": "Day-To-Day",
-      "detail": "Watford (ankle) is listed as questionable for Monday's game against Memphis."
-     },
-     {
-      "name": "Michael Porter Jr.",
-      "status": "Day-To-Day",
-      "detail": "Porter (illness) is questionable for Monday's game against the Grizzlies."
-     },
      {
       "name": "Bennedict Mathurin",
       "status": "Out",
@@ -1749,7 +1648,7 @@
       "pos": "C",
       "rating": -1.15,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Javon Small",
@@ -1782,11 +1681,6 @@
     ],
     "injuries": [
      {
-      "name": "Cameron Boozer",
-      "status": "Out",
-      "detail": "Boozer (ankle) is listed as questionable for Monday's game against New Orleans."
-     },
-     {
       "name": "Karim Lopez",
       "status": "Out",
       "detail": "Lopez (hamstring) has been ruled out for Monday's game at New Orleans."
@@ -1795,11 +1689,6 @@
       "name": "Quinten Post",
       "status": "Out",
       "detail": "Post (ankle) has been ruled out for Monday's game against New Orleans."
-     },
-     {
-      "name": "Isaiah Stewart",
-      "status": "Day-To-Day",
-      "detail": "Stewart (knee) is questionable for Monday's game against the Pelicans."
      },
      {
       "name": "Lawson Lovering",
@@ -1841,28 +1730,20 @@
     "xgb": 0.487
    },
    "books": {
-    "fanduel": {
-     "home": 0.3817,
-     "away": 0.6183,
-     "ml_home": 152,
-     "ml_away": -180,
-     "updated": "2026-12-21T21:25:21Z"
-    },
     "draftkings": {
      "home": 0.3752,
-     "away": 0.6248,
-     "ml_home": 156,
-     "ml_away": -186,
-     "updated": "2026-12-21T21:25:28Z"
+     "away": 0.6248
+    },
+    "fanduel": {
+     "home": 0.3817,
+     "away": 0.6183
     },
     "betmgm": {
      "home": 0.3813,
-     "away": 0.6187,
-     "ml_home": 150,
-     "ml_away": -185,
-     "updated": "2026-12-21T21:25:10Z"
+     "away": 0.6187
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910166",
@@ -1870,8 +1751,8 @@
    "arena": "Frost Bank Center",
    "city": "San Antonio",
    "label": "",
-   "status": "12/21 - 8:00 PM EST",
-   "state": "pre",
+   "status": "8:16 - 1st",
+   "state": "in",
    "home": {
     "abbr": "SAS",
     "city": "San Antonio",
@@ -2107,28 +1988,20 @@
     "xgb": 0.8284
    },
    "books": {
-    "fanduel": {
-     "home": 0.8017,
-     "away": 0.1983,
-     "ml_home": -500,
-     "ml_away": 385,
-     "updated": "2026-12-21T21:25:21Z"
-    },
     "draftkings": {
      "home": 0.8059,
-     "away": 0.1941,
-     "ml_home": -520,
-     "ml_away": 395,
-     "updated": "2026-12-21T21:25:28Z"
+     "away": 0.1941
+    },
+    "fanduel": {
+     "home": 0.8017,
+     "away": 0.1983
     },
     "betmgm": {
      "home": 0.8077,
-     "away": 0.1923,
-     "ml_home": -525,
-     "ml_away": 400,
-     "updated": "2026-12-21T21:25:10Z"
+     "away": 0.1923
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910167",
@@ -2219,7 +2092,7 @@
      {
       "name": "Adou Thiero",
       "status": "Out",
-      "detail": "Thiero (face) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times reports."
+      "detail": "Thiero (face) has been ruled out for Monday's game against the Pacers."
      },
      {
       "name": "Matisse Thybulle",
@@ -2371,25 +2244,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.7654,
-     "away": 0.2346,
-     "ml_home": -390,
-     "ml_away": 310,
-     "updated": "2026-12-21T21:25:21Z"
+     "home": 0.7723,
+     "away": 0.2277,
+     "ml_home": -420,
+     "ml_away": 320,
+     "updated": "2026-12-22T01:20:17Z"
     },
     "draftkings": {
      "home": 0.7707,
      "away": 0.2293,
      "ml_home": -406,
      "ml_away": 319,
-     "updated": "2026-12-21T21:25:28Z"
+     "updated": "2026-12-22T01:19:38Z"
     },
     "betmgm": {
-     "home": 0.7664,
-     "away": 0.2336,
+     "home": 0.7706,
+     "away": 0.2294,
      "ml_home": -400,
-     "ml_away": 310,
-     "updated": "2026-12-21T21:25:10Z"
+     "ml_away": 320,
+     "updated": "2026-12-22T01:20:04Z"
     }
    }
   },
@@ -2633,25 +2506,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.2045,
-     "away": 0.7955,
-     "ml_home": 370,
-     "ml_away": -480,
-     "updated": "2026-12-21T21:25:21Z"
+     "home": 0.2093,
+     "away": 0.7907,
+     "ml_home": 360,
+     "ml_away": -460,
+     "updated": "2026-12-22T01:20:17Z"
     },
     "draftkings": {
-     "home": 0.2036,
-     "away": 0.7964,
-     "ml_home": 372,
-     "ml_away": -484,
-     "updated": "2026-12-21T21:25:28Z"
+     "home": 0.214,
+     "away": 0.786,
+     "ml_home": 349,
+     "ml_away": -449,
+     "updated": "2026-12-22T01:19:38Z"
     },
     "betmgm": {
-     "home": 0.2031,
-     "away": 0.7969,
-     "ml_home": 375,
-     "ml_away": -475,
-     "updated": "2026-12-21T21:25:10Z"
+     "home": 0.2099,
+     "away": 0.7901,
+     "ml_home": 360,
+     "ml_away": -450,
+     "updated": "2026-12-22T01:20:04Z"
     }
    }
   }
