@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21 21:46 EST",
+ "updated": "2026-12-21 23:17 EST",
  "season": "2026-27",
  "games_played": 425,
  "books": {
@@ -13,7 +13,7 @@
   "hustle": false,
   "opp_zones": false
  },
- "odds_remaining": "489",
+ "odds_remaining": "488",
  "record": {
   "games": 17,
   "since": "2026-12-18",
@@ -774,8 +774,8 @@
    "arena": "Barclays Center",
    "city": "Brooklyn",
    "label": "",
-   "status": "6:01 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "BKN",
     "city": "Brooklyn",
@@ -1006,8 +1006,8 @@
    "arena": "Kaseya Center",
    "city": "Miami",
    "label": "",
-   "status": "6:38 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "MIA",
     "city": "Miami",
@@ -1237,8 +1237,8 @@
    "arena": "Target Center",
    "city": "Minneapolis",
    "label": "",
-   "status": "3:28 - 3rd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "MIN",
     "city": "Minnesota",
@@ -1478,8 +1478,8 @@
    "arena": "Smoothie King Center",
    "city": "New Orleans",
    "label": "",
-   "status": "22.0 - 3rd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "NOP",
     "city": "New Orleans",
@@ -1617,13 +1617,6 @@
       "questionable": false
      },
      {
-      "name": "Jaylen Wells",
-      "pos": "F",
-      "rating": -1.56,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Zach Edey",
       "pos": "C",
       "rating": -0.86,
@@ -1636,16 +1629,16 @@
       "rating": 3.54,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Jerami Grant",
       "pos": "F",
       "rating": -0.95,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Isaiah Stewart",
       "pos": "C",
@@ -1685,8 +1678,8 @@
     "injuries": [
      {
       "name": "Jaylen Wells",
-      "status": "Day-To-Day",
-      "detail": "Wells is doubtful to return to Monday's game in New Orleans due to a neck injury."
+      "status": "Out",
+      "detail": "Wells (neck) did not return to Monday's 102-90 win over the Pelicans, finishing with seven points (3-4 FG, 1-2 3Pt), two rebounds and one turnover in 11 minutes."
      },
      {
       "name": "Karim Lopez",
@@ -1728,14 +1721,14 @@
     "AB2B": 1.0,
     "HB2B": 1.0,
     "Elo Diff noG": -133.55,
-    "Starters Mean rtg Diff": -0.9,
-    "Bench Mean rtg Diff": 0.052,
-    "Bench Std Diff": -0.057,
-    "Starters Std Diff": -0.026
+    "Starters Mean rtg Diff": -1.022,
+    "Bench Mean rtg Diff": 0.098,
+    "Bench Std Diff": -0.169,
+    "Starters Std Diff": 0.086
    },
    "parts": {
-    "logreg": 0.4638,
-    "xgb": 0.487
+    "logreg": 0.4523,
+    "xgb": 0.4741
    },
    "books": {
     "draftkings": {
@@ -1759,8 +1752,8 @@
    "arena": "Frost Bank Center",
    "city": "San Antonio",
    "label": "",
-   "status": "11:50 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "SAS",
     "city": "San Antonio",
@@ -2017,8 +2010,8 @@
    "arena": "crypto.com Arena",
    "city": "Los Angeles",
    "label": "",
-   "status": "12/21 - 10:00 PM EST",
-   "state": "pre",
+   "status": "Halftime",
+   "state": "in",
    "home": {
     "abbr": "LAL",
     "city": "Los Angeles",
@@ -2234,28 +2227,20 @@
     "xgb": 0.8523
    },
    "books": {
-    "fanduel": {
-     "home": 0.7685,
-     "away": 0.2315,
-     "ml_home": -400,
-     "ml_away": 315,
-     "updated": "2026-12-22T02:50:05Z"
-    },
     "draftkings": {
      "home": 0.7707,
-     "away": 0.2293,
-     "ml_home": -406,
-     "ml_away": 319,
-     "updated": "2026-12-22T02:49:59Z"
+     "away": 0.2293
+    },
+    "fanduel": {
+     "home": 0.7685,
+     "away": 0.2315
     },
     "betmgm": {
      "home": 0.778,
-     "away": 0.222,
-     "ml_home": -425,
-     "ml_away": 333,
-     "updated": "2026-12-22T02:50:13Z"
+     "away": 0.222
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910168",
@@ -2263,8 +2248,8 @@
    "arena": "Intuit Dome",
    "city": "Inglewood",
    "label": "",
-   "status": "12/21 - 10:30 PM EST",
-   "state": "pre",
+   "status": "6:25 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "LAC",
     "city": "LA",
@@ -2496,28 +2481,20 @@
     "xgb": 0.1521
    },
    "books": {
-    "fanduel": {
-     "home": 0.2236,
-     "away": 0.7764,
-     "ml_home": 330,
-     "ml_away": -420,
-     "updated": "2026-12-22T02:50:05Z"
-    },
     "draftkings": {
      "home": 0.214,
-     "away": 0.786,
-     "ml_home": 349,
-     "ml_away": -449,
-     "updated": "2026-12-22T02:49:59Z"
+     "away": 0.786
+    },
+    "fanduel": {
+     "home": 0.2236,
+     "away": 0.7764
     },
     "betmgm": {
      "home": 0.2136,
-     "away": 0.7864,
-     "ml_home": 350,
-     "ml_away": -450,
-     "updated": "2026-12-22T02:50:13Z"
+     "away": 0.7864
     }
-   }
+   },
+   "pregame": true
   }
  ]
 }
