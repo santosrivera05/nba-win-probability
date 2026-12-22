@@ -76,6 +76,7 @@
       chip.innerHTML = `<strong>${wl(r.model_correct, r.games)} · ${pct(r.model_correct, r.games)}</strong>model picks since ${esc(since)}`;
       t = `The model picked the winner in <strong>${r.model_correct} of ${r.games}</strong> games since ${esc(since)} (${pct(r.model_correct, r.games)}).`;
     }
+    if (r.dk_games) chip.innerHTML += `<span class="vs-dk">Same ${r.dk_games} games: model ${wl(r.model_correct_same, r.dk_games)} · DraftKings ${wl(r.dk_correct, r.dk_games)}</span>`;
     chip.title = bt.games ? `Season record = ${bt.games} backtested games + ${r.games || 0} live pre-game picks` : '';
     chip.hidden = false;
     if (r.dk_games) t += ` In the ${r.dk_games} live games with a DraftKings line, the DraftKings favourite won ${r.dk_correct} and the model's pick won ${r.model_correct_same}.`;
