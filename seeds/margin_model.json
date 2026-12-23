@@ -1,0 +1,25 @@
+{
+ "intercept": 1.7825668300535817,
+ "coef": {
+  "AB2B": 1.9077478667364804,
+  "HB2B": -1.6364237761608815,
+  "Elo Diff noG": 0.005958613759625041,
+  "Starters Mean rtg Diff": 2.7337708743772993,
+  "Bench Mean rtg Diff": 1.0533093216582323,
+  "Bench Std Diff": 0.2019858696502874,
+  "Starters Std Diff": -0.18064679666636632
+ },
+ "prob_intercept": 0.013494998259152794,
+ "prob_slope": 0.13607538410737083,
+ "features": [
+  "AB2B",
+  "HB2B",
+  "Elo Diff noG",
+  "Starters Mean rtg Diff",
+  "Bench Mean rtg Diff",
+  "Bench Std Diff",
+  "Starters Std Diff"
+ ],
+ "trained_on": "2017-18..2025-26",
+ "games": 10749
+}

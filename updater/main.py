@@ -98,6 +98,28 @@ def update_box_cache(games, path):
     return cache
 
 
+LOCAL_NBA = os.path.expanduser(os.environ.get("NBA_LOCAL_DATA", "~/nba-data"))
+
+
+def local_nba(name):
+    """NBA.com tables the runner can't fetch itself (scripted requests are refused). They are refreshed through a
+    browser on the runner's computer into ~/nba-data/ (or NBA_LOCAL_DATA); the newest of that copy and the one in
+    data/cache/ is used, and copied into data/cache/ so the repo keeps the last good version."""
+    paths = [p for p in (os.path.join(LOCAL_NBA, name + ".csv"), os.path.join(CACHE, name + ".csv")) if os.path.exists(p)]
+    if not paths:
+        WARN.append(f"{name}: no copy found; its inputs use the league average")
+        return None
+    path = max(paths, key=os.path.getmtime)
+    df = pd.read_csv(path, dtype={"GAME_ID": str})
+    if path != os.path.join(CACHE, name + ".csv"):
+        df.to_csv(os.path.join(CACHE, name + ".csv"), index=False)
+    age_h = (time.time() - os.path.getmtime(path)) / 3600
+    log(f"{name}: {len(df)} rows from {path} ({age_h:.0f} h old)")
+    if age_h > 36:
+        WARN.append(f"{name}: newest copy is {age_h / 24:.1f} days old")
+    return df
+
+
 def optional(name, fn, *args):
     """Like cached(), but a source that has never worked returns None instead of stopping the run."""
     try:
@@ -134,9 +156,11 @@ def main():
     pp = cached("bbref_per_poss", F.bbref, C.BBREF_YEAR, "per_poss")
     ab = cached("bbref_advanced", F.bbref, C.BBREF_YEAR, "advanced")
     tb = cached("bbref_totals", F.bbref, C.BBREF_YEAR, "totals")
-    hustle = optional("nba_hustle", F.player_hustle, C.SEASON)
-    zones = optional("nba_opp_zones", F.player_opp_zones, C.SEASON)
-    inputs = M.build_inputs(pp, ab, tb, hustle, zones, team_games)
+    hustle = local_nba(f"nba_hustle_{C.SEASON}")
+    if hustle is None:
+        hustle = optional("nba_hustle", F.player_hustle, C.SEASON)
+    matchup = local_nba(f"nba_matchup_{C.SEASON}")
+    inputs = M.build_inputs(pp, ab, tb, hustle, matchup, team_games)
     if hustle is not None and inputs.charges.isna().mean() > 0.3:
         WARN.append(f"{inputs.charges.isna().sum()} players without NBA hustle match")
     prior = pd.read_csv(os.path.join(ROOT, C.PRIOR_FILE))
@@ -167,7 +191,7 @@ def main():
     yesterday = (day - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
     played_yday = set(games[games.date_et == yesterday].home) | set(games[games.date_et == yesterday].away) \
         if "date_et" in games else set()
-    ens = M.Ensemble(ROOT)
+    ens = M.MarginModel(ROOT)
     out_games = []
     for g in (today.sort_values(["time_utc", "game_id"]).itertuples() if len(today) else []):
         sides = {}
@@ -266,7 +290,7 @@ def main():
 
     meta = {"date": day_s, "updated": now.strftime("%Y-%m-%d %H:%M %Z"), "season": C.SEASON,
             "games_played": int(len(games)), "books": C.BOOKS,
-            "sources": {"hustle": hustle is not None, "opp_zones": zones is not None}, "odds_remaining": remaining,
+            "sources": {"hustle": hustle is not None, "matchup": matchup is not None}, "odds_remaining": remaining,
             "record": record, "warnings": WARN}
     json.dump({**meta, "games": out_games}, open(os.path.join(SITE_DATA, "today.json"), "w"), indent=1, default=_j)
     json.dump({**meta, "players": players}, open(os.path.join(SITE_DATA, "ratings.json"), "w"), default=_j)

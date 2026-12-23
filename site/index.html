@@ -86,10 +86,10 @@
       <div>
         <h2 class="foot-h">How the number is made</h2>
         <ol class="steps">
-          <li>Box scores, hustle stats and on-court opponent shooting are pulled every morning and before tip-off.</li>
+          <li>Box scores and season stats are pulled every morning and before tip-off.</li>
           <li>Each player's offensive and defensive RAPTOR is estimated from them, then shrunk toward last season by minutes played.</li>
           <li>Projected starters and bench come from each team's last games, minus players ruled out.</li>
-          <li>Starter and bench ratings, rest and team Elo go into two models, a logistic regression and a gradient-boosted tree model, and their probabilities are averaged.</li>
+          <li>Starter and bench ratings, rest and team Elo predict the home team's point margin, which is turned into a win probability.</li>
         </ol>
       </div>
       <div>
