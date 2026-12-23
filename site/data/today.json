@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "updated": "2026-12-22 19:03 EST",
+ "updated": "2026-12-22 20:30 EST",
  "season": "2026-27",
  "games_played": 435,
  "books": {
@@ -13,7 +13,7 @@
   "hustle": false,
   "opp_zones": false
  },
- "odds_remaining": "485",
+ "odds_remaining": "484",
  "record": {
   "games": 27,
   "since": "2026-12-18",
@@ -41,8 +41,8 @@
    "arena": "Capital One Arena",
    "city": "Washington",
    "label": "",
-   "status": "12/22 - 7:00 PM EST",
-   "state": "pre",
+   "status": "Halftime",
+   "state": "in",
    "home": {
     "abbr": "WAS",
     "city": "Washington",
@@ -286,26 +286,18 @@
    "books": {
     "draftkings": {
      "home": 0.4748,
-     "away": 0.5252,
-     "ml_home": 102,
-     "ml_away": -121,
-     "updated": "2026-12-23T00:06:43Z"
+     "away": 0.5252
     },
     "fanduel": {
      "home": 0.4802,
-     "away": 0.5198,
-     "ml_home": 100,
-     "ml_away": -118,
-     "updated": "2026-12-23T00:07:04Z"
+     "away": 0.5198
     },
     "betmgm": {
      "home": 0.4826,
-     "away": 0.5174,
-     "ml_home": -102,
-     "ml_away": -118,
-     "updated": "2026-12-23T00:06:44Z"
+     "away": 0.5174
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910170",
@@ -313,8 +305,8 @@
    "arena": "Paycom Center",
    "city": "Oklahoma City",
    "label": "",
-   "status": "12/22 - 8:00 PM EST",
-   "state": "pre",
+   "status": "3:33 - 1st",
+   "state": "in",
    "home": {
     "abbr": "OKC",
     "city": "Oklahoma City",
@@ -460,7 +452,7 @@
       "pos": "F",
       "rating": -1.24,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Isaiah Joe",
@@ -516,11 +508,6 @@
     ],
     "injuries": [
      {
-      "name": "John Collins",
-      "status": "Day-To-Day",
-      "detail": "Collins (right hamstring soreness) is questionable for Tuesday's game against the Thunder."
-     },
-     {
       "name": "Jalen Duren",
       "status": "Out",
       "detail": "Duren (hamstring) has been ruled out for Tuesday's game against the Thunder."
@@ -555,28 +542,20 @@
     "xgb": 0.5298
    },
    "books": {
-    "fanduel": {
-     "home": 0.5045,
-     "away": 0.4955,
-     "ml_home": -110,
-     "ml_away": -106,
-     "updated": "2026-12-23T00:07:04Z"
-    },
     "draftkings": {
      "home": 0.511,
-     "away": 0.489,
-     "ml_home": -114,
-     "ml_away": -104,
-     "updated": "2026-12-23T00:06:43Z"
+     "away": 0.489
+    },
+    "fanduel": {
+     "home": 0.5045,
+     "away": 0.4955
     },
     "betmgm": {
      "home": 0.5022,
-     "away": 0.4978,
-     "ml_home": -110,
-     "ml_away": -108,
-     "updated": "2026-12-23T00:06:44Z"
+     "away": 0.4978
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910171",
@@ -856,21 +835,21 @@
      "away": 0.5707,
      "ml_home": 124,
      "ml_away": -146,
-     "updated": "2026-12-23T00:07:04Z"
+     "updated": "2026-12-23T01:34:03Z"
     },
     "draftkings": {
      "home": 0.4193,
      "away": 0.5807,
      "ml_home": 129,
      "ml_away": -153,
-     "updated": "2026-12-23T00:06:43Z"
+     "updated": "2026-12-23T01:33:44Z"
     },
     "betmgm": {
      "home": 0.417,
      "away": 0.583,
      "ml_home": 130,
      "ml_away": -155,
-     "updated": "2026-12-23T00:06:44Z"
+     "updated": "2026-12-23T01:33:48Z"
     }
    }
   }
