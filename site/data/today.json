@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "updated": "2026-12-22 18:53 EST",
+ "updated": "2026-12-22 19:03 EST",
  "season": "2026-27",
  "games_played": 435,
  "books": {
@@ -13,7 +13,7 @@
   "hustle": false,
   "opp_zones": false
  },
- "odds_remaining": "487",
+ "odds_remaining": "485",
  "record": {
   "games": 27,
   "since": "2026-12-18",
@@ -289,21 +289,21 @@
      "away": 0.5252,
      "ml_home": 102,
      "ml_away": -121,
-     "updated": "2026-12-22T23:57:08Z"
+     "updated": "2026-12-23T00:06:43Z"
     },
     "fanduel": {
      "home": 0.4802,
      "away": 0.5198,
      "ml_home": 100,
      "ml_away": -118,
-     "updated": "2026-12-22T23:57:22Z"
+     "updated": "2026-12-23T00:07:04Z"
     },
     "betmgm": {
      "home": 0.4826,
      "away": 0.5174,
      "ml_home": -102,
      "ml_away": -118,
-     "updated": "2026-12-22T23:57:01Z"
+     "updated": "2026-12-23T00:06:44Z"
     }
    }
   },
@@ -560,21 +560,21 @@
      "away": 0.4955,
      "ml_home": -110,
      "ml_away": -106,
-     "updated": "2026-12-22T23:57:22Z"
+     "updated": "2026-12-23T00:07:04Z"
     },
     "draftkings": {
      "home": 0.511,
      "away": 0.489,
      "ml_home": -114,
      "ml_away": -104,
-     "updated": "2026-12-22T23:57:08Z"
+     "updated": "2026-12-23T00:06:43Z"
     },
     "betmgm": {
-     "home": 0.5043,
-     "away": 0.4957,
-     "ml_home": -112,
+     "home": 0.5022,
+     "away": 0.4978,
+     "ml_home": -110,
      "ml_away": -108,
-     "updated": "2026-12-22T23:57:01Z"
+     "updated": "2026-12-23T00:06:44Z"
     }
    }
   },
@@ -856,21 +856,21 @@
      "away": 0.5707,
      "ml_home": 124,
      "ml_away": -146,
-     "updated": "2026-12-22T23:57:22Z"
+     "updated": "2026-12-23T00:07:04Z"
     },
     "draftkings": {
      "home": 0.4193,
      "away": 0.5807,
      "ml_home": 129,
      "ml_away": -153,
-     "updated": "2026-12-22T23:57:08Z"
+     "updated": "2026-12-23T00:06:43Z"
     },
     "betmgm": {
-     "home": 0.414,
-     "away": 0.586,
+     "home": 0.417,
+     "away": 0.583,
      "ml_home": 130,
-     "ml_away": -160,
-     "updated": "2026-12-22T23:57:01Z"
+     "ml_away": -155,
+     "updated": "2026-12-23T00:06:44Z"
     }
    }
   }
