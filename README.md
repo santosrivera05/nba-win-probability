@@ -19,7 +19,8 @@ Each run:
 3. Computes each player's offensive and defensive RAPTOR with the formulas in `updater/config.py`
    (`adj_fg_pct` = opponent makes by zone x 0.5 / league zone FG%, over opponent attempts; DWS scaled to an 82-game pace),
    re-centres each half to a minutes-weighted mean of 0, then shrinks toward last season's shrunk rating
-   (k = 980 offense, 1450 defense; new players toward the 25th percentile).
+   (k = 550 offense, 750 defense; a returning player's prior is moved for age and for changing teams;
+   new players toward the 25th percentile).
 4. Runs Elo (K 20, home advantage 60, no margin multiplier) from the end of 2025-26, regressed 25% to 1500.
 5. Projects lineups: last game's starters minus players ESPN lists as Out (next-most-used player fills in); bench =
    non-starters with 5+ minutes in 3 of the last 5 games.
