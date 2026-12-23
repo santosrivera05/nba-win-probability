@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "updated": "2026-12-22 20:30 EST",
+ "updated": "2026-12-22 22:33 EST",
  "season": "2026-27",
  "games_played": 435,
  "books": {
@@ -13,7 +13,7 @@
   "hustle": false,
   "opp_zones": false
  },
- "odds_remaining": "484",
+ "odds_remaining": "483",
  "record": {
   "games": 27,
   "since": "2026-12-18",
@@ -41,8 +41,8 @@
    "arena": "Capital One Arena",
    "city": "Washington",
    "label": "",
-   "status": "Halftime",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "WAS",
     "city": "Washington",
@@ -305,7 +305,7 @@
    "arena": "Paycom Center",
    "city": "Oklahoma City",
    "label": "",
-   "status": "3:33 - 1st",
+   "status": "2:39 - 4th",
    "state": "in",
    "home": {
     "abbr": "OKC",
@@ -602,7 +602,7 @@
       "pos": "C",
       "rating": -1.07,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Brandin Podziemski",
@@ -616,7 +616,7 @@
       "pos": "G",
       "rating": -0.31,
       "rated": true,
-      "questionable": true
+      "questionable": false
      }
     ],
     "bench": [
@@ -644,9 +644,9 @@
     ],
     "injuries": [
      {
-      "name": "Charles Bassey",
-      "status": "Day-To-Day",
-      "detail": "Bassey (illness) is expected to play Tuesday against Dallas."
+      "name": "De'Anthony Melton",
+      "status": "Out",
+      "detail": "Melton (knee) has been ruled out for Tuesday's game against the Mavericks."
      },
      {
       "name": "Al Horford",
@@ -662,16 +662,6 @@
       "name": "Stephen Curry",
       "status": "Out",
       "detail": "Curry (elbow) is out for Tuesday's game against the Mavericks, per Brett Siegel of ClutchPoints.com."
-     },
-     {
-      "name": "Gary Payton II",
-      "status": "Day-To-Day",
-      "detail": "Payton is questionable for Tuesday's game against the Mavericks due to a left ankle sprain."
-     },
-     {
-      "name": "De'Anthony Melton",
-      "status": "Out",
-      "detail": "Melton (knee) is questionable for Tuesday's game against the Mavericks, Anthony Slater of ESPN.com reports."
      },
      {
       "name": "Moses Moody",
@@ -750,7 +740,7 @@
       "pos": "F",
       "rating": -0.17,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Santi Aldama",
@@ -781,19 +771,9 @@
       "detail": "Biberovic (heel) is listed as out for Tuesday's game against the Warriors."
      },
      {
-      "name": "Naji Marshall",
-      "status": "Day-To-Day",
-      "detail": "Marshall (shoulder) is listed as questionable for Tuesday's game against the Warriors, Mike Curtis of The Dallas Morning News reports."
-     },
-     {
       "name": "Jett Howard",
       "status": "Out",
       "detail": "Howard (knee) will remain on the inactive list for Tuesday's game against the Warriors."
-     },
-     {
-      "name": "Sergio de Larrea",
-      "status": "Out",
-      "detail": "De Larrea (knee) is probable for Tuesday's game against the Warriors."
      },
      {
       "name": "Kyrie Irving",
@@ -831,25 +811,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.4293,
-     "away": 0.5707,
-     "ml_home": 124,
-     "ml_away": -146,
-     "updated": "2026-12-23T01:34:03Z"
+     "home": 0.421,
+     "away": 0.579,
+     "ml_home": 128,
+     "ml_away": -152,
+     "updated": "2026-12-23T03:36:54Z"
     },
     "draftkings": {
      "home": 0.4193,
      "away": 0.5807,
      "ml_home": 129,
      "ml_away": -153,
-     "updated": "2026-12-23T01:33:44Z"
+     "updated": "2026-12-23T03:36:43Z"
     },
     "betmgm": {
      "home": 0.417,
      "away": 0.583,
      "ml_home": 130,
      "ml_away": -155,
-     "updated": "2026-12-23T01:33:48Z"
+     "updated": "2026-12-23T03:35:33Z"
     }
    }
   }
