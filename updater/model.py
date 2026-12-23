@@ -4,7 +4,6 @@ import numpy as np
 import pandas as pd
 from . import config as C
 from .names import norm
-from .fetch import ZONES
 
 
 # ------------------------------------------------------------------ RAPTOR
@@ -19,11 +18,11 @@ def _pick(df, *names):
     return pd.Series(np.nan, index=df.index)
 
 
-def build_inputs(per_poss, advanced_bb, totals_bb, hustle, zones, team_games):
+def build_inputs(per_poss, advanced_bb, totals_bb, hustle, team_games):
     """One row per player (keyed by normalised name) with every formula input.
 
     per_poss / advanced_bb / totals_bb: Basketball-Reference season tables
-    hustle, zones: stats.nba.com hustle totals and opponent FGM/FGA by zone while on court (may be None)
+    hustle: stats.nba.com hustle totals (may be None)
     team_games: {tricode: games played so far}
     """
     from .teams import from_bbref
@@ -72,20 +71,9 @@ def build_inputs(per_poss, advanced_bb, totals_bb, hustle, zones, team_games):
     p["contested"] = p.contested_tot * per100
     p["def_box_outs"] = p.dbox_tot * per100
 
-    # adj_fg_pct: opponent makes in each zone weighted by 0.5 / league FG% in that zone, over opponent attempts
-    if zones is not None and len(zones):
-        z = zones.copy()
-        num, den = 0, 0
-        for zn in ZONES:
-            zm, za = _num(z[zn + "|FGM"]).fillna(0), _num(z[zn + "|FGA"]).fillna(0)
-            lg = zm.sum() / za.sum() if za.sum() else 0.5
-            num = num + zm * (0.5 / lg)
-            den = den + za
-        z["adj_fg_pct"] = num / den.where(den > 0)
-        z["key"] = z.PLAYER_NAME.map(norm)
-        p = p.merge(z[["key", "adj_fg_pct"]].drop_duplicates("key"), on="key", how="left")
-    else:
-        p["adj_fg_pct"] = np.nan
+    # adj_fg_pct_matchup comes from NBA.com per-game matchup data, which the runner can't reach (NBA refuses
+    # scripted requests), so it is left missing and filled with the league average (0.5 by construction).
+    p["adj_fg_pct_matchup"] = np.nan
 
     # dws is a season total: scale to a full-season pace
     tg = p.team.map(team_games).astype(float)
@@ -97,7 +85,7 @@ def build_inputs(per_poss, advanced_bb, totals_bb, hustle, zones, team_games):
 
 
 # Typical 2017-22 values (minutes-weighted), used only if a source has never returned data
-TYPICAL = {"charges": 0.11, "contested": 11.9, "def_box_outs": 3.0, "adj_fg_pct": 0.5}
+TYPICAL = {"charges": 0.11, "contested": 11.9, "def_box_outs": 3.0, "adj_fg_pct_matchup": 0.5}
 
 
 def raptor_estimates(p):
@@ -129,7 +117,7 @@ def _age_shift(age, side):
 
 
 def shrink(p, prior):
-    """In-season shrinkage toward last season's shrunk rating, moved for age and team changes (C.K_OFF / C.K_DEF)."""
+    """In-season shrinkage toward last season's rating, moved for age and team changes (C.K_OFF / C.K_DEF; new players C.K_NEW_*)."""
     pr = prior.assign(key=prior.name.map(norm)).drop_duplicates("key")
     if "team" not in pr.columns:
         pr["team"] = np.nan
@@ -144,8 +132,10 @@ def shrink(p, prior):
     p["prior_off"] = p.prior_off.fillna(C.NEW_PLAYER_PRIOR["off"])
     p["prior_def"] = p.prior_def.fillna(C.NEW_PLAYER_PRIOR["def"])
     m = p["min"].fillna(0)
-    p["w_off"] = m / (m + C.K_OFF)
-    p["w_def"] = m / (m + C.K_DEF)
+    k_off = np.where(p.has_prior, C.K_OFF, C.K_NEW_OFF)
+    k_def = np.where(p.has_prior, C.K_DEF, C.K_NEW_DEF)
+    p["w_off"] = m / (m + k_off)
+    p["w_def"] = m / (m + k_def)
     p["off"] = p.w_off * p.off_c + (1 - p.w_off) * p.prior_off
     p["def"] = p.w_def * p.def_c + (1 - p.w_def) * p.prior_def
     p["total"] = p["off"] + p["def"]
@@ -244,39 +234,18 @@ def features(home_r, away_r, home_bench_r, away_bench_r, elo_h, elo_a, hb2b, ab2
     return f
 
 
-class Ensemble:
-    """Average of the logistic regression and XGBoost home-win probabilities.
-
-    The XGBoost model is evaluated straight from its saved JSON (same result as xgboost's predict to 1e-6),
-    so the runner doesn't need the xgboost library or OpenMP installed.
-    """
+class MarginModel:
+    """Point-margin model: ridge regression predicts the home margin from the 7 features, then a 1-variable
+    logistic turns the margin into P(home win). Coefficients are in raw feature units (seeds/margin_model.json)."""
 
     def __init__(self, root):
         import json, os
-        self.lr = json.load(open(os.path.join(root, C.LOGREG_FILE)))
-        learner = json.load(open(os.path.join(root, C.XGB_FILE)))["learner"]
-        bs = float(str(learner["learner_model_param"]["base_score"]).strip("[]"))
-        self.base_margin = math.log(bs / (1 - bs))
-        self.trees = [(t["left_children"], t["right_children"], t["split_indices"],
-                       [np.float32(v) for v in t["split_conditions"]])
-                      for t in learner["gradient_booster"]["model"]["trees"]]
-
-    def _xgb(self, x):
-        x = np.asarray(x, dtype=np.float32)
-        margin = self.base_margin
-        for lc, rc, si, sc in self.trees:
-            i = 0
-            while lc[i] != -1:
-                i = lc[i] if x[si[i]] < sc[i] else rc[i]
-            margin += float(sc[i])
-        return 1 / (1 + math.exp(-margin))
+        self.m = json.load(open(os.path.join(root, C.MARGIN_FILE)))
 
     def predict(self, f):
-        x = [float(f[k]) for k in C.MODEL_FEATURES]
-        z = self.lr["intercept"] + sum(self.lr["coef"][k] * v for k, v in zip(C.MODEL_FEATURES, x))
-        p_lr = 1 / (1 + math.exp(-z))
-        p_xgb = self._xgb(x)
-        return (p_lr + p_xgb) / 2, {"logreg": round(p_lr, 4), "xgb": round(p_xgb, 4)}
+        margin = self.m["intercept"] + sum(self.m["coef"][k] * float(f[k]) for k in C.MODEL_FEATURES)
+        p = 1 / (1 + math.exp(-(self.m["prob_intercept"] + self.m["prob_slope"] * margin)))
+        return p, {"margin": round(margin, 2)}
 
 
 # ------------------------------------------------------------------ odds

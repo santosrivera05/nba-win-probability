@@ -1,38 +1,43 @@
-"""Refit the game model (XGB v3 + logistic regression, Model_v3.ipynb settings) on all seasons and write seeds/.
+"""Refit the game model on all seasons and write seeds/margin_model.json.
 
-    python tools/train_model.py path/to/game_winner_dataset.csv
+Point-margin model (Santos's choice, 2026-12-23): ridge regression (alpha 1, standardised features) predicts the home
+point margin from the 7 features; a 1-variable logistic regression maps predicted margin to P(home win).
+
+    python tools/train_model.py path/to/game_winner_dataset_rolling.csv
 """
-import numpy as np, pandas as pd, xgboost as xgb, json
-from sklearn.linear_model import LogisticRegression
+import json, os, sys
+import numpy as np, pandas as pd
+from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.metrics import accuracy_score, log_loss
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import accuracy_score, log_loss, roc_auc_score
-import sys, os
+
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'seeds')
-d=pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else 'game_winner_dataset.csv').sort_values(['date','game_id']).reset_index(drop=True)
-F=['AB2B','HB2B','Elo Diff noG','Starters Mean rtg Diff','Bench Mean rtg Diff','Bench Std Diff','Starters Std Diff']
-X,y=d[F],d.Winner
-best=dict(learning_rate=0.02,max_depth=2,min_child_weight=1,reg_lambda=1)
-m=lambda yt,p:dict(acc=round(accuracy_score(yt,p>.5),4),ll=round(log_loss(yt,p),4),auc=round(roc_auc_score(yt,p),4))
-test=d.season.isin(['2024-25','2025-26']); train=~test
-fit=train&(d.season<'2023-24'); val=d.season=='2023-24'
-es=xgb.XGBClassifier(n_estimators=3000,subsample=.8,colsample_bytree=.8,eval_metric='logloss',early_stopping_rounds=50,random_state=123,**best)
-es.fit(X[fit],y[fit],eval_set=[(X[val],y[val])],verbose=False)
-n_tr=int(round((es.best_iteration+1)*train.sum()/fit.sum()))
-xt=xgb.XGBClassifier(n_estimators=n_tr,subsample=.8,colsample_bytree=.8,random_state=123,**best).fit(X[train],y[train])
-lt=make_pipeline(StandardScaler(),LogisticRegression(max_iter=2000)).fit(X[train],y[train])
-px,pl=xt.predict_proba(X[test])[:,1],lt.predict_proba(X[test])[:,1]
-print('trees',n_tr,'| test 2024-26: xgb',m(y[test],px),'logreg',m(y[test],pl),'ensemble',m(y[test],(px+pl)/2))
-# production: all seasons
-n_all=int(round(n_tr*len(d)/train.sum()))
-xa=xgb.XGBClassifier(n_estimators=n_all,subsample=.8,colsample_bytree=.8,random_state=123,**best).fit(X,y)
-xa.get_booster().save_model(os.path.join(OUT, 'xgb_v3.json'))
-la=make_pipeline(StandardScaler(),LogisticRegression(max_iter=2000)).fit(X,y)
-lr,sc=la.named_steps['logisticregression'],la.named_steps['standardscaler']
-raw=lr.coef_[0]/sc.scale_; ri=lr.intercept_[0]-(lr.coef_[0]*sc.mean_/sc.scale_).sum()
-json.dump({'features':F,'intercept':float(ri),'coef':dict(zip(F,map(float,raw))),'trained_on':'2013-14..2025-26','games':len(d),'xgb_trees':n_all,'xgb_params':best},open(os.path.join(OUT, 'logreg.json'),'w'),indent=1)
-print('all-data trees',n_all,'logreg', round(ri,4), {k:round(v,5) for k,v in zip(F,raw)})
-# sanity: ensemble reproduce via booster json
-b=xgb.Booster(); b.load_model(os.path.join(OUT, 'xgb_v3.json'))
-p=b.predict(xgb.DMatrix(X.iloc[:3]))
-print(p, xa.predict_proba(X.iloc[:3])[:,1])
+F = ['AB2B', 'HB2B', 'Elo Diff noG', 'Starters Mean rtg Diff', 'Bench Mean rtg Diff', 'Bench Std Diff', 'Starters Std Diff']
+d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else 'game_winner_dataset_rolling.csv').sort_values(['date', 'game_id']).reset_index(drop=True)
+y, margin = d.Winner, d.home_pts - d.away_pts
+
+
+def fit(rows):
+    m = make_pipeline(StandardScaler(), Ridge(alpha=1.0)).fit(d.loc[rows, F], margin[rows])
+    z = m.predict(d.loc[rows, F])
+    a = LogisticRegression(C=1e6).fit(z[:, None], y[rows])
+    sc, rg = m.named_steps['standardscaler'], m.named_steps['ridge']
+    coef = rg.coef_ / sc.scale_
+    icpt = rg.intercept_ - (rg.coef_ * sc.mean_ / sc.scale_).sum()
+    return {'intercept': float(icpt), 'coef': dict(zip(F, map(float, coef))),
+            'prob_intercept': float(a.intercept_[0]), 'prob_slope': float(a.coef_[0][0])}
+
+
+def predict(mod, X):
+    mg = mod['intercept'] + sum(mod['coef'][k] * X[k] for k in F)
+    return 1 / (1 + np.exp(-(mod['prob_intercept'] + mod['prob_slope'] * mg)))
+
+
+test = d.season.isin(['2024-25', '2025-26'])
+p = predict(fit(~test), d[test])
+print('test 2024-26 (trained 2017-24): acc %.4f  log loss %.4f' % (accuracy_score(y[test], p > .5), log_loss(y[test], p)))
+mod = fit(d.index == d.index)
+mod.update({'features': F, 'trained_on': f"{d.season.min()}..{d.season.max()}", 'games': int(len(d))})
+json.dump(mod, open(os.path.join(OUT, 'margin_model.json'), 'w'), indent=1)
+print(json.dumps(mod, indent=1))

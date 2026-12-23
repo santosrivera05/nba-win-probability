@@ -135,8 +135,7 @@ def main():
     ab = cached("bbref_advanced", F.bbref, C.BBREF_YEAR, "advanced")
     tb = cached("bbref_totals", F.bbref, C.BBREF_YEAR, "totals")
     hustle = optional("nba_hustle", F.player_hustle, C.SEASON)
-    zones = optional("nba_opp_zones", F.player_opp_zones, C.SEASON)
-    inputs = M.build_inputs(pp, ab, tb, hustle, zones, team_games)
+    inputs = M.build_inputs(pp, ab, tb, hustle, team_games)
     if hustle is not None and inputs.charges.isna().mean() > 0.3:
         WARN.append(f"{inputs.charges.isna().sum()} players without NBA hustle match")
     prior = pd.read_csv(os.path.join(ROOT, C.PRIOR_FILE))
@@ -167,7 +166,7 @@ def main():
     yesterday = (day - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
     played_yday = set(games[games.date_et == yesterday].home) | set(games[games.date_et == yesterday].away) \
         if "date_et" in games else set()
-    ens = M.Ensemble(ROOT)
+    ens = M.MarginModel(ROOT)
     out_games = []
     for g in (today.sort_values(["time_utc", "game_id"]).itertuples() if len(today) else []):
         sides = {}
@@ -266,7 +265,7 @@ def main():
 
     meta = {"date": day_s, "updated": now.strftime("%Y-%m-%d %H:%M %Z"), "season": C.SEASON,
             "games_played": int(len(games)), "books": C.BOOKS,
-            "sources": {"hustle": hustle is not None, "opp_zones": zones is not None}, "odds_remaining": remaining,
+            "sources": {"hustle": hustle is not None, "matchup": False}, "odds_remaining": remaining,
             "record": record, "warnings": WARN}
     json.dump({**meta, "games": out_games}, open(os.path.join(SITE_DATA, "today.json"), "w"), indent=1, default=_j)
     json.dump({**meta, "players": players}, open(os.path.join(SITE_DATA, "ratings.json"), "w"), default=_j)
