@@ -229,7 +229,7 @@
     { k: 'team', l: 'Team' },
     { k: 'gp', l: 'GP', i: 'Games played this season.' },
     { k: 'mpg', l: 'MPG', i: 'Minutes per game.' },
-    { k: 'off', l: 'Offense', i: 'Offensive RAPTOR after shrinking: points per 100 possessions added on offense compared with an average player. Blends this season\'s estimate with last season, weighted by minutes (half weight at 550 minutes). Last season's rating is first adjusted for age and for changing teams.' },
+    { k: 'off', l: 'Offense', i: 'Offensive RAPTOR after shrinking: points per 100 possessions added on offense compared with an average player. Blends this season\'s estimate with last season, weighted by minutes (half weight at 550 minutes). Last season\'s rating is first adjusted for age and for changing teams.' },
     { k: 'def', l: 'Defense', i: 'Defensive RAPTOR after shrinking: points per 100 possessions saved on defense compared with an average player. Half weight on this season at 750 minutes.' },
     { k: 'total', l: 'Total', i: 'Offense + defense. This is the rating the win-probability model uses.' },
     { k: 'change', l: 'Change', i: 'Change in total rating since the previous update.' },
