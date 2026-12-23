@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-23 14:23 EST",
+ "updated": "2026-12-23 14:42 EST",
  "season": "2026-27",
  "games_played": 438,
  "books": {
@@ -13,7 +13,7 @@
   "hustle": false,
   "opp_zones": false
  },
- "odds_remaining": "482",
+ "odds_remaining": "481",
  "record": {
   "games": 30,
   "since": "2026-12-18",
@@ -278,21 +278,21 @@
      "away": 0.4365,
      "ml_home": -142,
      "ml_away": 120,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.5624,
      "away": 0.4376,
      "ml_home": -142,
      "ml_away": 119,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
      "home": 0.5564,
      "away": 0.4436,
      "ml_home": -140,
      "ml_away": 115,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -539,21 +539,21 @@
      "away": 0.4004,
      "ml_home": -166,
      "ml_away": 140,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.5996,
      "away": 0.4004,
      "ml_home": -166,
      "ml_away": 140,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
      "home": 0.5991,
      "away": 0.4009,
      "ml_home": -165,
      "ml_away": 140,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -804,21 +804,21 @@
      "away": 0.7434,
      "ml_home": 275,
      "ml_away": -340,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.2596,
      "away": 0.7404,
      "ml_home": 270,
      "ml_away": -336,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
      "home": 0.2611,
      "away": 0.7389,
      "ml_home": 270,
      "ml_away": -325,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -1069,21 +1069,21 @@
      "away": 0.2136,
      "ml_home": -450,
      "ml_away": 350,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.7902,
      "away": 0.2098,
      "ml_home": -463,
      "ml_away": 358,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
      "home": 0.7917,
      "away": 0.2083,
      "ml_home": -475,
      "ml_away": 360,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -1348,25 +1348,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.1848,
-     "away": 0.8152,
-     "ml_home": 420,
-     "ml_away": -560,
-     "updated": "2026-12-23T19:27:24Z"
+     "home": 0.1962,
+     "away": 0.8038,
+     "ml_home": 390,
+     "ml_away": -510,
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.1907,
      "away": 0.8093,
      "ml_home": 404,
      "ml_away": -534,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
      "home": 0.1923,
      "away": 0.8077,
      "ml_home": 400,
      "ml_away": -525,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -1611,25 +1611,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.7532,
-     "away": 0.2468,
-     "ml_home": -360,
-     "ml_away": 290,
-     "updated": "2026-12-23T19:27:24Z"
+     "home": 0.7567,
+     "away": 0.2433,
+     "ml_home": -370,
+     "ml_away": 295,
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.7446,
      "away": 0.2554,
      "ml_home": -345,
      "ml_away": 276,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
      "home": 0.7472,
      "away": 0.2528,
      "ml_home": -350,
      "ml_away": 280,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -1887,21 +1887,21 @@
      "away": 0.3146,
      "ml_home": -250,
      "ml_away": 205,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.6798,
      "away": 0.3202,
      "ml_home": -242,
      "ml_away": 200,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
      "home": 0.6779,
      "away": 0.3221,
      "ml_home": -235,
      "ml_away": 200,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -2141,25 +2141,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.3536,
-     "away": 0.6464,
-     "ml_home": 172,
-     "ml_away": -205,
-     "updated": "2026-12-23T19:27:24Z"
+     "home": 0.3485,
+     "away": 0.6515,
+     "ml_home": 176,
+     "ml_away": -210,
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.3417,
      "away": 0.6583,
      "ml_home": 181,
      "ml_away": -218,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
-     "home": 0.3535,
-     "away": 0.6465,
-     "ml_home": 170,
+     "home": 0.3493,
+     "away": 0.6507,
+     "ml_home": 175,
      "ml_away": -210,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -2461,21 +2461,21 @@
      "away": 0.3099,
      "ml_home": -255,
      "ml_away": 210,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.6971,
      "away": 0.3029,
      "ml_home": -265,
      "ml_away": 217,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
-     "home": 0.7012,
-     "away": 0.2988,
-     "ml_home": -275,
-     "ml_away": 220,
-     "updated": "2026-12-23T19:27:23Z"
+     "home": 0.6889,
+     "away": 0.3111,
+     "ml_home": -250,
+     "ml_away": 210,
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -2720,21 +2720,21 @@
      "away": 0.8152,
      "ml_home": 420,
      "ml_away": -560,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.2093,
      "away": 0.7907,
      "ml_home": 359,
      "ml_away": -465,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
      "home": 0.2,
      "away": 0.8,
      "ml_home": 380,
      "ml_away": -500,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -2923,19 +2923,12 @@
       "rating": -4.09,
       "rated": true,
       "questionable": false
-     },
-     {
-      "name": "Jaylin Williams",
-      "pos": "F",
-      "rating": 1.64,
-      "rated": true,
-      "questionable": true
      }
     ],
     "injuries": [
      {
       "name": "Jaylin Williams",
-      "status": "Day-To-Day",
+      "status": "Out",
       "detail": "Williams (back) is out for Tuesday's game against the Pistons."
      },
      {
@@ -2971,21 +2964,21 @@
     ]
    },
    "model": {
-    "home": 0.3287,
-    "away": 0.6713
+    "home": 0.396,
+    "away": 0.604
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": -242.22,
     "Starters Mean rtg Diff": -2.29,
-    "Bench Mean rtg Diff": 0.172,
-    "Bench Std Diff": -0.883,
+    "Bench Mean rtg Diff": 1.297,
+    "Bench Std Diff": 0.241,
     "Starters Std Diff": -1.632
    },
    "parts": {
-    "logreg": 0.3431,
-    "xgb": 0.3142
+    "logreg": 0.4259,
+    "xgb": 0.3662
    },
    "books": {
     "fanduel": {
@@ -2993,21 +2986,21 @@
      "away": 0.5635,
      "ml_home": 120,
      "ml_away": -142,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.4593,
      "away": 0.5407,
      "ml_home": 109,
      "ml_away": -129,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
      "home": 0.4474,
      "away": 0.5526,
      "ml_home": 115,
      "ml_away": -135,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -3191,7 +3184,7 @@
       "pos": "G",
       "rating": -0.74,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Obi Toppin",
@@ -3223,6 +3216,11 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Kelly Oubre Jr.",
+      "status": "Day-To-Day",
+      "detail": "Oubre (illness) is questionable for Wednesday's game against the Suns."
+     },
      {
       "name": "T.J. McConnell",
       "status": "Day-To-Day",
@@ -3283,21 +3281,21 @@
      "away": 0.4493,
      "ml_home": -134,
      "ml_away": 114,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.5514,
      "away": 0.4486,
      "ml_home": -135,
      "ml_away": 114,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
-     "home": 0.5564,
-     "away": 0.4436,
-     "ml_home": -140,
+     "home": 0.5526,
+     "away": 0.4474,
+     "ml_home": -135,
      "ml_away": 115,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -3523,21 +3521,21 @@
      "away": 0.4035,
      "ml_home": -164,
      "ml_away": 138,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.5986,
      "away": 0.4014,
      "ml_home": -166,
      "ml_away": 139,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
-     "home": 0.5971,
-     "away": 0.4029,
+     "home": 0.5991,
+     "away": 0.4009,
      "ml_home": -165,
-     "ml_away": 138,
-     "updated": "2026-12-23T19:27:23Z"
+     "ml_away": 140,
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -3817,21 +3815,21 @@
      "away": 0.7175,
      "ml_home": 240,
      "ml_away": -295,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.281,
      "away": 0.719,
      "ml_home": 242,
      "ml_away": -297,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
-     "home": 0.2905,
-     "away": 0.7095,
-     "ml_home": 230,
-     "ml_away": -285,
-     "updated": "2026-12-23T19:27:23Z"
+     "home": 0.2825,
+     "away": 0.7175,
+     "ml_home": 240,
+     "ml_away": -295,
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   },
@@ -4102,21 +4100,21 @@
      "away": 0.6155,
      "ml_home": 150,
      "ml_away": -178,
-     "updated": "2026-12-23T19:27:24Z"
+     "updated": "2026-12-23T19:45:28Z"
     },
     "draftkings": {
      "home": 0.3903,
      "away": 0.6097,
      "ml_home": 146,
      "ml_away": -174,
-     "updated": "2026-12-23T19:26:40Z"
+     "updated": "2026-12-23T19:45:40Z"
     },
     "betmgm": {
      "home": 0.3908,
      "away": 0.6092,
      "ml_home": 145,
      "ml_away": -175,
-     "updated": "2026-12-23T19:27:23Z"
+     "updated": "2026-12-23T19:45:25Z"
     }
    }
   }
