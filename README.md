@@ -14,11 +14,13 @@ commits the new data and redeploys the site to GitHub Pages.
 
 Each run:
 1. Pulls the schedule, scores and new box scores from ESPN (cached in `data/cache/`).
-2. Pulls season totals: Basketball-Reference per-100, totals (for possessions) and advanced; NBA.com hustle (charges, contests, defensive box outs;
-   the only NBA.com request; if refused, the last copy or league averages are used).
+2. Pulls season totals: Basketball-Reference per-100, totals (for possessions) and advanced; NBA.com hustle totals and per-game matchup lines
+   (charges, contests, defensive box outs; shots defended). NBA.com refuses the runner's scripted requests, so these are
+   refreshed through a browser on the runner's computer into `~/nba-data/` (`nba_hustle_<season>.csv`,
+   `nba_matchup_<season>.csv`); the newest of that copy and `data/cache/` is used, with a warning past 36 hours.
 3. Computes each player's offensive and defensive RAPTOR with the formulas in `updater/config.py`
-   (DWS/OWS scaled to an 82-game pace; `adj_fg_pct_matchup` needs NBA.com per-game matchup data the runner can't
-   reach, so it is held at the league average of 0.5), re-centres each half to a minutes-weighted mean of 0, then
+   (DWS/OWS scaled to an 82-game pace; `adj_fg_pct_matchup` = (2PM x 0.5 / league 2P% + 3PM x 0.5 / league 3P%) / FGA
+   of shots defended, 20+ FGA defended, else league average), re-centres each half to a minutes-weighted mean of 0, then
    shrinks toward last season's rating (`seeds/prior_ratings_2027.csv`, the end-of-2025-26 ratings from the rolling
    training chain): w = minutes / (minutes + k), k = 850 offense, 1200 defense for returning players (prior moved for
    age and team changes), 390 / 290 for new players (prior = 25th percentile). Same settings the game model was trained with.

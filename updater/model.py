@@ -18,11 +18,12 @@ def _pick(df, *names):
     return pd.Series(np.nan, index=df.index)
 
 
-def build_inputs(per_poss, advanced_bb, totals_bb, hustle, team_games):
+def build_inputs(per_poss, advanced_bb, totals_bb, hustle, matchup, team_games):
     """One row per player (keyed by normalised name) with every formula input.
 
     per_poss / advanced_bb / totals_bb: Basketball-Reference season tables
     hustle: stats.nba.com hustle totals (may be None)
+    matchup: per-game matchup lines from boxscoredefensivev2 (GAME_ID, PLAYER_NAME, MFGM, MFGA, MFG3M, MFG3A; may be None)
     team_games: {tricode: games played so far}
     """
     from .teams import from_bbref
@@ -71,9 +72,21 @@ def build_inputs(per_poss, advanced_bb, totals_bb, hustle, team_games):
     p["contested"] = p.contested_tot * per100
     p["def_box_outs"] = p.dbox_tot * per100
 
-    # adj_fg_pct_matchup comes from NBA.com per-game matchup data, which the runner can't reach (NBA refuses
-    # scripted requests), so it is left missing and filled with the league average (0.5 by construction).
-    p["adj_fg_pct_matchup"] = np.nan
+    # adj_fg_pct_matchup: shots a player defended (NBA.com matchup data), 2PM x 0.5 / league 2P% + 3PM x 0.5 / league 3P%,
+    # over FGA defended; needs 20+ FGA defended (else the league average). League % come from the matchup totals.
+    if matchup is not None and len(matchup):
+        mt = matchup.copy()
+        for c in ("MFGM", "MFGA", "MFG3M", "MFG3A"):
+            mt[c] = _num(mt[c]).fillna(0)
+        p2 = (mt.MFGM - mt.MFG3M).sum() / max((mt.MFGA - mt.MFG3A).sum(), 1)
+        p3 = mt.MFG3M.sum() / max(mt.MFG3A.sum(), 1)
+        mt["madj"] = (mt.MFGM - mt.MFG3M) * 0.5 / p2 + mt.MFG3M * 0.5 / p3
+        mt["key"] = mt.PLAYER_NAME.map(norm)
+        g = mt.groupby("key")[["madj", "MFGA"]].sum()
+        adj = (g.madj / g.MFGA.where(g.MFGA >= 20)).rename("adj_fg_pct_matchup")
+        p = p.merge(adj, left_on="key", right_index=True, how="left")
+    else:
+        p["adj_fg_pct_matchup"] = np.nan
 
     # dws is a season total: scale to a full-season pace
     tg = p.team.map(team_games).astype(float)
