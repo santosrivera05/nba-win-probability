@@ -4,7 +4,7 @@ A static site that lists today's NBA games with the home/away win probability fr
 point-margin model, next to the no-vig probability at DraftKings, FanDuel, BetMGM and Caesars, plus a
 season-to-date player RAPTOR table.
 
-https://santosrivera05.github.io/nba-win-probability/#ratings
+https://santosrivera05.github.io/nba-win-probability/#games
 
 ## How it updates
 NBA.com and cdn.nba.com refuse requests from GitHub's own servers (tested: HTTP 403 / timeouts), so the data job runs on a
