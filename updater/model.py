@@ -120,12 +120,27 @@ def raptor_estimates(p):
     return p
 
 
+def _age_shift(age, side):
+    """Expected change from last season for a player of this age (C.PRIOR_AGE_SHIFT); unknown age -> 0."""
+    out = pd.Series(0.0, index=age.index)
+    for upper, shift in reversed(C.PRIOR_AGE_SHIFT[side]):
+        out[age <= upper] = shift
+    return out.where(age.notna(), 0.0)
+
+
 def shrink(p, prior):
-    """In-season shrinkage toward last season's shrunk rating (k 980 / 1450)."""
+    """In-season shrinkage toward last season's shrunk rating, moved for age and team changes (C.K_OFF / C.K_DEF)."""
     pr = prior.assign(key=prior.name.map(norm)).drop_duplicates("key")
-    p = p.merge(pr[["key", "off_shr", "def_shr"]].rename(columns={"off_shr": "prior_off", "def_shr": "prior_def"}),
-                on="key", how="left")
+    if "team" not in pr.columns:
+        pr["team"] = np.nan
+    p = p.merge(pr[["key", "off_shr", "def_shr", "team"]].rename(
+        columns={"off_shr": "prior_off", "def_shr": "prior_def", "team": "prior_team"}), on="key", how="left")
     p["has_prior"] = p.prior_off.notna()
+    changed = p.has_prior & p.prior_team.notna() & p.team.notna() & (p.team != p.prior_team)
+    p["changed_team"] = changed
+    for side in ("off", "def"):
+        shift = _age_shift(p.age, side) + changed * C.PRIOR_TEAM_CHANGE_SHIFT[side]
+        p["prior_" + side] = p["prior_" + side] + shift.where(p.has_prior, 0.0)
     p["prior_off"] = p.prior_off.fillna(C.NEW_PLAYER_PRIOR["off"])
     p["prior_def"] = p.prior_def.fillna(C.NEW_PLAYER_PRIOR["def"])
     m = p["min"].fillna(0)

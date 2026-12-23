@@ -11,9 +11,15 @@ ELO_K = 20
 ELO_HOME_ADV = 60
 ELO_REGRESS = 0.25          # share pulled back to 1500 at a new season
 
-# In-season shrinkage (raptor_shrinkage.R, prior = last season's shrunk rating)
-K_OFF = 980
-K_DEF = 1450
+# In-season shrinkage toward last season's shrunk rating. k = in-season noise / real year-to-year change,
+# fitted on 2014-26 player-season pairs (2026-12-23; was 980 / 1450, which were fitted to predict NEXT season)
+K_OFF = 550
+K_DEF = 750
+# Shift added to a returning player's prior before shrinking: expected change from last season by age
+# (upper bound of each age bucket -> shift) and for changing teams. Minutes-weighted fit on 2014-26 pairs.
+PRIOR_AGE_SHIFT = {"off": [(22, 0.37), (25, 0.21), (28, 0.21), (31, 0.04), (99, 0.0)],
+                   "def": [(22, 0.12), (25, 0.08), (28, 0.04), (31, -0.03), (99, -0.08)]}
+PRIOR_TEAM_CHANGE_SHIFT = {"off": -0.46, "def": -0.11}
 NEW_PLAYER_PRIOR = {"off": -1.236, "def": -0.554}   # 25th percentile of 2026 shrunk off/def
 FULL_SEASON_GAMES = 82      # ows/dws are scaled to a full-season pace: x * 82 / team games played
 
