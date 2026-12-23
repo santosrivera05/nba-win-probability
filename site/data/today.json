@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-23 14:42 EST",
+ "updated": "2026-12-23 15:21 EST",
  "season": "2026-27",
  "games_played": 438,
  "books": {
@@ -10,10 +10,10 @@
   "williamhill_us": "Caesars"
  },
  "sources": {
-  "hustle": false,
-  "opp_zones": false
+  "hustle": true,
+  "matchup": true
  },
- "odds_remaining": "481",
+ "odds_remaining": "480",
  "record": {
   "games": 30,
   "since": "2026-12-18",
@@ -24,16 +24,13 @@
   "model_correct_same": 18,
   "backtest": {
    "games": 408,
-   "correct": 285,
-   "logloss": 0.572
+   "correct": 287,
+   "logloss": 0.576
   },
   "season_games": 438,
-  "season_correct": 303
+  "season_correct": 305
  },
- "warnings": [
-  "nba_hustle: unavailable (https://stats.nba.com/stats/leaguehustlestatsplayer failed: ReadTimeout); its inputs use the league average",
-  "nba_opp_zones: unavailable (https://stats.nba.com/stats/leaguedashplayershotlocations failed: ReadTimeout); its inputs use the league average"
- ],
+ "warnings": [],
  "games": [
   {
    "game_id": "401910172",
@@ -64,35 +61,35 @@
      {
       "name": "Onyeka Okongwu",
       "pos": "F",
-      "rating": 1.34,
+      "rating": 1.37,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Nickeil Alexander-Walker",
       "pos": "G",
-      "rating": 1.22,
+      "rating": 0.01,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Luguentz Dort",
       "pos": "G",
-      "rating": -1.92,
+      "rating": -2.2,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Dyson Daniels",
       "pos": "G",
-      "rating": 4.12,
+      "rating": 4.2,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Kingston Flemings",
       "pos": "G",
-      "rating": -2.36,
+      "rating": -3.47,
       "rated": true,
       "questionable": false
      }
@@ -101,21 +98,21 @@
      {
       "name": "Corey Kispert",
       "pos": "F",
-      "rating": -0.27,
+      "rating": -0.95,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Zuby Ejiofor",
       "pos": "F",
-      "rating": -1.67,
+      "rating": -1.79,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jock Landale",
       "pos": "C",
-      "rating": -1.23,
+      "rating": -1.36,
       "rated": true,
       "questionable": false
      }
@@ -174,35 +171,35 @@
      {
       "name": "Duncan Robinson",
       "pos": "F",
-      "rating": 1.14,
+      "rating": 0.69,
       "rated": true,
       "questionable": false
      },
      {
       "name": "John Collins",
       "pos": "F",
-      "rating": -1.81,
+      "rating": -1.84,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Isaiah Joe",
       "pos": "G",
-      "rating": 2.26,
+      "rating": 2.44,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ausar Thompson",
       "pos": "G",
-      "rating": 3.14,
+      "rating": 3.78,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Daniss Jenkins",
       "pos": "G",
-      "rating": 0.6,
+      "rating": 0.51,
       "rated": true,
       "questionable": false
      }
@@ -211,28 +208,28 @@
      {
       "name": "Kevin Huerter",
       "pos": "G",
-      "rating": -0.51,
+      "rating": 0.29,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ronald Holland II",
       "pos": "F",
-      "rating": -0.24,
+      "rating": 0.44,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ebuka Okorie",
       "pos": "G",
-      "rating": -2.35,
+      "rating": -3.44,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Tolu Smith",
       "pos": "F",
-      "rating": -1.37,
+      "rating": -3.32,
       "rated": true,
       "questionable": false
      }
@@ -256,43 +253,42 @@
     ]
    },
    "model": {
-    "home": 0.5538,
-    "away": 0.4462
+    "home": 0.5119,
+    "away": 0.4881
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": -5.92,
-    "Starters Mean rtg Diff": -0.586,
-    "Bench Mean rtg Diff": 0.061,
-    "Bench Std Diff": -0.24,
-    "Starters Std Diff": 0.695
+    "Starters Mean rtg Diff": -1.134,
+    "Bench Mean rtg Diff": 0.141,
+    "Bench Std Diff": -1.531,
+    "Starters Std Diff": 0.793
    },
    "parts": {
-    "logreg": 0.5611,
-    "xgb": 0.5466
+    "margin": 0.25
    },
    "books": {
     "fanduel": {
-     "home": 0.5635,
-     "away": 0.4365,
-     "ml_home": -142,
-     "ml_away": 120,
-     "updated": "2026-12-23T19:45:28Z"
+     "home": 0.5742,
+     "away": 0.4258,
+     "ml_home": -148,
+     "ml_away": 126,
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.5624,
      "away": 0.4376,
      "ml_home": -142,
      "ml_away": 119,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
-     "home": 0.5564,
-     "away": 0.4436,
-     "ml_home": -140,
-     "ml_away": 115,
-     "updated": "2026-12-23T19:45:25Z"
+     "home": 0.5656,
+     "away": 0.4344,
+     "ml_home": -145,
+     "ml_away": 120,
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -325,35 +321,35 @@
      {
       "name": "Tristan da Silva",
       "pos": "F",
-      "rating": -0.16,
+      "rating": -0.91,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Nikola Vucevic",
       "pos": "C",
-      "rating": -0.49,
+      "rating": 0.16,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Wendell Carter Jr.",
       "pos": "C",
-      "rating": -0.3,
+      "rating": 0.38,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Desmond Bane",
       "pos": "G",
-      "rating": 1.98,
+      "rating": 2.17,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jalen Suggs",
       "pos": "G",
-      "rating": 0.93,
+      "rating": 1.96,
       "rated": true,
       "questionable": false
      }
@@ -362,21 +358,21 @@
      {
       "name": "Anthony Black",
       "pos": "G",
-      "rating": 0.33,
+      "rating": 0.49,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Kevin Porter Jr.",
       "pos": "G",
-      "rating": 1.02,
+      "rating": 1.48,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jevon Carter",
       "pos": "G",
-      "rating": -0.5,
+      "rating": -0.33,
       "rated": true,
       "questionable": false
      }
@@ -440,35 +436,35 @@
      {
       "name": "Brandon Miller",
       "pos": "F",
-      "rating": -0.42,
+      "rating": 0.09,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Naz Reid",
       "pos": "C",
-      "rating": -1.72,
+      "rating": -0.74,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Grayson Allen",
       "pos": "G",
-      "rating": 1.97,
+      "rating": 1.58,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Coby White",
       "pos": "G",
-      "rating": 1.03,
+      "rating": -0.04,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ryan Kalkbrenner",
       "pos": "C",
-      "rating": 0.11,
+      "rating": 0.48,
       "rated": true,
       "questionable": false
      }
@@ -477,28 +473,28 @@
      {
       "name": "Grant Williams",
       "pos": "F",
-      "rating": 0.27,
+      "rating": 0.18,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Christian Anderson",
       "pos": "G",
-      "rating": -1.04,
+      "rating": -2.77,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Dennis Schroder",
       "pos": "G",
-      "rating": -3.06,
+      "rating": -3.28,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Tidjane Salaun",
       "pos": "F",
-      "rating": 0.4,
+      "rating": -0.97,
       "rated": true,
       "questionable": false
      }
@@ -517,21 +513,20 @@
     ]
    },
    "model": {
-    "home": 0.6842,
-    "away": 0.3158
+    "home": 0.6886,
+    "away": 0.3114
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": 78.96,
-    "Starters Mean rtg Diff": 0.198,
-    "Bench Mean rtg Diff": 1.141,
-    "Bench Std Diff": -0.769,
-    "Starters Std Diff": -0.322
+    "Starters Mean rtg Diff": 0.478,
+    "Bench Mean rtg Diff": 2.257,
+    "Bench Std Diff": -0.648,
+    "Starters Std Diff": 0.397
    },
    "parts": {
-    "logreg": 0.6805,
-    "xgb": 0.6879
+    "margin": 5.73
    },
    "books": {
     "fanduel": {
@@ -539,21 +534,21 @@
      "away": 0.4004,
      "ml_home": -166,
      "ml_away": 140,
-     "updated": "2026-12-23T19:45:28Z"
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.5996,
      "away": 0.4004,
      "ml_home": -166,
      "ml_away": 140,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
      "home": 0.5991,
      "away": 0.4009,
      "ml_home": -165,
      "ml_away": 140,
-     "updated": "2026-12-23T19:45:25Z"
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -586,35 +581,35 @@
      {
       "name": "Anthony Davis",
       "pos": "F",
-      "rating": 2.26,
+      "rating": 3.03,
       "rated": true,
       "questionable": true
      },
      {
       "name": "AJ Dybantsa",
       "pos": "F",
-      "rating": -2.54,
+      "rating": -3.36,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Kyshawn George",
       "pos": "F",
-      "rating": -0.27,
+      "rating": -0.48,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Alex Sarr",
       "pos": "C",
-      "rating": 0.04,
+      "rating": 0.42,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Trae Young",
       "pos": "G",
-      "rating": 2.3,
+      "rating": 1.67,
       "rated": true,
       "questionable": false
      }
@@ -623,35 +618,35 @@
      {
       "name": "Will Riley",
       "pos": "G",
-      "rating": -2.65,
+      "rating": -2.82,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Bilal Coulibaly",
       "pos": "G",
-      "rating": -1.9,
+      "rating": -1.21,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Tre Johnson",
       "pos": "G",
-      "rating": -3.75,
+      "rating": -4.4,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Bub Carrington",
       "pos": "G",
-      "rating": -2.65,
+      "rating": -3.38,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Khris Middleton",
       "pos": "F",
-      "rating": -4.4,
+      "rating": -4.37,
       "rated": true,
       "questionable": false
      }
@@ -700,14 +695,14 @@
      {
       "name": "Jarrett Allen",
       "pos": "C",
-      "rating": 1.17,
+      "rating": 2.1,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Evan Mobley",
       "pos": "C",
-      "rating": 1.66,
+      "rating": 3.25,
       "rated": true,
       "questionable": false
      },
@@ -721,14 +716,14 @@
      {
       "name": "Donovan Mitchell",
       "pos": "G",
-      "rating": 3.72,
+      "rating": 3.34,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Sam Merrill",
       "pos": "G",
-      "rating": 0.81,
+      "rating": 1.18,
       "rated": true,
       "questionable": false
      }
@@ -737,28 +732,28 @@
      {
       "name": "Meleek Thomas",
       "pos": "G",
-      "rating": -1.0,
+      "rating": -1.57,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Peyton Watson",
       "pos": "G",
-      "rating": -2.13,
+      "rating": -1.52,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Craig Porter Jr.",
       "pos": "G",
-      "rating": 0.15,
+      "rating": -0.06,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Thomas Bryant",
       "pos": "C",
-      "rating": -0.06,
+      "rating": -0.62,
       "rated": true,
       "questionable": false
      }
@@ -782,21 +777,20 @@
     ]
    },
    "model": {
-    "home": 0.1617,
-    "away": 0.8383
+    "home": 0.2193,
+    "away": 0.7807
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 1.0,
     "Elo Diff noG": -140.39,
-    "Starters Mean rtg Diff": -1.66,
-    "Bench Mean rtg Diff": -2.31,
-    "Bench Std Diff": -0.013,
-    "Starters Std Diff": 0.736
+    "Starters Mean rtg Diff": -2.264,
+    "Bench Mean rtg Diff": -2.293,
+    "Bench Std Diff": 0.544,
+    "Starters Std Diff": 1.358
    },
    "parts": {
-    "logreg": 0.1831,
-    "xgb": 0.1404
+    "margin": -9.43
    },
    "books": {
     "fanduel": {
@@ -804,21 +798,21 @@
      "away": 0.7434,
      "ml_home": 275,
      "ml_away": -340,
-     "updated": "2026-12-23T19:45:28Z"
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.2596,
      "away": 0.7404,
      "ml_home": 270,
      "ml_away": -336,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
-     "home": 0.2611,
-     "away": 0.7389,
-     "ml_home": 270,
-     "ml_away": -325,
-     "updated": "2026-12-23T19:45:25Z"
+     "home": 0.2553,
+     "away": 0.7447,
+     "ml_home": 275,
+     "ml_away": -350,
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -851,35 +845,35 @@
      {
       "name": "Paul George",
       "pos": "F",
-      "rating": 2.03,
+      "rating": 2.19,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jayson Tatum",
       "pos": "F",
-      "rating": 4.29,
+      "rating": 5.37,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Luka Garza",
       "pos": "C",
-      "rating": 0.55,
+      "rating": 1.1,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Derrick White",
       "pos": "G",
-      "rating": 2.97,
+      "rating": 3.89,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jordan Walsh",
       "pos": "G",
-      "rating": -0.79,
+      "rating": -0.78,
       "rated": true,
       "questionable": false
      }
@@ -888,49 +882,49 @@
      {
       "name": "Sam Hauser",
       "pos": "F",
-      "rating": 1.01,
+      "rating": 0.86,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Baylor Scheierman",
       "pos": "G",
-      "rating": 0.4,
+      "rating": 0.19,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Hugo Gonzalez",
       "pos": "G",
-      "rating": -1.68,
+      "rating": -1.29,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Mitchell Robinson",
       "pos": "C",
-      "rating": -0.09,
+      "rating": 0.88,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Neemias Queta",
       "pos": "C",
-      "rating": 0.95,
+      "rating": 1.7,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Ron Harper Jr.",
       "pos": "G",
-      "rating": -0.53,
+      "rating": -1.36,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Mike Conley",
       "pos": "G",
-      "rating": 0.02,
+      "rating": -0.38,
       "rated": true,
       "questionable": false
      }
@@ -969,35 +963,35 @@
      {
       "name": "Toumani Camara",
       "pos": "F",
-      "rating": -0.13,
+      "rating": 0.55,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Deni Avdija",
       "pos": "F",
-      "rating": 3.27,
+      "rating": 2.93,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Donovan Clingan",
       "pos": "C",
-      "rating": 2.22,
+      "rating": 4.36,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jayson Kent",
       "pos": "G",
-      "rating": -0.88,
+      "rating": -3.06,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Scoot Henderson",
       "pos": "G",
-      "rating": -2.56,
+      "rating": -2.69,
       "rated": true,
       "questionable": false
      }
@@ -1006,14 +1000,14 @@
      {
       "name": "Sidy Cissoko",
       "pos": "G",
-      "rating": -1.56,
+      "rating": -1.22,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Robert Williams III",
       "pos": "C",
-      "rating": 1.08,
+      "rating": 2.34,
       "rated": true,
       "questionable": true
      }
@@ -1047,43 +1041,42 @@
     ]
    },
    "model": {
-    "home": 0.7669,
-    "away": 0.2331
+    "home": 0.7303,
+    "away": 0.2697
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": 107.86,
-    "Starters Mean rtg Diff": 1.426,
-    "Bench Mean rtg Diff": 0.251,
-    "Bench Std Diff": -0.459,
-    "Starters Std Diff": -0.326
+    "Starters Mean rtg Diff": 1.936,
+    "Bench Mean rtg Diff": -0.474,
+    "Bench Std Diff": -0.708,
+    "Starters Std Diff": -0.815
    },
    "parts": {
-    "logreg": 0.7524,
-    "xgb": 0.7814
+    "margin": 7.22
    },
    "books": {
     "fanduel": {
-     "home": 0.7864,
-     "away": 0.2136,
-     "ml_home": -450,
-     "ml_away": 350,
-     "updated": "2026-12-23T19:45:28Z"
+     "home": 0.7907,
+     "away": 0.2093,
+     "ml_home": -460,
+     "ml_away": 360,
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.7902,
      "away": 0.2098,
      "ml_home": -463,
      "ml_away": 358,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
      "home": 0.7917,
      "away": 0.2083,
      "ml_home": -475,
      "ml_away": 360,
-     "updated": "2026-12-23T19:45:25Z"
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -1116,35 +1109,35 @@
      {
       "name": "Julius Randle",
       "pos": "F",
-      "rating": 0.48,
+      "rating": -0.42,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Grant Nelson",
       "pos": "F",
-      "rating": -0.05,
+      "rating": -1.92,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Danny Wolf",
       "pos": "F",
-      "rating": -1.23,
+      "rating": -0.97,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Keon Ellis",
       "pos": "G",
-      "rating": -1.73,
+      "rating": -1.52,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Egor Demin",
       "pos": "G",
-      "rating": -1.31,
+      "rating": -1.92,
       "rated": true,
       "questionable": false
      }
@@ -1153,42 +1146,42 @@
      {
       "name": "Mikel Brown Jr.",
       "pos": "G",
-      "rating": -1.21,
+      "rating": -3.26,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Noah Clowney",
       "pos": "F",
-      "rating": -1.67,
+      "rating": -1.37,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Day'Ron Sharpe",
       "pos": "C",
-      "rating": 2.07,
+      "rating": 2.83,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Trey Murphy III",
       "pos": "F",
-      "rating": 1.83,
+      "rating": 1.43,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jordan Poole",
       "pos": "G",
-      "rating": -0.79,
+      "rating": -1.25,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Moritz Wagner",
       "pos": "C",
-      "rating": -0.71,
+      "rating": 0.07,
       "rated": true,
       "questionable": false
      }
@@ -1222,35 +1215,35 @@
      {
       "name": "Julian Champagnie",
       "pos": "F",
-      "rating": 0.47,
+      "rating": 0.58,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Carter Bryant",
       "pos": "F",
-      "rating": -1.71,
+      "rating": -1.59,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Luke Kornet",
       "pos": "C",
-      "rating": 0.66,
+      "rating": 1.03,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Stephon Castle",
       "pos": "G",
-      "rating": 2.86,
+      "rating": 3.05,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Dylan Harper",
       "pos": "G",
-      "rating": 1.47,
+      "rating": 2.19,
       "rated": true,
       "questionable": false
      }
@@ -1259,49 +1252,49 @@
      {
       "name": "Devin Vassell",
       "pos": "G",
-      "rating": 1.37,
+      "rating": 1.73,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Victor Wembanyama",
       "pos": "F",
-      "rating": 9.73,
+      "rating": 11.76,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Tobias Harris",
       "pos": "F",
-      "rating": 0.16,
+      "rating": 0.54,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jordan McLaughlin",
       "pos": "G",
-      "rating": -0.61,
+      "rating": -0.62,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Tarris Reed Jr.",
       "pos": "C",
-      "rating": -3.08,
+      "rating": -4.4,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Harrison Barnes",
       "pos": "F",
-      "rating": -1.89,
+      "rating": -2.17,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ja'Kobi Gillespie",
       "pos": "G",
-      "rating": -1.51,
+      "rating": -2.36,
       "rated": true,
       "questionable": false
      }
@@ -1330,21 +1323,20 @@
     ]
    },
    "model": {
-    "home": 0.2994,
-    "away": 0.7006
+    "home": 0.2584,
+    "away": 0.7416
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": -286.57,
-    "Starters Mean rtg Diff": -1.518,
-    "Bench Mean rtg Diff": -0.676,
-    "Bench Std Diff": -2.49,
-    "Starters Std Diff": -0.653
+    "Starters Mean rtg Diff": -2.402,
+    "Bench Mean rtg Diff": -0.898,
+    "Bench Std Diff": -2.921,
+    "Starters Std Diff": -1.0
    },
    "parts": {
-    "logreg": 0.3249,
-    "xgb": 0.2739
+    "margin": -7.85
    },
    "books": {
     "fanduel": {
@@ -1352,21 +1344,21 @@
      "away": 0.8038,
      "ml_home": 390,
      "ml_away": -510,
-     "updated": "2026-12-23T19:45:28Z"
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.1907,
      "away": 0.8093,
      "ml_home": 404,
      "ml_away": -534,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
      "home": 0.1923,
      "away": 0.8077,
      "ml_home": 400,
      "ml_away": -525,
-     "updated": "2026-12-23T19:45:25Z"
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -1399,35 +1391,35 @@
      {
       "name": "Giannis Antetokounmpo",
       "pos": "F",
-      "rating": 5.22,
+      "rating": 6.44,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Bam Adebayo",
       "pos": "C",
-      "rating": 3.32,
+      "rating": 3.18,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Klay Thompson",
       "pos": "G",
-      "rating": 0.18,
+      "rating": -0.06,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Davion Mitchell",
       "pos": "G",
-      "rating": 1.24,
+      "rating": 0.61,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Pelle Larsson",
       "pos": "G",
-      "rating": -0.74,
+      "rating": -0.53,
       "rated": true,
       "questionable": false
      }
@@ -1436,35 +1428,35 @@
      {
       "name": "Ryan Conwell",
       "pos": "G",
-      "rating": -1.6,
+      "rating": -2.29,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Nikola Jovic",
       "pos": "F",
-      "rating": -0.6,
+      "rating": -0.08,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Bobby Portis",
       "pos": "F",
-      "rating": -1.56,
+      "rating": -1.74,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Andrew Wiggins",
       "pos": "F",
-      "rating": -0.9,
+      "rating": -1.34,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Dru Smith",
       "pos": "G",
-      "rating": 1.89,
+      "rating": 2.02,
       "rated": true,
       "questionable": false
      }
@@ -1492,35 +1484,35 @@
      {
       "name": "Isaac Okoro",
       "pos": "F",
-      "rating": -1.75,
+      "rating": -1.57,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Matas Buzelis",
       "pos": "F",
-      "rating": -0.9,
+      "rating": -1.16,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Nic Claxton",
       "pos": "C",
-      "rating": -0.76,
+      "rating": 0.5,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Norman Powell",
       "pos": "G",
-      "rating": -0.1,
+      "rating": -0.75,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Josh Giddey",
       "pos": "G",
-      "rating": 1.09,
+      "rating": 1.08,
       "rated": true,
       "questionable": false
      }
@@ -1529,42 +1521,42 @@
      {
       "name": "Patrick Williams",
       "pos": "F",
-      "rating": -2.25,
+      "rating": -3.31,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Tre Jones",
       "pos": "G",
-      "rating": 2.77,
+      "rating": 2.33,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Buddy Hield",
       "pos": "G",
-      "rating": 0.16,
+      "rating": -1.15,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Noa Essengue",
       "pos": "F",
-      "rating": -1.16,
+      "rating": -2.41,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Leonard Miller",
       "pos": "F",
-      "rating": -1.05,
+      "rating": -1.36,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Zach Collins",
       "pos": "F",
-      "rating": -1.18,
+      "rating": -0.76,
       "rated": true,
       "questionable": false
      }
@@ -1593,21 +1585,20 @@
     ]
    },
    "model": {
-    "home": 0.8262,
-    "away": 0.1738
+    "home": 0.777,
+    "away": 0.223
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": 145.47,
-    "Starters Mean rtg Diff": 2.328,
-    "Bench Mean rtg Diff": -0.102,
-    "Bench Std Diff": -0.32,
-    "Starters Std Diff": 1.216
+    "Starters Mean rtg Diff": 2.308,
+    "Bench Mean rtg Diff": 0.424,
+    "Bench Std Diff": -0.222,
+    "Starters Std Diff": 1.588
    },
    "parts": {
-    "logreg": 0.816,
-    "xgb": 0.8363
+    "margin": 9.07
    },
    "books": {
     "fanduel": {
@@ -1615,21 +1606,21 @@
      "away": 0.2433,
      "ml_home": -370,
      "ml_away": 295,
-     "updated": "2026-12-23T19:45:28Z"
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.7446,
      "away": 0.2554,
      "ml_home": -345,
      "ml_away": 276,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
-     "home": 0.7472,
-     "away": 0.2528,
+     "home": 0.7447,
+     "away": 0.2553,
      "ml_home": -350,
-     "ml_away": 280,
-     "updated": "2026-12-23T19:45:25Z"
+     "ml_away": 275,
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -1662,35 +1653,35 @@
      {
       "name": "OG Anunoby",
       "pos": "F",
-      "rating": 0.88,
+      "rating": 1.6,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Karl-Anthony Towns",
       "pos": "C",
-      "rating": 4.03,
+      "rating": 4.24,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Josh Hart",
       "pos": "G",
-      "rating": 0.83,
+      "rating": 0.89,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Mikal Bridges",
       "pos": "G",
-      "rating": 0.66,
+      "rating": 0.59,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Tyler Kolek",
       "pos": "G",
-      "rating": 0.65,
+      "rating": -0.01,
       "rated": true,
       "questionable": false
      }
@@ -1699,28 +1690,28 @@
      {
       "name": "Jalen Brunson",
       "pos": "G",
-      "rating": 2.13,
+      "rating": 3.08,
       "rated": true,
       "questionable": true
      },
      {
       "name": "James Wiseman",
       "pos": "C",
-      "rating": -2.71,
+      "rating": -4.34,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jose Alvarado",
       "pos": "G",
-      "rating": 0.1,
+      "rating": -0.34,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Dalton Knecht",
       "pos": "F",
-      "rating": -2.59,
+      "rating": -3.74,
       "rated": true,
       "questionable": false
      }
@@ -1774,35 +1765,35 @@
      {
       "name": "Lauri Markkanen",
       "pos": "F",
-      "rating": 0.53,
+      "rating": 0.87,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jaren Jackson Jr.",
       "pos": "F",
-      "rating": -0.35,
+      "rating": 0.66,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jusuf Nurkic",
       "pos": "C",
-      "rating": 0.47,
+      "rating": 0.07,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Keyonte George",
       "pos": "G",
-      "rating": 0.11,
+      "rating": 0.9,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ace Bailey",
       "pos": "G",
-      "rating": -1.99,
+      "rating": -1.95,
       "rated": true,
       "questionable": false
      }
@@ -1811,42 +1802,42 @@
      {
       "name": "Brice Sensabaugh",
       "pos": "F",
-      "rating": -1.14,
+      "rating": -1.58,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Svi Mykhailiuk",
       "pos": "G",
-      "rating": -2.29,
+      "rating": -3.54,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jaxson Hayes",
       "pos": "C",
-      "rating": -0.24,
+      "rating": 0.22,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Cam Thomas",
       "pos": "G",
-      "rating": -3.31,
+      "rating": -4.59,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Josh Okogie",
       "pos": "G",
-      "rating": -2.41,
+      "rating": -2.13,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Isaiah Collier",
       "pos": "G",
-      "rating": -1.59,
+      "rating": -1.56,
       "rated": true,
       "questionable": false
      }
@@ -1865,43 +1856,42 @@
     ]
    },
    "model": {
-    "home": 0.8043,
-    "away": 0.1957
+    "home": 0.7523,
+    "away": 0.2477
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": 245.79,
-    "Starters Mean rtg Diff": 1.656,
-    "Bench Mean rtg Diff": 1.062,
-    "Bench Std Diff": 1.032,
-    "Starters Std Diff": 0.386
+    "Starters Mean rtg Diff": 1.352,
+    "Bench Mean rtg Diff": 0.862,
+    "Bench Std Diff": 1.434,
+    "Starters Std Diff": 0.41
    },
    "parts": {
-    "logreg": 0.8181,
-    "xgb": 0.7905
+    "margin": 8.07
    },
    "books": {
     "fanduel": {
-     "home": 0.6854,
-     "away": 0.3146,
-     "ml_home": -250,
-     "ml_away": 205,
-     "updated": "2026-12-23T19:45:28Z"
+     "home": 0.6947,
+     "away": 0.3053,
+     "ml_home": -260,
+     "ml_away": 215,
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.6798,
      "away": 0.3202,
      "ml_home": -242,
      "ml_away": 200,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
-     "home": 0.6779,
-     "away": 0.3221,
-     "ml_home": -235,
+     "home": 0.6818,
+     "away": 0.3182,
+     "ml_home": -250,
      "ml_away": 200,
-     "updated": "2026-12-23T19:45:25Z"
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -1934,35 +1924,35 @@
      {
       "name": "Adem Bona",
       "pos": "C",
-      "rating": -2.89,
+      "rating": -2.69,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jaylen Brown",
       "pos": "G",
-      "rating": 0.62,
+      "rating": 1.08,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Tyrese Maxey",
       "pos": "G",
-      "rating": 4.72,
+      "rating": 4.28,
       "rated": true,
       "questionable": false
      },
      {
       "name": "VJ Edgecombe",
       "pos": "G",
-      "rating": 0.89,
+      "rating": 1.05,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Kentavious Caldwell-Pope",
       "pos": "G",
-      "rating": -2.1,
+      "rating": -3.01,
       "rated": true,
       "questionable": false
      }
@@ -1971,28 +1961,28 @@
      {
       "name": "Anfernee Simons",
       "pos": "G",
-      "rating": -2.01,
+      "rating": -2.62,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Dominick Barlow",
       "pos": "F",
-      "rating": -0.11,
+      "rating": -0.32,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jabari Walker",
       "pos": "F",
-      "rating": -1.69,
+      "rating": -1.71,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Justin Edwards",
       "pos": "F",
-      "rating": -1.05,
+      "rating": -2.32,
       "rated": true,
       "questionable": false
      }
@@ -2041,35 +2031,35 @@
      {
       "name": "Kevin Durant",
       "pos": "F",
-      "rating": 2.66,
+      "rating": 3.34,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Alperen Sengun",
       "pos": "C",
-      "rating": 5.31,
+      "rating": 5.78,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Fred VanVleet",
       "pos": "G",
-      "rating": 1.38,
+      "rating": 2.16,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Amen Thompson",
       "pos": "G",
-      "rating": 1.99,
+      "rating": 3.16,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Tari Eason",
       "pos": "F",
-      "rating": 0.08,
+      "rating": 1.03,
       "rated": true,
       "questionable": true
      }
@@ -2078,28 +2068,28 @@
      {
       "name": "Marcus Smart",
       "pos": "G",
-      "rating": -2.15,
+      "rating": -1.32,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Reed Sheppard",
       "pos": "G",
-      "rating": 3.04,
+      "rating": 3.54,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Clint Capela",
       "pos": "C",
-      "rating": 0.19,
+      "rating": 0.89,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Bogdan Bogdanovic",
       "pos": "G",
-      "rating": -1.92,
+      "rating": -4.02,
       "rated": true,
       "questionable": false
      }
@@ -2123,21 +2113,20 @@
     ]
    },
    "model": {
-    "home": 0.2446,
-    "away": 0.7554
+    "home": 0.235,
+    "away": 0.765
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": -50.53,
-    "Starters Mean rtg Diff": -2.036,
-    "Bench Mean rtg Diff": -1.005,
-    "Bench Std Diff": -1.361,
-    "Starters Std Diff": 0.944
+    "Starters Mean rtg Diff": -2.952,
+    "Bench Mean rtg Diff": -1.515,
+    "Bench Std Diff": -1.9,
+    "Starters Std Diff": 1.137
    },
    "parts": {
-    "logreg": 0.2571,
-    "xgb": 0.2321
+    "margin": -8.77
    },
    "books": {
     "fanduel": {
@@ -2145,21 +2134,21 @@
      "away": 0.6515,
      "ml_home": 176,
      "ml_away": -210,
-     "updated": "2026-12-23T19:45:28Z"
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.3417,
      "away": 0.6583,
      "ml_home": 181,
      "ml_away": -218,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
-     "home": 0.3493,
-     "away": 0.6507,
-     "ml_home": 175,
-     "ml_away": -210,
-     "updated": "2026-12-23T19:45:25Z"
+     "home": 0.3419,
+     "away": 0.6581,
+     "ml_home": 180,
+     "ml_away": -220,
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -2192,35 +2181,35 @@
      {
       "name": "Kris Murray",
       "pos": "F",
-      "rating": -0.66,
+      "rating": -0.56,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Cedric Coward",
       "pos": "F",
-      "rating": 1.99,
+      "rating": 1.36,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Jaylen Wells",
       "pos": "F",
-      "rating": -1.23,
+      "rating": -0.7,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Zach Edey",
       "pos": "C",
-      "rating": -0.99,
+      "rating": -0.05,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Cam Spencer",
       "pos": "G",
-      "rating": 4.06,
+      "rating": 3.49,
       "rated": true,
       "questionable": false
      }
@@ -2229,42 +2218,42 @@
      {
       "name": "Jerami Grant",
       "pos": "F",
-      "rating": -1.23,
+      "rating": -1.6,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Isaiah Stewart",
       "pos": "C",
-      "rating": -1.64,
+      "rating": 0.18,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Javon Small",
       "pos": "G",
-      "rating": 1.23,
+      "rating": 0.72,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Scotty Pippen Jr.",
       "pos": "G",
-      "rating": -1.25,
+      "rating": -0.48,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Taylor Hendricks",
       "pos": "F",
-      "rating": -1.43,
+      "rating": -2.37,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jahmai Mashack",
       "pos": "G",
-      "rating": -2.82,
+      "rating": -3.12,
       "rated": true,
       "questionable": false
      }
@@ -2333,35 +2322,35 @@
      {
       "name": "RJ Barrett",
       "pos": "F",
-      "rating": -0.96,
+      "rating": -1.66,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Collin Murray-Boyles",
       "pos": "F",
-      "rating": 1.02,
+      "rating": 1.33,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Allen Graves",
       "pos": "F",
-      "rating": -1.55,
+      "rating": -1.63,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Immanuel Quickley",
       "pos": "G",
-      "rating": 3.33,
+      "rating": 2.76,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jamal Shead",
       "pos": "G",
-      "rating": -0.14,
+      "rating": -0.98,
       "rated": true,
       "questionable": false
      }
@@ -2370,42 +2359,42 @@
      {
       "name": "Ja'Kobe Walter",
       "pos": "G",
-      "rating": 0.06,
+      "rating": -0.11,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Alijah Martin",
       "pos": "G",
-      "rating": -1.27,
+      "rating": -2.46,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jamison Battle",
       "pos": "F",
-      "rating": -0.34,
+      "rating": -1.81,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Jakob Poeltl",
       "pos": "C",
-      "rating": -0.67,
+      "rating": -0.42,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Malachi Smith",
       "pos": "G",
-      "rating": -1.25,
+      "rating": -2.6,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Nate Bittle",
       "pos": "C",
-      "rating": -2.28,
+      "rating": -3.69,
       "rated": true,
       "questionable": false
      }
@@ -2439,43 +2428,42 @@
     ]
    },
    "model": {
-    "home": 0.6534,
-    "away": 0.3466
+    "home": 0.714,
+    "away": 0.286
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": 10.31,
-    "Starters Mean rtg Diff": 0.294,
-    "Bench Mean rtg Diff": -0.232,
-    "Bench Std Diff": 0.453,
-    "Starters Std Diff": 0.341
+    "Starters Mean rtg Diff": 0.744,
+    "Bench Mean rtg Diff": 0.737,
+    "Bench Std Diff": 0.12,
+    "Starters Std Diff": -0.205
    },
    "parts": {
-    "logreg": 0.6461,
-    "xgb": 0.6608
+    "margin": 6.62
    },
    "books": {
     "fanduel": {
-     "home": 0.6901,
-     "away": 0.3099,
-     "ml_home": -255,
-     "ml_away": 210,
-     "updated": "2026-12-23T19:45:28Z"
+     "home": 0.6947,
+     "away": 0.3053,
+     "ml_home": -260,
+     "ml_away": 215,
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
-     "home": 0.6971,
-     "away": 0.3029,
-     "ml_home": -265,
-     "ml_away": 217,
-     "updated": "2026-12-23T19:45:40Z"
+     "home": 0.687,
+     "away": 0.313,
+     "ml_home": -251,
+     "ml_away": 207,
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
-     "home": 0.6889,
-     "away": 0.3111,
+     "home": 0.6818,
+     "away": 0.3182,
      "ml_home": -250,
-     "ml_away": 210,
-     "updated": "2026-12-23T19:45:25Z"
+     "ml_away": 200,
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -2508,35 +2496,35 @@
      {
       "name": "Pete Nance",
       "pos": "F",
-      "rating": -2.06,
+      "rating": -3.43,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Kel'el Ware",
       "pos": "C",
-      "rating": 0.09,
+      "rating": 1.47,
       "rated": true,
       "questionable": false
      },
      {
       "name": "AJ Green",
       "pos": "G",
-      "rating": -1.98,
+      "rating": -2.33,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ryan Rollins",
       "pos": "G",
-      "rating": 0.12,
+      "rating": -0.37,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Brayden Burries",
       "pos": "G",
-      "rating": -0.39,
+      "rating": -1.62,
       "rated": true,
       "questionable": false
      }
@@ -2545,14 +2533,14 @@
      {
       "name": "Ousmane Dieng",
       "pos": "F",
-      "rating": -1.96,
+      "rating": -1.72,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Gary Trent Jr.",
       "pos": "G",
-      "rating": -3.1,
+      "rating": -3.75,
       "rated": true,
       "questionable": false
      }
@@ -2606,35 +2594,35 @@
      {
       "name": "Jaden McDaniels",
       "pos": "F",
-      "rating": 1.21,
+      "rating": 1.12,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jonathan Kuminga",
       "pos": "F",
-      "rating": -1.63,
+      "rating": -0.71,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Rudy Gobert",
       "pos": "C",
-      "rating": -0.08,
+      "rating": 1.03,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ayo Dosunmu",
       "pos": "G",
-      "rating": 1.27,
+      "rating": 1.45,
       "rated": true,
       "questionable": false
      },
      {
       "name": "LaMelo Ball",
       "pos": "G",
-      "rating": 3.12,
+      "rating": 3.49,
       "rated": true,
       "questionable": false
      }
@@ -2643,28 +2631,28 @@
      {
       "name": "Trey Lyles",
       "pos": "F",
-      "rating": -1.1,
+      "rating": -0.42,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Zyon Pullin",
       "pos": "G",
-      "rating": 0.51,
+      "rating": -1.69,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Bones Hyland",
       "pos": "G",
-      "rating": 3.9,
+      "rating": 2.72,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Jaylen Clark",
       "pos": "G",
-      "rating": -0.63,
+      "rating": -0.17,
       "rated": true,
       "questionable": false
      }
@@ -2698,21 +2686,20 @@
     ]
    },
    "model": {
-    "home": 0.1944,
-    "away": 0.8056
+    "home": 0.211,
+    "away": 0.789
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": -246.89,
-    "Starters Mean rtg Diff": -1.622,
-    "Bench Mean rtg Diff": -3.2,
-    "Bench Std Diff": -1.385,
-    "Starters Std Diff": -0.6
+    "Starters Mean rtg Diff": -2.532,
+    "Bench Mean rtg Diff": -2.845,
+    "Bench Std Diff": -0.598,
+    "Starters Std Diff": 0.348
    },
    "parts": {
-    "logreg": 0.1714,
-    "xgb": 0.2174
+    "margin": -9.79
    },
    "books": {
     "fanduel": {
@@ -2720,21 +2707,21 @@
      "away": 0.8152,
      "ml_home": 420,
      "ml_away": -560,
-     "updated": "2026-12-23T19:45:28Z"
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.2093,
      "away": 0.7907,
      "ml_home": 359,
      "ml_away": -465,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
      "home": 0.2,
      "away": 0.8,
      "ml_home": 380,
      "ml_away": -500,
-     "updated": "2026-12-23T19:45:25Z"
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -2767,35 +2754,35 @@
      {
       "name": "Michael Porter Jr.",
       "pos": "F",
-      "rating": 0.71,
+      "rating": 0.19,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Yves Missi",
       "pos": "C",
-      "rating": -1.91,
+      "rating": -1.54,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jalen Green",
       "pos": "G",
-      "rating": -1.94,
+      "rating": -1.45,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jeremiah Fears",
       "pos": "G",
-      "rating": -2.1,
+      "rating": -2.33,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Saddiq Bey",
       "pos": "F",
-      "rating": 0.67,
+      "rating": -0.25,
       "rated": true,
       "questionable": false
      }
@@ -2804,28 +2791,28 @@
      {
       "name": "Derik Queen",
       "pos": "C",
-      "rating": -0.55,
+      "rating": -0.41,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Herbert Jones",
       "pos": "F",
-      "rating": -3.41,
+      "rating": -3.37,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Trendon Watford",
       "pos": "F",
-      "rating": -2.01,
+      "rating": -2.64,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Bryce McGowens",
       "pos": "G",
-      "rating": -0.28,
+      "rating": -1.43,
       "rated": true,
       "questionable": false
      }
@@ -2869,35 +2856,35 @@
      {
       "name": "Isaiah Hartenstein",
       "pos": "C",
-      "rating": 1.01,
+      "rating": 1.51,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Kenrich Williams",
       "pos": "G",
-      "rating": -0.01,
+      "rating": -0.15,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Shai Gilgeous-Alexander",
       "pos": "G",
-      "rating": 7.11,
+      "rating": 7.95,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jared McCain",
       "pos": "G",
-      "rating": -1.09,
+      "rating": -1.3,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Bennett Stirtz",
       "pos": "G",
-      "rating": -0.14,
+      "rating": 0.46,
       "rated": true,
       "questionable": false
      }
@@ -2906,21 +2893,21 @@
      {
       "name": "Aday Mara",
       "pos": "C",
-      "rating": -1.61,
+      "rating": 0.01,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Nikola Topic",
       "pos": "G",
-      "rating": -2.88,
+      "rating": -3.89,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Nique Clifford",
       "pos": "G",
-      "rating": -4.09,
+      "rating": -3.62,
       "rated": true,
       "questionable": false
      }
@@ -2929,12 +2916,12 @@
      {
       "name": "Jaylin Williams",
       "status": "Out",
-      "detail": "Williams (back) is out for Tuesday's game against the Pistons."
+      "detail": "Williams (illness) is out for Wednesday's game against the Pelicans, per Rylan Stiles of SI.com."
      },
      {
       "name": "Alex Caruso",
       "status": "Out",
-      "detail": "Caruso (ankle) has been ruled out for Tuesday's game against Detroit."
+      "detail": "Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today."
      },
      {
       "name": "Ajay Mitchell",
@@ -2964,21 +2951,20 @@
     ]
    },
    "model": {
-    "home": 0.396,
-    "away": 0.604
+    "home": 0.3556,
+    "away": 0.6444
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": -242.22,
-    "Starters Mean rtg Diff": -2.29,
-    "Bench Mean rtg Diff": 1.297,
-    "Bench Std Diff": 0.241,
-    "Starters Std Diff": -1.632
+    "Starters Mean rtg Diff": -2.77,
+    "Bench Mean rtg Diff": 0.537,
+    "Bench Std Diff": -0.645,
+    "Starters Std Diff": -2.34
    },
    "parts": {
-    "logreg": 0.4259,
-    "xgb": 0.3662
+    "margin": -4.47
    },
    "books": {
     "fanduel": {
@@ -2986,21 +2972,21 @@
      "away": 0.5635,
      "ml_home": 120,
      "ml_away": -142,
-     "updated": "2026-12-23T19:45:28Z"
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
-     "home": 0.4593,
-     "away": 0.5407,
-     "ml_home": 109,
-     "ml_away": -129,
-     "updated": "2026-12-23T19:45:40Z"
+     "home": 0.4505,
+     "away": 0.5495,
+     "ml_home": 113,
+     "ml_away": -134,
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
-     "home": 0.4474,
-     "away": 0.5526,
+     "home": 0.4436,
+     "away": 0.5564,
      "ml_home": 115,
-     "ml_away": -135,
-     "updated": "2026-12-23T19:45:25Z"
+     "ml_away": -140,
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -3033,35 +3019,35 @@
      {
       "name": "Miles Bridges",
       "pos": "F",
-      "rating": 1.88,
+      "rating": 2.18,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Ryan Dunn",
       "pos": "F",
-      "rating": -0.02,
+      "rating": -0.03,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Khaman Maluach",
       "pos": "C",
-      "rating": -1.92,
+      "rating": -1.72,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Devin Booker",
       "pos": "G",
-      "rating": 2.37,
+      "rating": 1.95,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Dejounte Murray",
       "pos": "G",
-      "rating": -1.15,
+      "rating": -1.51,
       "rated": true,
       "questionable": false
      }
@@ -3070,28 +3056,28 @@
      {
       "name": "Jordan Goodwin",
       "pos": "G",
-      "rating": 2.26,
+      "rating": 0.66,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Oso Ighodaro",
       "pos": "F",
-      "rating": -0.71,
+      "rating": -0.63,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jamaree Bouyea",
       "pos": "G",
-      "rating": 0.41,
+      "rating": -1.51,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Rasheer Fleming",
       "pos": "F",
-      "rating": -2.16,
+      "rating": -1.38,
       "rated": true,
       "questionable": false
      }
@@ -3145,35 +3131,35 @@
      {
       "name": "Pascal Siakam",
       "pos": "F",
-      "rating": 0.94,
+      "rating": 0.22,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jalen Slawson",
       "pos": "F",
-      "rating": 0.91,
+      "rating": -0.99,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ivica Zubac",
       "pos": "C",
-      "rating": -1.79,
+      "rating": -0.86,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Andrew Nembhard",
       "pos": "G",
-      "rating": -0.89,
+      "rating": -0.54,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Aaron Nesmith",
       "pos": "G",
-      "rating": -1.98,
+      "rating": -1.56,
       "rated": true,
       "questionable": false
      }
@@ -3182,35 +3168,35 @@
      {
       "name": "Kelly Oubre Jr.",
       "pos": "G",
-      "rating": -0.74,
+      "rating": -1.18,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Obi Toppin",
       "pos": "F",
-      "rating": 0.82,
+      "rating": 0.89,
       "rated": true,
       "questionable": false
      },
      {
       "name": "T.J. McConnell",
       "pos": "G",
-      "rating": 1.56,
+      "rating": 1.82,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Larry Nance Jr.",
       "pos": "F",
-      "rating": -1.47,
+      "rating": -1.13,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jay Huff",
       "pos": "C",
-      "rating": -0.04,
+      "rating": 0.66,
       "rated": true,
       "questionable": false
      }
@@ -3259,43 +3245,42 @@
     ]
    },
    "model": {
-    "home": 0.6785,
-    "away": 0.3215
+    "home": 0.625,
+    "away": 0.375
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": 99.25,
-    "Starters Mean rtg Diff": 0.794,
-    "Bench Mean rtg Diff": -0.076,
-    "Bench Std Diff": 0.537,
-    "Starters Std Diff": 0.398
+    "Starters Mean rtg Diff": 0.92,
+    "Bench Mean rtg Diff": -0.927,
+    "Bench Std Diff": -0.32,
+    "Starters Std Diff": 1.067
    },
    "parts": {
-    "logreg": 0.666,
-    "xgb": 0.6911
+    "margin": 3.66
    },
    "books": {
     "fanduel": {
-     "home": 0.5507,
-     "away": 0.4493,
+     "home": 0.553,
+     "away": 0.447,
      "ml_home": -134,
-     "ml_away": 114,
-     "updated": "2026-12-23T19:45:28Z"
+     "ml_away": 116,
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.5514,
      "away": 0.4486,
      "ml_home": -135,
      "ml_away": 114,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
      "home": 0.5526,
      "away": 0.4474,
      "ml_home": -135,
      "ml_away": 115,
-     "updated": "2026-12-23T19:45:25Z"
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -3328,35 +3313,35 @@
      {
       "name": "Jake LaRavia",
       "pos": "F",
-      "rating": -0.51,
+      "rating": -0.47,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Walker Kessler",
       "pos": "C",
-      "rating": 0.52,
+      "rating": 2.35,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Matisse Thybulle",
       "pos": "G",
-      "rating": 2.34,
+      "rating": 3.92,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Luka Doncic",
       "pos": "G",
-      "rating": 8.16,
+      "rating": 8.91,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Austin Reaves",
       "pos": "G",
-      "rating": 2.25,
+      "rating": 1.77,
       "rated": true,
       "questionable": false
      }
@@ -3365,35 +3350,35 @@
      {
       "name": "Quentin Grimes",
       "pos": "G",
-      "rating": -0.27,
+      "rating": -0.19,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ziaire Williams",
       "pos": "F",
-      "rating": -0.04,
+      "rating": -0.47,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Collin Sexton",
       "pos": "G",
-      "rating": -0.72,
+      "rating": 0.01,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Sandro Mamukelashvili",
       "pos": "F",
-      "rating": 0.78,
+      "rating": 1.28,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Adou Thiero",
       "pos": "F",
-      "rating": -1.29,
+      "rating": -2.48,
       "rated": true,
       "questionable": true
      }
@@ -3427,35 +3412,35 @@
      {
       "name": "Cameron Johnson",
       "pos": "F",
-      "rating": -0.29,
+      "rating": -0.57,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Rui Hachimura",
       "pos": "F",
-      "rating": -1.99,
+      "rating": -2.98,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Nikola Jokic",
       "pos": "C",
-      "rating": 7.9,
+      "rating": 7.59,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jamal Murray",
       "pos": "G",
-      "rating": 4.71,
+      "rating": 4.9,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Christian Braun",
       "pos": "G",
-      "rating": -0.37,
+      "rating": -0.56,
       "rated": true,
       "questionable": false
      }
@@ -3464,28 +3449,28 @@
      {
       "name": "DeMar DeRozan",
       "pos": "G",
-      "rating": -2.38,
+      "rating": -2.5,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Julian Strawther",
       "pos": "G",
-      "rating": -1.51,
+      "rating": -2.87,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Marvin Bagley III",
       "pos": "F",
-      "rating": -0.73,
+      "rating": 0.06,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Ryan Nembhard",
       "pos": "G",
-      "rating": -2.61,
+      "rating": -2.66,
       "rated": true,
       "questionable": false
      }
@@ -3499,21 +3484,20 @@
     ]
    },
    "model": {
-    "home": 0.7393,
-    "away": 0.2607
+    "home": 0.7668,
+    "away": 0.2332
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": 97.63,
-    "Starters Mean rtg Diff": 0.56,
-    "Bench Mean rtg Diff": 1.5,
-    "Bench Std Diff": -0.054,
-    "Starters Std Diff": -0.71
+    "Starters Mean rtg Diff": 1.62,
+    "Bench Mean rtg Diff": 1.623,
+    "Bench Std Diff": 0.021,
+    "Starters Std Diff": -0.786
    },
    "parts": {
-    "logreg": 0.7408,
-    "xgb": 0.7378
+    "margin": 8.65
    },
    "books": {
     "fanduel": {
@@ -3521,21 +3505,21 @@
      "away": 0.4035,
      "ml_home": -164,
      "ml_away": 138,
-     "updated": "2026-12-23T19:45:28Z"
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.5986,
      "away": 0.4014,
      "ml_home": -166,
      "ml_away": 139,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
-     "home": 0.5991,
-     "away": 0.4009,
+     "home": 0.5971,
+     "away": 0.4029,
      "ml_home": -165,
-     "ml_away": 140,
-     "updated": "2026-12-23T19:45:25Z"
+     "ml_away": 138,
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -3568,35 +3552,35 @@
      {
       "name": "Domantas Sabonis",
       "pos": "F",
-      "rating": -0.73,
+      "rating": -0.94,
       "rated": true,
       "questionable": true
      },
      {
       "name": "De'Andre Hunter",
       "pos": "F",
-      "rating": -2.57,
+      "rating": -2.94,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Precious Achiuwa",
       "pos": "F",
-      "rating": -1.62,
+      "rating": -1.07,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Zach LaVine",
       "pos": "G",
-      "rating": -0.6,
+      "rating": -1.5,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Darius Acuff Jr.",
       "pos": "G",
-      "rating": -1.61,
+      "rating": -3.11,
       "rated": true,
       "questionable": false
      }
@@ -3605,42 +3589,42 @@
      {
       "name": "Maxime Raynaud",
       "pos": "C",
-      "rating": -2.24,
+      "rating": -2.1,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Emanuel Sharp",
       "pos": "G",
-      "rating": -2.67,
+      "rating": -3.08,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Gabe Vincent",
       "pos": "G",
-      "rating": -3.67,
+      "rating": -4.22,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Leaky Black",
       "pos": "F",
-      "rating": -1.19,
+      "rating": -2.9,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Malik Monk",
       "pos": "G",
-      "rating": -1.31,
+      "rating": -2.42,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Dylan Cardwell",
       "pos": "C",
-      "rating": -2.25,
+      "rating": -2.02,
       "rated": true,
       "questionable": false
      }
@@ -3694,35 +3678,35 @@
      {
       "name": "Caleb Martin",
       "pos": "F",
-      "rating": -0.7,
+      "rating": -1.45,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Daniel Gafford",
       "pos": "F",
-      "rating": 1.09,
+      "rating": 1.7,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Morez Johnson Jr.",
       "pos": "F",
-      "rating": -2.59,
+      "rating": -3.84,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Cooper Flagg",
       "pos": "F",
-      "rating": 5.72,
+      "rating": 4.85,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Zaccharie Risacher",
       "pos": "F",
-      "rating": -1.23,
+      "rating": -1.08,
       "rated": true,
       "questionable": false
      }
@@ -3731,35 +3715,35 @@
      {
       "name": "Santi Aldama",
       "pos": "F",
-      "rating": 0.1,
+      "rating": 0.5,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Naji Marshall",
       "pos": "F",
-      "rating": -0.08,
+      "rating": -0.38,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Walter Clayton Jr.",
       "pos": "G",
-      "rating": -1.79,
+      "rating": -1.65,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Max Christie",
       "pos": "G",
-      "rating": -1.8,
+      "rating": -1.46,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Moussa Cisse",
       "pos": "C",
-      "rating": -1.72,
+      "rating": -2.3,
       "rated": true,
       "questionable": false
      }
@@ -3793,43 +3777,42 @@
     ]
    },
    "model": {
-    "home": 0.2865,
-    "away": 0.7135
+    "home": 0.3633,
+    "away": 0.6367
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": -182.05,
-    "Starters Mean rtg Diff": -1.884,
-    "Bench Mean rtg Diff": -1.164,
-    "Bench Std Diff": -0.038,
-    "Starters Std Diff": -2.17
+    "Starters Mean rtg Diff": -1.948,
+    "Bench Mean rtg Diff": -1.732,
+    "Bench Std Diff": -0.247,
+    "Starters Std Diff": -2.052
    },
    "parts": {
-    "logreg": 0.2965,
-    "xgb": 0.2764
+    "margin": -4.22
    },
    "books": {
     "fanduel": {
-     "home": 0.2825,
-     "away": 0.7175,
-     "ml_home": 240,
-     "ml_away": -295,
-     "updated": "2026-12-23T19:45:28Z"
+     "home": 0.2742,
+     "away": 0.7258,
+     "ml_home": 250,
+     "ml_away": -310,
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.281,
      "away": 0.719,
      "ml_home": 242,
      "ml_away": -297,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
      "home": 0.2825,
      "away": 0.7175,
      "ml_home": 240,
      "ml_away": -295,
-     "updated": "2026-12-23T19:45:25Z"
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   },
@@ -3862,35 +3845,35 @@
      {
       "name": "Aaron Gordon",
       "pos": "F",
-      "rating": -1.02,
+      "rating": -0.49,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Brandon Ingram",
       "pos": "F",
-      "rating": -1.48,
+      "rating": -1.88,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Brook Lopez",
       "pos": "C",
-      "rating": 0.26,
+      "rating": 0.5,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Kobe Sanders",
       "pos": "G",
-      "rating": -1.94,
+      "rating": -2.81,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Max Strus",
       "pos": "G",
-      "rating": -1.57,
+      "rating": -1.8,
       "rated": true,
       "questionable": false
      }
@@ -3899,21 +3882,21 @@
      {
       "name": "Darius Garland",
       "pos": "G",
-      "rating": -0.34,
+      "rating": -0.61,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Baba Miller",
       "pos": "F",
-      "rating": -1.9,
+      "rating": -2.71,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Gradey Dick",
       "pos": "G",
-      "rating": -2.32,
+      "rating": -2.59,
       "rated": true,
       "questionable": false
      }
@@ -3962,35 +3945,35 @@
      {
       "name": "Malevy Leons",
       "pos": "F",
-      "rating": -1.86,
+      "rating": -3.93,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Gui Santos",
       "pos": "F",
-      "rating": -0.42,
+      "rating": 0.09,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Yaxel Lendeborg",
       "pos": "F",
-      "rating": -0.85,
+      "rating": -1.12,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Charles Bassey",
       "pos": "C",
-      "rating": -1.04,
+      "rating": -1.32,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Brandin Podziemski",
       "pos": "G",
-      "rating": 1.78,
+      "rating": 2.61,
       "rated": true,
       "questionable": false
      }
@@ -3999,42 +3982,42 @@
      {
       "name": "Stephen Curry",
       "pos": "G",
-      "rating": 6.19,
+      "rating": 6.75,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Gary Payton II",
       "pos": "G",
-      "rating": -0.62,
+      "rating": -0.83,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Brandon Williams",
       "pos": "G",
-      "rating": -0.75,
+      "rating": -0.99,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Georges Niang",
       "pos": "F",
-      "rating": -3.29,
+      "rating": -4.11,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Will Richard",
       "pos": "G",
-      "rating": -1.08,
+      "rating": -1.52,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Al Horford",
       "pos": "C",
-      "rating": -0.45,
+      "rating": 0.83,
       "rated": true,
       "questionable": true
      }
@@ -4078,43 +4061,42 @@
     ]
    },
    "model": {
-    "home": 0.3726,
-    "away": 0.6274
+    "home": 0.4779,
+    "away": 0.5221
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": -83.46,
-    "Starters Mean rtg Diff": -0.672,
-    "Bench Mean rtg Diff": -1.52,
-    "Bench Std Diff": -2.077,
-    "Starters Std Diff": -0.459
+    "Starters Mean rtg Diff": -0.562,
+    "Bench Mean rtg Diff": -1.992,
+    "Bench Std Diff": -2.382,
+    "Starters Std Diff": -0.962
    },
    "parts": {
-    "logreg": 0.4222,
-    "xgb": 0.3231
+    "margin": -0.75
    },
    "books": {
     "fanduel": {
-     "home": 0.3845,
-     "away": 0.6155,
-     "ml_home": 150,
-     "ml_away": -178,
-     "updated": "2026-12-23T19:45:28Z"
+     "home": 0.3932,
+     "away": 0.6068,
+     "ml_home": 144,
+     "ml_away": -172,
+     "updated": "2026-12-23T20:21:39Z"
     },
     "draftkings": {
      "home": 0.3903,
      "away": 0.6097,
      "ml_home": 146,
      "ml_away": -174,
-     "updated": "2026-12-23T19:45:40Z"
+     "updated": "2026-12-23T20:21:09Z"
     },
     "betmgm": {
      "home": 0.3908,
      "away": 0.6092,
      "ml_home": 145,
      "ml_away": -175,
-     "updated": "2026-12-23T19:45:25Z"
+     "updated": "2026-12-23T20:20:11Z"
     }
    }
   }
