@@ -141,7 +141,6 @@ tr.drill b{color:var(--ink);font-weight:600}
 .detail{padding:4px 18px 18px}
 .dcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:12px}
 .dcard{background:var(--ground);border:1px solid var(--hair);border-radius:12px;padding:14px 16px 16px;min-width:0}
-.facts-col{background:#fffaf0}
 .dlabel{margin:0 0 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .lu-team{font:500 16px var(--sans);margin:0 0 10px}
 .facts-col .lu-team{font:400 12px/1.4 var(--mono);color:var(--ink2);min-height:22px}
