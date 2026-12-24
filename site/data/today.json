@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-23 15:21 EST",
+ "updated": "2026-12-23 20:37 EST",
  "season": "2026-27",
  "games_played": 438,
  "books": {
@@ -13,7 +13,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "480",
+ "odds_remaining": "479",
  "record": {
   "games": 30,
   "since": "2026-12-18",
@@ -38,8 +38,8 @@
    "arena": "State Farm Arena",
    "city": "Atlanta",
    "label": "",
-   "status": "12/23 - 7:00 PM EST",
-   "state": "pre",
+   "status": "3:31 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "ATL",
     "city": "Atlanta",
@@ -269,28 +269,20 @@
     "margin": 0.25
    },
    "books": {
-    "fanduel": {
-     "home": 0.5742,
-     "away": 0.4258,
-     "ml_home": -148,
-     "ml_away": 126,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.5624,
-     "away": 0.4376,
-     "ml_home": -142,
-     "ml_away": 119,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.4376
+    },
+    "fanduel": {
+     "home": 0.5742,
+     "away": 0.4258
     },
     "betmgm": {
      "home": 0.5656,
-     "away": 0.4344,
-     "ml_home": -145,
-     "ml_away": 120,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.4344
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910173",
@@ -298,8 +290,8 @@
    "arena": "Kia Center",
    "city": "Orlando",
    "label": "",
-   "status": "12/23 - 7:00 PM EST",
-   "state": "pre",
+   "status": "5:37 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "ORL",
     "city": "Orlando",
@@ -452,14 +444,14 @@
       "pos": "G",
       "rating": 1.58,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Coby White",
       "pos": "G",
       "rating": -0.04,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Ryan Kalkbrenner",
@@ -501,6 +493,16 @@
     ],
     "injuries": [
      {
+      "name": "Coby White",
+      "status": "Day-To-Day",
+      "detail": "White won't return to Wednesday's game against the Magic due to a left groin injury."
+     },
+     {
+      "name": "Grayson Allen",
+      "status": "Day-To-Day",
+      "detail": "Allen (undisclosed) started the second quarter of Wednesday's game against the Magic, per the broadcast."
+     },
+     {
       "name": "Moussa Diabate",
       "status": "Out",
       "detail": "Diabate (concussion) is out for Wednesday's game against the Magic."
@@ -529,28 +531,20 @@
     "margin": 5.73
    },
    "books": {
-    "fanduel": {
-     "home": 0.5996,
-     "away": 0.4004,
-     "ml_home": -166,
-     "ml_away": 140,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.5996,
-     "away": 0.4004,
-     "ml_home": -166,
-     "ml_away": 140,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.4004
+    },
+    "fanduel": {
+     "home": 0.5996,
+     "away": 0.4004
     },
     "betmgm": {
      "home": 0.5991,
-     "away": 0.4009,
-     "ml_home": -165,
-     "ml_away": 140,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.4009
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910174",
@@ -558,8 +552,8 @@
    "arena": "Capital One Arena",
    "city": "Washington",
    "label": "",
-   "status": "12/23 - 7:00 PM EST",
-   "state": "pre",
+   "status": "7:20 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "WAS",
     "city": "Washington",
@@ -578,13 +572,6 @@
      "last_date": "2026-12-22"
     },
     "starters": [
-     {
-      "name": "Anthony Davis",
-      "pos": "F",
-      "rating": 3.03,
-      "rated": true,
-      "questionable": true
-     },
      {
       "name": "AJ Dybantsa",
       "pos": "F",
@@ -612,16 +599,16 @@
       "rating": 1.67,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Will Riley",
       "pos": "G",
       "rating": -2.82,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Bilal Coulibaly",
       "pos": "G",
@@ -654,8 +641,8 @@
     "injuries": [
      {
       "name": "Anthony Davis",
-      "status": "Day-To-Day",
-      "detail": "Davis (back) is listed as questionable for Wednesday's game against Cleveland."
+      "status": "Out",
+      "detail": "Davis (back) has been ruled out for Wednesday's game against Cleveland."
      },
      {
       "name": "Tristan Vukcevic",
@@ -741,7 +728,7 @@
       "pos": "G",
       "rating": -1.52,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Craig Porter Jr.",
@@ -765,11 +752,6 @@
       "detail": "Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle."
      },
      {
-      "name": "Peyton Watson",
-      "status": "Day-To-Day",
-      "detail": "Watson (back) is listed as questionable for Wednesday's game against the Wizards."
-     },
-     {
       "name": "Nae'Qwan Tomlin",
       "status": "Out",
       "detail": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs."
@@ -784,37 +766,29 @@
     "AB2B": 0.0,
     "HB2B": 1.0,
     "Elo Diff noG": -140.39,
-    "Starters Mean rtg Diff": -2.264,
-    "Bench Mean rtg Diff": -2.293,
-    "Bench Std Diff": 0.544,
-    "Starters Std Diff": 1.358
+    "Starters Mean rtg Diff": -3.434,
+    "Bench Mean rtg Diff": -2.397,
+    "Bench Std Diff": 0.662,
+    "Starters Std Diff": 1.108
    },
    "parts": {
-    "margin": -9.43
+    "margin": -12.67
    },
    "books": {
-    "fanduel": {
-     "home": 0.2566,
-     "away": 0.7434,
-     "ml_home": 275,
-     "ml_away": -340,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.2596,
-     "away": 0.7404,
-     "ml_home": 270,
-     "ml_away": -336,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.7404
+    },
+    "fanduel": {
+     "home": 0.2566,
+     "away": 0.7434
     },
     "betmgm": {
      "home": 0.2553,
-     "away": 0.7447,
-     "ml_home": 275,
-     "ml_away": -350,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.7447
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910175",
@@ -822,8 +796,8 @@
    "arena": "TD Garden",
    "city": "Boston",
    "label": "",
-   "status": "12/23 - 7:30 PM EST",
-   "state": "pre",
+   "status": "Halftime",
+   "state": "in",
    "home": {
     "abbr": "BOS",
     "city": "Boston",
@@ -912,7 +886,7 @@
       "pos": "C",
       "rating": 1.7,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Ron Harper Jr.",
@@ -934,11 +908,6 @@
       "name": "Amari Williams",
       "status": "Out",
       "detail": "Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Sports Journal reports."
-     },
-     {
-      "name": "Neemias Queta",
-      "status": "Day-To-Day",
-      "detail": "Queta (right knee contusion) is listed as probable for Wednesday's game against Portland, per Taylor Snow of the Celtics' official site."
      }
     ]
    },
@@ -1009,7 +978,7 @@
       "pos": "C",
       "rating": 2.34,
       "rated": true,
-      "questionable": true
+      "questionable": false
      }
     ],
     "injuries": [
@@ -1017,11 +986,6 @@
       "name": "Ja Morant",
       "status": "Out",
       "detail": "Morant (nose) is out for Wednesday's game against the Celtics."
-     },
-     {
-      "name": "Robert Williams III",
-      "status": "Day-To-Day",
-      "detail": "Williams (knee) is questionable for Wednesday's game in Boston."
      },
      {
       "name": "Damian Lillard",
@@ -1057,28 +1021,20 @@
     "margin": 7.22
    },
    "books": {
-    "fanduel": {
-     "home": 0.7907,
-     "away": 0.2093,
-     "ml_home": -460,
-     "ml_away": 360,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.7902,
-     "away": 0.2098,
-     "ml_home": -463,
-     "ml_away": 358,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.2098
+    },
+    "fanduel": {
+     "home": 0.7907,
+     "away": 0.2093
     },
     "betmgm": {
      "home": 0.7917,
-     "away": 0.2083,
-     "ml_home": -475,
-     "ml_away": 360,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.2083
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910176",
@@ -1086,8 +1042,8 @@
    "arena": "Barclays Center",
    "city": "Brooklyn",
    "label": "",
-   "status": "12/23 - 7:30 PM EST",
-   "state": "pre",
+   "status": "1:53 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "BKN",
     "city": "Brooklyn",
@@ -1339,28 +1295,20 @@
     "margin": -7.85
    },
    "books": {
-    "fanduel": {
-     "home": 0.1962,
-     "away": 0.8038,
-     "ml_home": 390,
-     "ml_away": -510,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.1907,
-     "away": 0.8093,
-     "ml_home": 404,
-     "ml_away": -534,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.8093
+    },
+    "fanduel": {
+     "home": 0.1962,
+     "away": 0.8038
     },
     "betmgm": {
      "home": 0.1923,
-     "away": 0.8077,
-     "ml_home": 400,
-     "ml_away": -525,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.8077
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910177",
@@ -1368,8 +1316,8 @@
    "arena": "Kaseya Center",
    "city": "Miami",
    "label": "",
-   "status": "12/23 - 7:30 PM EST",
-   "state": "pre",
+   "status": "47.9 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "MIA",
     "city": "Miami",
@@ -1519,13 +1467,6 @@
     ],
     "bench": [
      {
-      "name": "Patrick Williams",
-      "pos": "F",
-      "rating": -3.31,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Tre Jones",
       "pos": "G",
       "rating": 2.33,
@@ -1538,13 +1479,6 @@
       "rating": -1.15,
       "rated": true,
       "questionable": false
-     },
-     {
-      "name": "Noa Essengue",
-      "pos": "F",
-      "rating": -2.41,
-      "rated": true,
-      "questionable": true
      },
      {
       "name": "Leonard Miller",
@@ -1564,18 +1498,18 @@
     "injuries": [
      {
       "name": "Patrick Williams",
-      "status": "Day-To-Day",
-      "detail": "Williams (hamstring) has been downgraded to questionable for Wednesday's game at Miami."
+      "status": "Out",
+      "detail": "Williams (hamstring) has been ruled out for Wednesday's game at Miami."
+     },
+     {
+      "name": "Noa Essengue",
+      "status": "Out",
+      "detail": "Essengue (hip) has been ruled out for Wednesday's game at Miami."
      },
      {
       "name": "Caleb Wilson",
       "status": "Out",
       "detail": "Wilson (hand) has been ruled out for Wednesday's game against Miami."
-     },
-     {
-      "name": "Noa Essengue",
-      "status": "Day-To-Day",
-      "detail": "Essengue (hip) has been downgraded to doubtful for Wednesday's game against the Heat."
      },
      {
       "name": "Jalen Smith",
@@ -1593,36 +1527,28 @@
     "HB2B": 0.0,
     "Elo Diff noG": 145.47,
     "Starters Mean rtg Diff": 2.308,
-    "Bench Mean rtg Diff": 0.424,
-    "Bench Std Diff": -0.222,
+    "Bench Mean rtg Diff": -0.451,
+    "Bench Std Diff": 0.04,
     "Starters Std Diff": 1.588
    },
    "parts": {
-    "margin": 9.07
+    "margin": 8.21
    },
    "books": {
-    "fanduel": {
-     "home": 0.7567,
-     "away": 0.2433,
-     "ml_home": -370,
-     "ml_away": 295,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.7446,
-     "away": 0.2554,
-     "ml_home": -345,
-     "ml_away": 276,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.2554
+    },
+    "fanduel": {
+     "home": 0.7567,
+     "away": 0.2433
     },
     "betmgm": {
      "home": 0.7447,
-     "away": 0.2553,
-     "ml_home": -350,
-     "ml_away": 275,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.2553
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910178",
@@ -1630,8 +1556,8 @@
    "arena": "Madison Square Garden",
    "city": "New York",
    "label": "",
-   "status": "12/23 - 7:30 PM EST",
-   "state": "pre",
+   "status": "Halftime",
+   "state": "in",
    "home": {
     "abbr": "NYK",
     "city": "New York",
@@ -1692,7 +1618,7 @@
       "pos": "G",
       "rating": 3.08,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "James Wiseman",
@@ -1726,11 +1652,6 @@
       "name": "Landry Shamet",
       "status": "Out",
       "detail": "Shamet (calf) has been ruled out for Wednesday's game against the Jazz."
-     },
-     {
-      "name": "Jalen Brunson",
-      "status": "Day-To-Day",
-      "detail": "Brunson (wrist) is Ian Begley of SportsNet New York for Wednesday's game against the Jazz."
      },
      {
       "name": "Mohamed Diawara",
@@ -1872,28 +1793,20 @@
     "margin": 8.07
    },
    "books": {
-    "fanduel": {
-     "home": 0.6947,
-     "away": 0.3053,
-     "ml_home": -260,
-     "ml_away": 215,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.6798,
-     "away": 0.3202,
-     "ml_home": -242,
-     "ml_away": 200,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.3202
+    },
+    "fanduel": {
+     "home": 0.6947,
+     "away": 0.3053
     },
     "betmgm": {
      "home": 0.6818,
-     "away": 0.3182,
-     "ml_home": -250,
-     "ml_away": 200,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.3182
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910179",
@@ -1901,8 +1814,8 @@
    "arena": "Xfinity Mobile Arena",
    "city": "Philadelphia",
    "label": "",
-   "status": "12/23 - 7:30 PM EST",
-   "state": "pre",
+   "status": "4:33 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "PHI",
     "city": "Philadelphia",
@@ -1989,11 +1902,6 @@
     ],
     "injuries": [
      {
-      "name": "Rayan Rupert",
-      "status": "Day-To-Day",
-      "detail": "Rupert (personal) has been upgraded to probable for Wednesday's game against Houston."
-     },
-     {
       "name": "LeBron James",
       "status": "Out",
       "detail": "James (back) won't play in Wednesday's game against the Rockets."
@@ -2061,7 +1969,7 @@
       "pos": "F",
       "rating": 1.03,
       "rated": true,
-      "questionable": true
+      "questionable": false
      }
     ],
     "bench": [
@@ -2070,7 +1978,7 @@
       "pos": "G",
       "rating": -1.32,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Reed Sheppard",
@@ -2096,16 +2004,6 @@
     ],
     "injuries": [
      {
-      "name": "Marcus Smart",
-      "status": "Day-To-Day",
-      "detail": "Smart (back) is questionable for Wednesday's game against the 76ers."
-     },
-     {
-      "name": "Tari Eason",
-      "status": "Day-To-Day",
-      "detail": "Eason (right big toe inflammation) is questionable for Wednesday's game against the 76ers."
-     },
-     {
       "name": "Jabari Smith Jr.",
       "status": "Out",
       "detail": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports."
@@ -2129,28 +2027,20 @@
     "margin": -8.77
    },
    "books": {
-    "fanduel": {
-     "home": 0.3485,
-     "away": 0.6515,
-     "ml_home": 176,
-     "ml_away": -210,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.3417,
-     "away": 0.6583,
-     "ml_home": 181,
-     "ml_away": -218,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.6583
+    },
+    "fanduel": {
+     "home": 0.3485,
+     "away": 0.6515
     },
     "betmgm": {
      "home": 0.3419,
-     "away": 0.6581,
-     "ml_home": 180,
-     "ml_away": -220,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.6581
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910180",
@@ -2158,8 +2048,8 @@
    "arena": "FedExForum",
    "city": "Memphis",
    "label": "",
-   "status": "12/23 - 8:00 PM EST",
-   "state": "pre",
+   "status": "2:03 - 1st",
+   "state": "in",
    "home": {
     "abbr": "MEM",
     "city": "Memphis",
@@ -2190,14 +2080,14 @@
       "pos": "F",
       "rating": 1.36,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Jaylen Wells",
       "pos": "F",
       "rating": -0.7,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Zach Edey",
@@ -2260,19 +2150,9 @@
     ],
     "injuries": [
      {
-      "name": "Jaylen Wells",
-      "status": "Day-To-Day",
-      "detail": "Wells (neck) is now questionable for Wednesday's game against Toronto."
-     },
-     {
       "name": "Quinten Post",
       "status": "Out",
       "detail": "Post (ankle) has been ruled out for Wednesday's game against the Raptors."
-     },
-     {
-      "name": "Cedric Coward",
-      "status": "Day-To-Day",
-      "detail": "Coward (neck) is questionable for Wednesday's game against the Raptors."
      },
      {
       "name": "Karim Lopez",
@@ -2371,20 +2251,6 @@
       "questionable": false
      },
      {
-      "name": "Jamison Battle",
-      "pos": "F",
-      "rating": -1.81,
-      "rated": true,
-      "questionable": true
-     },
-     {
-      "name": "Jakob Poeltl",
-      "pos": "C",
-      "rating": -0.42,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Malachi Smith",
       "pos": "G",
       "rating": -2.6,
@@ -2402,13 +2268,13 @@
     "injuries": [
      {
       "name": "Jamison Battle",
-      "status": "Day-To-Day",
-      "detail": "Battle (ankle) is questionable to play Wednesday against the Grizzlies, Vivek Jacob of the Raptors' official site reports."
+      "status": "Out",
+      "detail": "Battle (ankle) is out for Wednesday's game in Memphis, Vivek Jacob of the Raptors' official site reports."
      },
      {
       "name": "Jakob Poeltl",
-      "status": "Day-To-Day",
-      "detail": "Poeltl (oblique) is questionable for Wednesday's game versus the Grizzlies, per Vivek Jacob of the Raptors' official site."
+      "status": "Out",
+      "detail": "Poeltl (oblique) has been ruled out for Wednesday's game at Memphis, Vivek Jacob of the Raptors' official site reports."
      },
      {
       "name": "Trayce Jackson-Davis",
@@ -2436,36 +2302,28 @@
     "HB2B": 0.0,
     "Elo Diff noG": 10.31,
     "Starters Mean rtg Diff": 0.744,
-    "Bench Mean rtg Diff": 0.737,
-    "Bench Std Diff": 0.12,
+    "Bench Mean rtg Diff": 1.103,
+    "Bench Std Diff": 0.066,
     "Starters Std Diff": -0.205
    },
    "parts": {
-    "margin": 6.62
+    "margin": 7.0
    },
    "books": {
-    "fanduel": {
-     "home": 0.6947,
-     "away": 0.3053,
-     "ml_home": -260,
-     "ml_away": 215,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.687,
-     "away": 0.313,
-     "ml_home": -251,
-     "ml_away": 207,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.313
+    },
+    "fanduel": {
+     "home": 0.6947,
+     "away": 0.3053
     },
     "betmgm": {
      "home": 0.6818,
-     "away": 0.3182,
-     "ml_home": -250,
-     "ml_away": 200,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.3182
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910181",
@@ -2473,8 +2331,8 @@
    "arena": "Fiserv Forum",
    "city": "Milwaukee",
    "label": "",
-   "status": "12/23 - 8:00 PM EST",
-   "state": "pre",
+   "status": "7.1 - 1st",
+   "state": "in",
    "home": {
     "abbr": "MIL",
     "city": "Milwaukee",
@@ -2547,6 +2405,11 @@
     ],
     "injuries": [
      {
+      "name": "Nate Ament",
+      "status": "Out",
+      "detail": "Ament (back) has been ruled out for Wednesday's meeting with Minnesota, Cameron Ezeir of CBS 58 News reports."
+     },
+     {
       "name": "Tyler Herro",
       "status": "Out",
       "detail": "Herro (lumbar spine spasm) is out for Wednesday's game against the Timberwolves."
@@ -2560,11 +2423,6 @@
       "name": "Jaime Jaquez Jr.",
       "status": "Out",
       "detail": "Jaquez (ankle) is out for Wednesday's game against Minnesota."
-     },
-     {
-      "name": "Nate Ament",
-      "status": "Day-To-Day",
-      "detail": "Ament is questionable for Wednesday's game against the Timberwolves due to a lumbar spine spasm."
      },
      {
       "name": "Myles Turner",
@@ -2647,7 +2505,7 @@
       "pos": "G",
       "rating": 2.72,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Jaylen Clark",
@@ -2662,11 +2520,6 @@
       "name": "Terrence Shannon Jr.",
       "status": "Out",
       "detail": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report."
-     },
-     {
-      "name": "Bones Hyland",
-      "status": "Day-To-Day",
-      "detail": "Hyland (ankle) is questionable for Wednesday's game in Milwaukee."
      },
      {
       "name": "Anthony Edwards",
@@ -2702,28 +2555,20 @@
     "margin": -9.79
    },
    "books": {
-    "fanduel": {
-     "home": 0.1848,
-     "away": 0.8152,
-     "ml_home": 420,
-     "ml_away": -560,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.2093,
-     "away": 0.7907,
-     "ml_home": 359,
-     "ml_away": -465,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.7907
+    },
+    "fanduel": {
+     "home": 0.1848,
+     "away": 0.8152
     },
     "betmgm": {
      "home": 0.2,
-     "away": 0.8,
-     "ml_home": 380,
-     "ml_away": -500,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.8
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910182",
@@ -2731,8 +2576,8 @@
    "arena": "Smoothie King Center",
    "city": "New Orleans",
    "label": "",
-   "status": "12/23 - 8:00 PM EST",
-   "state": "pre",
+   "status": "End of 1st",
+   "state": "in",
    "home": {
     "abbr": "NOP",
     "city": "New Orleans",
@@ -2967,28 +2812,20 @@
     "margin": -4.47
    },
    "books": {
-    "fanduel": {
-     "home": 0.4365,
-     "away": 0.5635,
-     "ml_home": 120,
-     "ml_away": -142,
-     "updated": "2026-12-23T20:21:39Z"
-    },
     "draftkings": {
      "home": 0.4505,
-     "away": 0.5495,
-     "ml_home": 113,
-     "ml_away": -134,
-     "updated": "2026-12-23T20:21:09Z"
+     "away": 0.5495
+    },
+    "fanduel": {
+     "home": 0.4365,
+     "away": 0.5635
     },
     "betmgm": {
      "home": 0.4436,
-     "away": 0.5564,
-     "ml_home": 115,
-     "ml_away": -140,
-     "updated": "2026-12-23T20:20:11Z"
+     "away": 0.5564
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910183",
@@ -3021,7 +2858,7 @@
       "pos": "F",
       "rating": 2.18,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Ryan Dunn",
@@ -3084,24 +2921,19 @@
     ],
     "injuries": [
      {
-      "name": "Miles Bridges",
-      "status": "Day-To-Day",
-      "detail": "Bridges (foot/ankle) is listed as questionable for Wednesday's game versus Indiana."
-     },
-     {
       "name": "Dillon Brooks",
       "status": "Out",
-      "detail": "Brooks (knee) has been ruled out for Wednesday's game against the Pacers."
+      "detail": "Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports."
      },
      {
       "name": "Koa Peat",
       "status": "Out",
-      "detail": "Peat (ankle) has been ruled out for Wednesday's game against Pacers."
+      "detail": "Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports."
      },
      {
       "name": "Collin Gillespie",
       "status": "Out",
-      "detail": "Gillespie (ankle) is questionable for Wednesday's game against the Pacers."
+      "detail": "Gillespie (ankle) won't suit up for Wednesday's game versus the Pacers, Dustin Dopirak of The Indianapolis Star reports."
      },
      {
       "name": "Mark Williams",
@@ -3147,7 +2979,7 @@
       "pos": "C",
       "rating": -0.86,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Andrew Nembhard",
@@ -3170,7 +3002,7 @@
       "pos": "G",
       "rating": -1.18,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Obi Toppin",
@@ -3184,7 +3016,7 @@
       "pos": "G",
       "rating": 1.82,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Larry Nance Jr.",
@@ -3203,29 +3035,9 @@
     ],
     "injuries": [
      {
-      "name": "Kelly Oubre Jr.",
-      "status": "Day-To-Day",
-      "detail": "Oubre (illness) is questionable for Wednesday's game against the Suns."
-     },
-     {
-      "name": "T.J. McConnell",
-      "status": "Day-To-Day",
-      "detail": "McConnell (hamstring) is listed as questionable for Wednesday's game in Phoenix."
-     },
-     {
-      "name": "Johnny Furphy",
-      "status": "Day-To-Day",
-      "detail": "Furphy (knee) is listed as questionable for Wednesday's game against the Suns."
-     },
-     {
       "name": "Braden Smith",
-      "status": "Day-To-Day",
+      "status": "Out",
       "detail": "Smith (illness) is listed as questionable for Wednesday's game against the Suns."
-     },
-     {
-      "name": "Ivica Zubac",
-      "status": "Day-To-Day",
-      "detail": "Zubac is questionable to face the Suns on Wednesday due to left ankle soreness."
      },
      {
       "name": "Tyrese Haliburton",
@@ -3262,25 +3074,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.553,
-     "away": 0.447,
-     "ml_home": -134,
-     "ml_away": 116,
-     "updated": "2026-12-23T20:21:39Z"
+     "home": 0.537,
+     "away": 0.463,
+     "ml_home": -126,
+     "ml_away": 108,
+     "updated": "2026-12-24T01:37:08Z"
     },
     "draftkings": {
-     "home": 0.5514,
-     "away": 0.4486,
-     "ml_home": -135,
-     "ml_away": 114,
-     "updated": "2026-12-23T20:21:09Z"
+     "home": 0.5427,
+     "away": 0.4573,
+     "ml_home": -130,
+     "ml_away": 110,
+     "updated": "2026-12-24T01:37:02Z"
     },
     "betmgm": {
-     "home": 0.5526,
-     "away": 0.4474,
-     "ml_home": -135,
-     "ml_away": 115,
-     "updated": "2026-12-23T20:20:11Z"
+     "home": 0.5427,
+     "away": 0.4573,
+     "ml_home": -130,
+     "ml_away": 110,
+     "updated": "2026-12-24T01:36:52Z"
     }
    }
   },
@@ -3380,16 +3192,10 @@
       "pos": "F",
       "rating": -2.48,
       "rated": true,
-      "questionable": true
+      "questionable": false
      }
     ],
-    "injuries": [
-     {
-      "name": "Adou Thiero",
-      "status": "Day-To-Day",
-      "detail": "Thiero (face) is questionable for Wednesday's game versus the Nuggets."
-     }
-    ]
+    "injuries": []
    },
    "away": {
     "abbr": "DEN",
@@ -3501,25 +3307,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.5965,
-     "away": 0.4035,
-     "ml_home": -164,
-     "ml_away": 138,
-     "updated": "2026-12-23T20:21:39Z"
+     "home": 0.589,
+     "away": 0.411,
+     "ml_home": -158,
+     "ml_away": 134,
+     "updated": "2026-12-24T01:37:08Z"
     },
     "draftkings": {
-     "home": 0.5986,
-     "away": 0.4014,
-     "ml_home": -166,
-     "ml_away": 139,
-     "updated": "2026-12-23T20:21:09Z"
+     "home": 0.5912,
+     "away": 0.4088,
+     "ml_home": -160,
+     "ml_away": 135,
+     "updated": "2026-12-24T01:37:02Z"
     },
     "betmgm": {
-     "home": 0.5971,
-     "away": 0.4029,
-     "ml_home": -165,
-     "ml_away": 138,
-     "updated": "2026-12-23T20:20:11Z"
+     "home": 0.5912,
+     "away": 0.4088,
+     "ml_home": -160,
+     "ml_away": 135,
+     "updated": "2026-12-24T01:36:52Z"
     }
    }
   },
@@ -3554,7 +3360,7 @@
       "pos": "F",
       "rating": -0.94,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "De'Andre Hunter",
@@ -3608,13 +3414,6 @@
       "questionable": false
      },
      {
-      "name": "Leaky Black",
-      "pos": "F",
-      "rating": -2.9,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Malik Monk",
       "pos": "G",
       "rating": -2.42,
@@ -3631,24 +3430,14 @@
     ],
     "injuries": [
      {
-      "name": "Leaky Black",
-      "status": "Day-To-Day",
-      "detail": "Black (ankle) is listed as doubtful for Wednesday's game against Dallas."
-     },
-     {
-      "name": "Domantas Sabonis",
-      "status": "Day-To-Day",
-      "detail": "Sabonis (thigh) is listed as questionable for Wednesday's game against Dallas."
-     },
-     {
       "name": "Keegan Murray",
       "status": "Out",
-      "detail": "Murray (ankle) has been ruled out for Wednesday's game against the Mavericks."
+      "detail": "Murray will miss at least one more week as he continues to recover from a left ankle injury, Sean Cunningham of Fox 40 Sacramento reports."
      },
      {
-      "name": "Daeqwon Plowden",
-      "status": "Day-To-Day",
-      "detail": "Plowden is questionable to play Wednesday against the Mavs due to left shoulder soreness."
+      "name": "Leaky Black",
+      "status": "Out",
+      "detail": "Black (ankle) is listed as out for Wednesday's game against Dallas."
      },
      {
       "name": "Ben Simmons",
@@ -3724,7 +3513,7 @@
       "pos": "F",
       "rating": -0.38,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Walter Clayton Jr.",
@@ -3750,14 +3539,24 @@
     ],
     "injuries": [
      {
+      "name": "Tobi Lawal",
+      "status": "Out",
+      "detail": "Lawal (ankle) has been ruled out for Wednesday's game against the Kings."
+     },
+     {
       "name": "Tarik Biberovic",
       "status": "Out",
-      "detail": "Biberovic (heel) is listed as out for Tuesday's game against the Warriors."
+      "detail": "Biberovic (heel) is listed as questionable for Wednesday's game against the Kings."
      },
      {
       "name": "Jett Howard",
       "status": "Out",
-      "detail": "Howard (knee) will remain on the inactive list for Tuesday's game against the Warriors."
+      "detail": "Howard (knee) has been ruled out for Wednesday's game against the Kings."
+     },
+     {
+      "name": "Naji Marshall",
+      "status": "Day-To-Day",
+      "detail": "Marshall (right shoulder stinger) is questionable for Wednesday's game against the Kings."
      },
      {
       "name": "Kyrie Irving",
@@ -3777,42 +3576,42 @@
     ]
    },
    "model": {
-    "home": 0.3633,
-    "away": 0.6367
+    "home": 0.3644,
+    "away": 0.6356
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": -182.05,
     "Starters Mean rtg Diff": -1.948,
-    "Bench Mean rtg Diff": -1.732,
-    "Bench Std Diff": -0.247,
+    "Bench Mean rtg Diff": -1.71,
+    "Bench Std Diff": -0.178,
     "Starters Std Diff": -2.052
    },
    "parts": {
-    "margin": -4.22
+    "margin": -4.19
    },
    "books": {
     "fanduel": {
-     "home": 0.2742,
-     "away": 0.7258,
-     "ml_home": 250,
-     "ml_away": -310,
-     "updated": "2026-12-23T20:21:39Z"
+     "home": 0.2956,
+     "away": 0.7044,
+     "ml_home": 225,
+     "ml_away": -275,
+     "updated": "2026-12-24T01:37:08Z"
     },
     "draftkings": {
-     "home": 0.281,
-     "away": 0.719,
-     "ml_home": 242,
-     "ml_away": -297,
-     "updated": "2026-12-23T20:21:09Z"
+     "home": 0.2992,
+     "away": 0.7008,
+     "ml_home": 221,
+     "ml_away": -270,
+     "updated": "2026-12-24T01:37:02Z"
     },
     "betmgm": {
-     "home": 0.2825,
-     "away": 0.7175,
-     "ml_home": 240,
-     "ml_away": -295,
-     "updated": "2026-12-23T20:20:11Z"
+     "home": 0.2988,
+     "away": 0.7012,
+     "ml_home": 220,
+     "ml_away": -275,
+     "updated": "2026-12-24T01:36:52Z"
     }
    }
   },
@@ -3968,7 +3767,7 @@
       "pos": "C",
       "rating": -1.32,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Brandin Podziemski",
@@ -4019,29 +3818,29 @@
       "pos": "C",
       "rating": 0.83,
       "rated": true,
-      "questionable": true
+      "questionable": false
      }
     ],
     "injuries": [
      {
-      "name": "Al Horford",
+      "name": "Charles Bassey",
       "status": "Day-To-Day",
-      "detail": "Horford (back) is out for Tuesday's game against the Mavericks."
-     },
-     {
-      "name": "Stephen Curry",
-      "status": "Day-To-Day",
-      "detail": "Curry (elbow) is out for Tuesday's game against the Mavericks, per Brett Siegel of ClutchPoints.com."
+      "detail": "Bassey (illness) is probable for Wednesday's game against the Clippers."
      },
      {
       "name": "De'Anthony Melton",
       "status": "Out",
-      "detail": "Melton (knee) has been ruled out for Tuesday's game against the Mavericks."
+      "detail": "Melton (left knee injury management) is out for Wednesday's game against the Clippers."
      },
      {
       "name": "Draymond Green",
       "status": "Out",
-      "detail": "Green (left abdominal injury management) is out for Tuesday's game against the Mavericks."
+      "detail": "Green (left abdominal injury management) is questionable for Wednesday's game against the Clippers"
+     },
+     {
+      "name": "Stephen Curry",
+      "status": "Day-To-Day",
+      "detail": "Curry (right elbow injury management) is questionable for Wednesday's game against the Clippers."
      },
      {
       "name": "Moses Moody",
@@ -4078,25 +3877,25 @@
    },
    "books": {
     "fanduel": {
-     "home": 0.3932,
-     "away": 0.6068,
-     "ml_home": 144,
-     "ml_away": -172,
-     "updated": "2026-12-23T20:21:39Z"
+     "home": 0.3726,
+     "away": 0.6274,
+     "ml_home": 158,
+     "ml_away": -188,
+     "updated": "2026-12-24T01:37:08Z"
     },
     "draftkings": {
-     "home": 0.3903,
-     "away": 0.6097,
-     "ml_home": 146,
-     "ml_away": -174,
-     "updated": "2026-12-23T20:21:09Z"
+     "home": 0.3826,
+     "away": 0.6174,
+     "ml_home": 151,
+     "ml_away": -180,
+     "updated": "2026-12-24T01:37:02Z"
     },
     "betmgm": {
-     "home": 0.3908,
-     "away": 0.6092,
-     "ml_home": 145,
-     "ml_away": -175,
-     "updated": "2026-12-23T20:20:11Z"
+     "home": 0.3744,
+     "away": 0.6256,
+     "ml_home": 155,
+     "ml_away": -190,
+     "updated": "2026-12-24T01:36:52Z"
     }
    }
   }
