@@ -59,13 +59,14 @@ td.tot{font-weight:600}
 
 /* ---- header record, day navigation ---- */
 .header-row{gap:24px}
-.record-box{display:grid;grid-template-columns:auto auto auto;column-gap:12px;row-gap:0;align-items:baseline;margin:0;font-size:13px;line-height:1.35;color:var(--ink2)}
-.record-box .rec-l{grid-column:1/-1;font-size:12px;color:var(--muted);text-align:right}
+.record-box{display:grid;grid-template-columns:auto auto auto auto;column-gap:14px;align-items:baseline;margin:0;font-size:13px;line-height:1.4;color:var(--ink2)}
 .record-box .rec{display:contents}
-.record-box .rec>span{text-align:right}
+.record-box .rec>*{text-align:right}
+.record-box .rec>:first-child{text-align:left}
+.record-box .hd>span{font-size:11px;color:var(--muted)}
 .record-box .rec b{font-weight:600;color:var(--ink);font-size:14px}
-.record-box .rec em{font-style:normal;color:var(--ink2);text-align:right}
-.record-box .rec:first-of-type b{color:var(--accent)}
+.record-box .rec em{font-style:normal;color:var(--ink2)}
+.record-box .model b{color:var(--accent)}
 .daynav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .daynav .eyebrow{margin:0}
 .daynav button{width:36px;height:36px;border-radius:9999px;border:1.5px solid #000;background:transparent;font:500 18px/1 var(--mono);cursor:pointer;color:var(--ink);flex:none}
@@ -137,11 +138,13 @@ tr.drill b{color:var(--ink);font-weight:600}
 .mark-ok{background:var(--accent)}
 .mark-no{background:#b91c1c}
 .result .mark-ok,.result .mark-no{grid-column:5/7}
-.detail{padding:0 18px 18px}
-.panel{background:var(--ground);border-radius:12px;padding:20px;min-width:0}
-.dcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:24px}
-.lu-team{font:500 15px var(--sans);margin:0 0 6px}
-.lu-team.center{text-align:center;font:400 12px var(--mono);color:var(--muted);padding-top:3px}
+.detail{padding:4px 18px 18px}
+.dcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:12px}
+.dcard{background:var(--ground);border:1px solid var(--hair);border-radius:12px;padding:14px 16px 16px;min-width:0}
+.facts-col{background:#fffaf0}
+.dlabel{margin:0 0 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.lu-team{font:500 16px var(--sans);margin:0 0 10px}
+.facts-col .lu-team{font:400 12px/1.4 var(--mono);color:var(--ink2);min-height:22px}
 .lu{list-style:none;margin:0;padding:0;font-size:13px}
 .lu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:4px 0;border-top:1px solid var(--hair)}
 .lu li>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -160,7 +163,7 @@ tr.drill b{color:var(--ink);font-weight:600}
 .facts .hd{color:var(--ink);font-weight:500;border-top:0}
 .facts .hd:first-child{text-align:left}
 .games-head span{white-space:nowrap}.facts .hd:nth-child(3){text-align:right}
-.panel .note{margin:16px 0 0;font-size:12px}
+.dpanel .note{margin:12px 2px 0;font-size:12px}
 .empty{background:var(--alt);border-radius:var(--r);padding:48px;text-align:center}
 .empty h2{font:500 28px/1.2 var(--sans);margin:0 0 8px}
 
@@ -192,8 +195,6 @@ tr.drill b{color:var(--ink);font-weight:600}
   .detail{padding:0 10px 12px}
   #view-games .display{font-size:32px}
   .header-row{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:8px 12px}
-  .record-box{width:100%;justify-content:start}
-  .record-box .rec-l{text-align:left}
-  .record-box .rec>span{text-align:left}
+  .record-box{width:100%;justify-content:start;column-gap:12px}
 }
 }

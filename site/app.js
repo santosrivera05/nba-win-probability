@@ -63,13 +63,15 @@
     const p1 = (c, n) => (100 * c / n).toFixed(1) + '%';
     const wl = (c, n) => `${c}-${n - c}`;
     const n = r.dk_games || r.games, mc = r.dk_games ? r.model_correct_same : r.model_correct;
-    const how = `Every finished game this season, scored the same way: the model uses player ratings as they stood the morning of the game, that game's starting lineup and pre-game Elo. DraftKings = the favourite at DraftKings' closing line. ${n} games through ${shortDay.format(new Date(r.through + 'T12:00:00Z'))}.`;
+    const mll = r.dk_games ? (r.model_logloss_same ?? r.model_logloss) : r.model_logloss;
+    const how = `Every finished game this season (${n} through ${shortDay.format(new Date(r.through + 'T12:00:00Z'))}), scored the same way: the model uses player ratings as they stood the morning of the game, that game's starting lineup and pre-game Elo. DraftKings = the favourite at DraftKings' closing line, with the bookmaker's margin removed. Log loss measures how good the probabilities are, not just the picks: lower is better, and a confident miss costs more than a close one.`;
+    const ll = x => x == null ? '–' : x.toFixed(3);
+    const row = (name, c, l, cls) => `<span class="rec ${cls}"><span>${name}</span><b>${wl(c, n)}</b><em>${p1(c, n)}</em><em>${ll(l)}</em></span>`;
     const chip = $('#record-chip');
-    chip.innerHTML = `<span class="rec-l">Season record${info('rec', how)}</span>
-      <span class="rec"><span>Model</span><b>${wl(mc, n)}</b><em>${p1(mc, n)}</em></span>
-      ${r.dk_games ? `<span class="rec dk"><span>DraftKings</span><b>${wl(r.dk_correct, n)}</b><em>${p1(r.dk_correct, n)}</em></span>` : ''}`;
+    chip.innerHTML = `<span class="rec hd"><span>Season record${info('rec', how)}</span><span>W-L</span><span>Win %</span><span>Log loss</span></span>
+      ${row('Model', mc, mll, 'model')}${r.dk_games ? row('DraftKings', r.dk_correct, r.dk_logloss, 'dk') : ''}`;
     chip.hidden = false;
-    $('#about-stats').insertAdjacentHTML('beforeend', `<div><dt>This season</dt><dd><b>${p1(mc, n)}</b> winners picked${r.dk_games ? `, DraftKings ${p1(r.dk_correct, n)}` : ''}</dd><dd class="sub">${n} games, ratings as of each game day · log loss ${r.model_logloss}${r.dk_logloss ? ` (DraftKings ${r.dk_logloss})` : ''}</dd></div>`);
+    $('#about-stats').insertAdjacentHTML('beforeend', `<div><dt>This season</dt><dd><b>${p1(mc, n)}</b> winners picked${r.dk_games ? `, DraftKings ${p1(r.dk_correct, n)}` : ''}</dd><dd class="sub">${n} games, ratings as of each game day · log loss ${ll(mll)}${r.dk_logloss ? ` (DraftKings ${ll(r.dk_logloss)})` : ''}</dd></div>`);
   }
 
   function renderDay() {
@@ -161,16 +163,16 @@
 
   const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 
-  function lineup(s) {
+  function lineup(s, side) {
     const li = p => `<li><span>${esc(p.name)}<span class="pos">${esc(p.pos || '')}</span>${p.questionable ? '<span class="q" title="Questionable or day-to-day">?</span>' : ''}</span><span class="rt ${p.rating < 0 ? 'neg' : ''}">${sgn(p.rating)}</span></li>`;
     const head = (l, v) => `<li class="sub"><span>${l}</span><span>avg <b class="rt">${v == null ? '–' : sgn(v)}</b></span></li>`;
     const inj = s.injuries || [];
     const ij = i => `<li><span>${esc(i.name)}<span class="st">${esc(i.status)}</span></span><span class="rt ${i.rating < 0 ? 'neg' : ''}">${i.rating == null ? '–' : sgn(i.rating)}</span></li>`;
-    return `<div class="lu-col"><p class="lu-team">${esc(s.city || '')} ${esc(s.name)}</p><ul class="lu">
+    return `<section class="dcard"><p class="dlabel">${side} lineup</p><p class="lu-team">${esc(s.city || '')} ${esc(s.name)}</p><ul class="lu">
       ${head('Starters', avg(s.starters.map(p => p.rating)))}${s.starters.map(li).join('')}
       ${head('Bench', avg(s.bench.map(p => p.rating)))}${s.bench.map(li).join('')}
       ${inj.length ? `<li class="sub"><span>Injuries</span><span></span></li>${inj.map(ij).join('')}` : ''}
-    </ul></div>`;
+    </ul></section>`;
   }
 
   function facts(g) {
@@ -179,7 +181,7 @@
     const rest = s => s.b2b ? 'B2B' : 'Rested';
     const sm = s => sgn(avg(s.starters.map(p => p.rating))), bm = s => sgn(avg(s.bench.map(p => p.rating)));
     const t = g.time_utc ? timeFmt.format(new Date(g.time_utc)) : '';
-    return `<div class="facts-col"><p class="lu-team center">${esc(t)}${g.arena ? ' · ' + esc(g.arena) : ''}</p><div class="facts">
+    return `<section class="dcard facts-col"><p class="dlabel">Team info</p><p class="lu-team">${esc(t)}${g.arena ? ' · ' + esc(g.arena) : ''}</p><div class="facts">
         <div class="hd">${esc(a.abbr)}</div><div class="hd"></div><div class="hd">${esc(h.abbr)}</div>
         ${f('Starters avg', sm(a), sm(h))}
         ${f('Bench avg', bm(a), bm(h))}
@@ -192,11 +194,11 @@
         ${f('Points', a.info.ppg ?? '–', h.info.ppg ?? '–')}
         ${f('Allowed', a.info.oppg ?? '–', h.info.oppg ?? '–')}
         ${f('Rest', rest(a), rest(h))}
-      </div></div>`;
+      </div></section>`;
   }
 
   function detailPanel(g) {
-    return `<div class="panel"><div class="dcols">${lineup(g.away)}${facts(g)}${lineup(g.home)}</div>
+    return `<div class="dpanel"><div class="dcols">${lineup(g.away, 'Away')}${facts(g)}${lineup(g.home, 'Home')}</div>
       <p class="note">Projected lineups with each player's RAPTOR rating. Starters are the last game's starters minus players ruled out; the bench is players with 5+ minutes in 3 of the team's last 5 games.</p></div>`;
   }
 

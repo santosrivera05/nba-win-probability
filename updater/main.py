@@ -246,13 +246,14 @@ def main():
     if rows:
         old = pd.read_csv(pred_path, dtype={"game_id": str}) if os.path.exists(pred_path) else pd.DataFrame()
         pd.concat([old, pd.DataFrame(rows)], ignore_index=True).to_csv(pred_path, index=False)
-    record = None
+    record, picks = None, None
     try:
         dk = dk_close(games, pred_path, os.path.join(CACHE, f"dk_close_{C.SEASON}.csv"))
-        record = season_record(games, elo_hist, box, ens, dk, R)
+        record, picks = season_record(games, elo_hist, box, ens, dk, R)
     except Exception as e:
         WARN.append(f"season record: {e}")
-    results = recent_results(pred_path, games, names_by_tri(games, today))
+    results = season_days(picks, games, names_by_tri(games, today)) if picks is not None \
+        else recent_results(pred_path, games, names_by_tri(games, today))
     json.dump({"days": results}, open(os.path.join(SITE_DATA, "results.json"), "w"), default=_j)
     json.dump({"updated": now.strftime("%Y-%m-%d %H:%M %Z"), "season": C.SEASON,
                "teams": team_table(games, elo, elo_hist, names_by_tri(games, today))},
@@ -452,7 +453,7 @@ def season_record(games, elo_hist, box, model, dk, R):
         p, _ = model.predict(f)
         rows.append((r.game_id, ds, int(r.home_pts > r.away_pts), p, dk.get(r.game_id)))
     if not rows:
-        return {"games": 0}
+        return {"games": 0}, None
     t = pd.DataFrame(rows, columns=["game_id", "date", "y", "p", "dk"])
     ll = lambda p, y: float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
     both = t.dropna(subset=["dk"])
@@ -460,10 +461,27 @@ def season_record(games, elo_hist, box, model, dk, R):
            "model_correct": int(((t.p > 0.5) == t.y).sum()), "model_logloss": round(ll(t.p, t.y), 3),
            "dk_games": int(len(both)), "dk_correct": int(((both.dk > 0.5) == both.y).sum()),
            "dk_logloss": round(ll(both.dk, both.y), 3) if len(both) else None,
-           "model_correct_same": int(((both.p > 0.5) == both.y).sum())}
+           "model_correct_same": int(((both.p > 0.5) == both.y).sum()),
+           "model_logloss_same": round(ll(both.p, both.y), 3) if len(both) else None}
     t.round(4).to_csv(os.path.join(ROOT, "data", "season_picks.csv"), index=False)
     log(f"season record: model {out['model_correct']}/{out['games']}, DraftKings {out['dk_correct']}/{out['dk_games']}")
-    return out
+    return out, t
+
+
+def season_days(picks, games, names):
+    """Every finished day of the season, newest first: the rolling-ratings pick for each game, the final score and
+    DraftKings' closing line. Same picks as the season record."""
+    m = picks.merge(games[["game_id", "home", "away", "home_pts", "away_pts"]], on="game_id")
+    out = []
+    for d, dd in m.groupby("date"):
+        gl = []
+        for r in dd.sort_values("game_id").itertuples():
+            gl.append({"home": {"abbr": r.home, **names.get(r.home, {}), "pts": int(r.home_pts)},
+                       "away": {"abbr": r.away, **names.get(r.away, {}), "pts": int(r.away_pts)},
+                       "model": round(float(r.p), 4), "correct": bool((r.p > 0.5) == r.y),
+                       "books": {"draftkings": round(float(r.dk), 4)} if pd.notna(r.dk) else {}})
+        out.append({"date": d, "games": gl, "correct": sum(g["correct"] for g in gl), "n": len(gl)})
+    return out[::-1]
 
 
 if __name__ == "__main__":
