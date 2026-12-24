@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tipline · NBA win probabilities</title>
-<meta name="description" content="Today's NBA games with win probabilities from a RAPTOR-based model, next to the no-vig line at DraftKings, FanDuel, BetMGM and Caesars.">
+<title>NBA win probabilities</title>
+<meta name="description" content="Today's NBA games with win probabilities from a RAPTOR-based model, next to the no-vig line at DraftKings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,35 +15,41 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="wordmark" href="#games" aria-label="Tipline, today's games">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 1.5v23M1.5 13h23" stroke="currentColor" stroke-width="2"/><path d="M13 13 L13 1.5 A11.5 11.5 0 0 1 24.1 16 Z" fill="#15803d"/></svg>
-      Tipline
-    </a>
     <nav class="tabs" aria-label="Sections">
       <a href="#games" data-tab="games">Games</a>
       <a href="#ratings" data-tab="ratings"><span class="long">Player Ratings</span><span class="short">Players</span></a>
       <a href="#elo" data-tab="elo"><span class="long">Team Elo</span><span class="short">Elo</span></a>
     </nav>
-    <p class="record-chip num" id="record-chip" hidden></p>
+    <div class="record-box num" id="record-chip" hidden></div>
   </div>
 </header>
 
 <main id="main">
   <section id="view-games" class="view" aria-labelledby="games-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="daynav">
-            <button type="button" id="day-prev" aria-label="Previous day">‹</button>
-            <p class="eyebrow" id="updated">Loading today's games…</p>
-            <button type="button" id="day-next" aria-label="Next day">›</button>
-          </div>
-          <h1 id="games-title" class="display">Today</h1>
+    <div class="wrap games-layout">
+      <div class="games-main">
+        <div class="daynav">
+          <button type="button" id="day-prev" aria-label="Previous day">‹</button>
+          <p class="eyebrow" id="updated">Loading today's games…</p>
+          <button type="button" id="day-next" aria-label="Next day">›</button>
         </div>
-        <div class="books" role="radiogroup" aria-label="Compare with sportsbook" id="books"></div>
+        <h1 id="games-title" class="display">Today</h1>
+        <p id="day-summary" class="day-summary" hidden></p>
+        <div class="games-head" aria-hidden="true"><span></span><span>Away</span><span>Model · DraftKings tick</span><span>Home</span><span>vs DK</span><span></span></div>
+        <div id="games" class="games" aria-live="polite"></div>
       </div>
-      <p id="day-summary" class="day-summary" hidden></p>
-      <div id="games" class="games" aria-live="polite"></div>
+      <aside class="about" aria-labelledby="about-title">
+        <h2 id="about-title">About the model</h2>
+        <p>Every player gets a RAPTOR rating: one number for how many points per 100 possessions they add on offense and defense compared with an average player. FiveThirtyEight no longer publishes RAPTOR, so these ratings are reverse engineered from box score, hustle and defensive matchup stats. A shrinkage step blends this season with last season by minutes played, so a player with few minutes isn't judged on a handful of games.</p>
+        <p>For each game the model combines the ratings of each team's starters and bench, the teams' Elo ratings and rest (back-to-backs) to predict the home team's point margin, then turns that margin into a win probability.</p>
+        <p>Because it is built on player ratings, the model adapts when a lineup changes or a player is injured during the season. Ratings and Elo update after every game.</p>
+        <h3>How it has tested</h3>
+        <dl class="stats" id="about-stats">
+          <div><dt>2024-25 and 2025-26</dt><dd><b>69.3%</b> winners picked</dd><dd class="sub">held out from training, ratings as of each game day · log loss 0.585</dd></div>
+          <div><dt>2021-22 to 2025-26</dt><dd><b>67.8%</b> winners picked</dd><dd class="sub">each season predicted by a model trained only on earlier seasons · log loss 0.599</dd></div>
+        </dl>
+        <p class="fine">DraftKings probabilities have the bookmaker's margin removed so both sides add up to 100%.</p>
+      </aside>
     </div>
   </section>
 
@@ -80,27 +86,6 @@
 
 <div id="tip" class="tip" role="tooltip" hidden></div>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <h2 class="foot-h">How the number is made</h2>
-        <ol class="steps">
-          <li>Box scores and season stats are pulled every morning and before tip-off.</li>
-          <li>Each player's offensive and defensive RAPTOR is estimated from them, then shrunk toward last season by minutes played.</li>
-          <li>Projected starters and bench come from each team's last games, minus players ruled out.</li>
-          <li>Starter and bench ratings, rest and team Elo predict the home team's point margin, which is turned into a win probability.</li>
-        </ol>
-      </div>
-      <div>
-        <h2 class="foot-h">This season</h2>
-        <p id="record" class="record">No finished games logged yet.</p>
-        <p class="fine">Book probabilities have the bookmaker's margin removed so both sides add up to 100%. Odds from The Odds API. Stats from NBA.com and Basketball-Reference. Not betting advice.</p>
-      </div>
-    </div>
-    <p class="brand-foot" aria-hidden="true">Tipline</p>
-  </div>
-</footer>
 <script src="app.js"></script>
 </body>
 </html>

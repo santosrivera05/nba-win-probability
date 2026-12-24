@@ -45,5 +45,12 @@ OFF = {"const": -0.579, "2pa": -0.115, "efg": -1.676, "tov": -0.324, "pts": 0.10
 DEF = {"const": 0.869, "charges": 2.075, "contested": 0.116, "def_box_outs": -0.051, "drb": 0.047,
        "stl": 1.005, "drtg": 0.058, "dws": 0.287, "dbpm": 0.471, "adj_fg_pct_matchup": -22.007}
 
-# Sportsbooks shown on the site (The Odds API keys -> display names)
-BOOKS = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "williamhill_us": "Caesars"}
+# Sportsbook shown on the site (The Odds API key -> display name). DraftKings only (Santos, 2026-12-24): it is the
+# one book with a line for every game this season (ESPN keeps its open/close moneyline).
+BOOKS = {"draftkings": "DraftKings"}
+
+# Season record on the site: every finished game is re-scored with the ratings as they stood that morning.
+# Ratings before 2026-12-23 come from the rolling rebuild (seed file, one snapshot per date, plus each player's
+# prior); from RATINGS_LIVE_FROM on, the updater's own daily snapshots in data/ratings_daily.csv are used.
+ROLLING_SEED = "seeds/rolling_ratings_2026-27.csv.gz"
+RATINGS_LIVE_FROM = "2026-12-23"

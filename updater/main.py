@@ -202,7 +202,8 @@ def main():
                 status = str(r.status or "")
                 if status.lower().startswith("out"):
                     out_keys.add(r.key)
-                out_rows.append({"name": r.name, "status": status, "detail": r.detail, "key": r.key})
+                out_rows.append({"name": r.name, "status": status, "detail": r.detail, "key": r.key,
+                                 "rating": round(float(rating.get(r.key, fallback)), 2), "rated": r.key in rating})
             starters, bench, info = M.project_lineup(box, tri, out_keys)
             gtd = {o["key"] for o in out_rows if not o["status"].lower().startswith("out")}
             def pl(k):
@@ -245,9 +246,10 @@ def main():
     if rows:
         old = pd.read_csv(pred_path, dtype={"game_id": str}) if os.path.exists(pred_path) else pd.DataFrame()
         pd.concat([old, pd.DataFrame(rows)], ignore_index=True).to_csv(pred_path, index=False)
-    record = track_record(pred_path, games)
+    record = None
     try:
-        record = season_record(record, pred_path, games, elo_hist, box, rating, fallback, ens)
+        dk = dk_close(games, pred_path, os.path.join(CACHE, f"dk_close_{C.SEASON}.csv"))
+        record = season_record(games, elo_hist, box, ens, dk, R)
     except Exception as e:
         WARN.append(f"season record: {e}")
     results = recent_results(pred_path, games, names_by_tri(games, today))
@@ -359,65 +361,109 @@ def recent_results(pred_path, games, names, days=14):
     return out[::-1]
 
 
-def track_record(pred_path, games):
-    """Season record of the last pre-game prediction for each finished game."""
-    if not os.path.exists(pred_path):
-        return None
-    p = pd.read_csv(pred_path, dtype={"game_id": str}).sort_values("run_at").drop_duplicates("game_id", keep="last")
-    res = games[["game_id", "home_pts", "away_pts"]]
-    m = p.merge(res, on="game_id")
-    if m.empty:
-        return {"games": 0}
-    win = (m.home_pts > m.away_pts).astype(int)
-    out = {"games": int(len(m)), "since": str(m.date.min()),
-           "model_correct": int(((m.p_model > 0.5).astype(int) == win).sum()),
-           "model_logloss": round(float(-np.mean(win * np.log(m.p_model) + (1 - win) * np.log(1 - m.p_model))), 3)}
-    if "p_draftkings" in m and m.p_draftkings.notna().any():
-        d = m[m.p_draftkings.notna()]
-        w2 = (d.home_pts > d.away_pts).astype(int)
-        out.update(dk_games=int(len(d)), dk_correct=int(((d.p_draftkings > 0.5).astype(int) == w2).sum()),
-                   model_correct_same=int(((d.p_model > 0.5).astype(int) == w2).sum()))
-    return out
+def dk_close(games, pred_path, path):
+    """DraftKings no-vig closing home win probability for every finished game, cached per game.
 
-
-def season_record(live, pred_path, games, elo_hist, box, rating, fallback, ens):
-    """Add a whole-season record: live picks where we logged one, plus a backtest for earlier finished games.
-
-    Backtested games use today's player ratings with each game's actual starters and bench (5+ minutes)
-    from the box score, pre-game Elo and back-to-backs, so they know things that weren't known on game day."""
-    live = dict(live or {"games": 0})
-    logged = set()
+    ESPN keeps DraftKings' closing moneyline for each game; if ESPN has none, the last line the site logged before
+    tip-off is used instead."""
+    have = pd.read_csv(path, dtype={"game_id": str}) if os.path.exists(path) else \
+        pd.DataFrame(columns=["game_id", "date", "p_home", "source"])
+    have = have[have.p_home.notna()]
+    logged = {}
     if os.path.exists(pred_path):
-        logged = set(pd.read_csv(pred_path, dtype={"game_id": str}).game_id)
+        p = pd.read_csv(pred_path, dtype={"game_id": str}).sort_values("run_at").drop_duplicates("game_id", keep="last")
+        if "p_draftkings" in p:
+            logged = p.dropna(subset=["p_draftkings"]).set_index("game_id").p_draftkings.to_dict()
+    new = []
+    for r in games[~games.game_id.isin(set(have.game_id))].itertuples():
+        q, src = None, "espn_close"
+        try:
+            q = F.espn_dk_close(r.game_id)
+            time.sleep(0.2)
+        except Exception as e:
+            log("dk close", r.game_id, e)
+        if q is None and r.game_id in logged:
+            q, src = float(logged[r.game_id]), "logged_pregame"
+        if q is not None:
+            new.append({"game_id": r.game_id, "date": str(r.date)[:10], "p_home": round(q, 4), "source": src})
+    if new:
+        have = pd.concat([have, pd.DataFrame(new)], ignore_index=True)
+        have.to_csv(path, index=False)
+    log(f"DraftKings closing lines: {len(have)} games ({len(new)} new)")
+    return have.set_index("game_id").p_home.to_dict()
+
+
+def asof_ratings(R):
+    """Player ratings as they stood on each date: {date: {key: total}} plus a fallback prior per player."""
+    seed = pd.read_csv(os.path.join(ROOT, C.ROLLING_SEED))
+    prior = seed[seed.date == "prior"].set_index("key").total.to_dict()
+    snaps = {d: dict(zip(g.key, g.total)) for d, g in seed[seed.date != "prior"].groupby("date")}
+    rd_path = os.path.join(ROOT, "data", "ratings_daily.csv")
+    if os.path.exists(rd_path):
+        rd = pd.read_csv(rd_path)
+        for d, g in rd[rd.date >= C.RATINGS_LIVE_FROM].groupby("date"):
+            snaps[d] = dict(zip(g.key, g.total))
+    for k, v in zip(R.key, R.prior_off + R.prior_def):     # this season's newcomers to the prior list
+        prior.setdefault(k, v)
+    return snaps, prior
+
+
+def season_record(games, elo_hist, box, model, dk, R):
+    """Season record of the model against DraftKings' closing line, every finished game scored the same way:
+    player ratings as they stood the morning of the game (rolling), that game's actual starters (announced before
+    tip-off), bench = 5+ minutes in 3 of the team's previous 5 games among players who suited up, pre-game Elo and
+    back-to-backs. This is how the model was trained and tested."""
+    snaps, prior = asof_ratings(R)
+    dates = sorted(snaps)
+    new_p = C.NEW_PLAYER_PRIOR["off"] + C.NEW_PLAYER_PRIOR["def"]
     pre = {(str(d)[:10], t): e for d, t, e, _ in elo_hist}
     by_id = {b["game_id"]: b for b in box}
+    blist = sorted(box, key=lambda b: (b["date"], b["game_id"]))
     g = games.sort_values(["date", "game_id"])
-    last, n, correct, ll = {}, 0, 0, 0.0
+    last, rows = {}, []
     for r in g.itertuples():
         d = pd.Timestamp(r.date)
+        ds = str(r.date)[:10]
         hb2b = int(r.home in last and (d - last[r.home]).days == 1)
         ab2b = int(r.away in last and (d - last[r.away]).days == 1)
         last[r.home] = last[r.away] = d
         b = by_id.get(r.game_id)
-        if r.game_id in logged or b is None:
+        if b is None:
             continue
-        def side(s):
-            pl = s["players"]
-            return ([rating.get(norm(x[0]), fallback) for x in pl if x[1]],
-                    [rating.get(norm(x[0]), fallback) for x in pl if not x[1] and x[2] >= 300])
-        hs, hb = side(b["H"])
-        as_, ab_ = side(b["A"])
-        ds = str(r.date)[:10]
-        f = M.features(hs, as_, hb, ab_, pre.get((ds, r.home), 1500.0), pre.get((ds, r.away), 1500.0), hb2b, ab2b)
-        p, _ = ens.predict(f)
-        w = int(r.home_pts > r.away_pts)
-        n += 1
-        correct += int((p > 0.5) == w)
-        ll += -(w * np.log(p) + (1 - w) * np.log(1 - p))
-    live["backtest"] = {"games": n, "correct": correct, "logloss": round(float(ll / n), 3) if n else None}
-    live["season_games"] = n + live.get("games", 0)
-    live["season_correct"] = correct + live.get("model_correct", 0)
-    return live
+        snap = {}
+        for x in dates:                           # latest snapshot on or before the game date
+            if x > ds:
+                break
+            snap = snaps[x]
+        rt = lambda k: snap.get(k, prior.get(k, new_p))
+        prev = [q for q in blist if q["date"] < ds]
+        sides = []
+        for tri, s in ((r.home, b["H"]), (r.away, b["A"])):
+            st = [norm(x[0]) for x in s["players"] if x[1]]
+            appeared = {norm(x[0]) for x in s["players"]}
+            if any(tri in (q["H"]["tri"], q["A"]["tri"]) for q in prev):
+                _, bn, _ = M.project_lineup(prev, tri, set(st))
+                bn = [k for k in bn if k in appeared]
+            else:                                  # first game of the season: that game's bench
+                bn = [norm(x[0]) for x in s["players"] if not x[1] and x[2] >= C.BENCH_MIN_MINUTES * 60]
+            sides.append(([rt(k) for k in st], [rt(k) for k in bn]))
+        f = M.features(sides[0][0], sides[1][0], sides[0][1], sides[1][1],
+                       pre.get((ds, r.home), 1500.0), pre.get((ds, r.away), 1500.0), hb2b, ab2b)
+        p, _ = model.predict(f)
+        rows.append((r.game_id, ds, int(r.home_pts > r.away_pts), p, dk.get(r.game_id)))
+    if not rows:
+        return {"games": 0}
+    t = pd.DataFrame(rows, columns=["game_id", "date", "y", "p", "dk"])
+    ll = lambda p, y: float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
+    both = t.dropna(subset=["dk"])
+    out = {"games": int(len(t)), "through": t.date.max(),
+           "model_correct": int(((t.p > 0.5) == t.y).sum()), "model_logloss": round(ll(t.p, t.y), 3),
+           "dk_games": int(len(both)), "dk_correct": int(((both.dk > 0.5) == both.y).sum()),
+           "dk_logloss": round(ll(both.dk, both.y), 3) if len(both) else None,
+           "model_correct_same": int(((both.p > 0.5) == both.y).sum())}
+    t.round(4).to_csv(os.path.join(ROOT, "data", "season_picks.csv"), index=False)
+    log(f"season record: model {out['model_correct']}/{out['games']}, DraftKings {out['dk_correct']}/{out['dk_games']}")
+    return out
 
 
 if __name__ == "__main__":

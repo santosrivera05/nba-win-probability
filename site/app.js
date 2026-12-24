@@ -4,8 +4,8 @@
   const pct = p => p == null ? '–' : Math.round(p * 100) + '%';
   const sgn = x => x == null ? '–' : (x >= 0.05 ? '+' : x <= -0.05 ? '−' : '') + Math.abs(x).toFixed(1);
   const f2 = x => x == null ? '–' : (x < 0 ? '−' : '') + Math.abs(x).toFixed(2);
-  const state = { today: null, results: [], day: 0, ratings: null, teams: null, open: new Set(),
-                  book: localStorage.getItem('book') || 'draftkings', sort: { key: 'total', dir: -1 } };
+  const state = { today: null, results: [], day: 0, ratings: null, teams: null, open: new Set(), openGames: new Set(),
+                  book: 'draftkings', sort: { key: 'total', dir: -1 } };
   const getJSON = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 
   // ------------------------------------------------------------ routing
@@ -59,28 +59,17 @@
 
   function renderRecord() {
     const r = state.today.record;
-    if (!r || !(r.games || r.season_games)) return;
-    const since = r.since ? shortDay.format(new Date(r.since + 'T12:00:00Z')) : '';
-    const pct = (c, n) => Math.round(100 * c / n) + '%';
+    if (!r || !r.games) return;
+    const p1 = (c, n) => (100 * c / n).toFixed(1) + '%';
     const wl = (c, n) => `${c}-${n - c}`;
-    const bt = r.backtest || { games: 0, correct: 0 };
+    const n = r.dk_games || r.games, mc = r.dk_games ? r.model_correct_same : r.model_correct;
+    const how = `Every finished game this season, scored the same way: the model uses player ratings as they stood the morning of the game, that game's starting lineup and pre-game Elo. DraftKings = the favourite at DraftKings' closing line. ${n} games through ${shortDay.format(new Date(r.through + 'T12:00:00Z'))}.`;
     const chip = $('#record-chip');
-    let t = '';
-    if (r.season_games) {
-      chip.innerHTML = `<strong>${wl(r.season_correct, r.season_games)} · ${pct(r.season_correct, r.season_games)}</strong>` +
-        (r.games ? `season · live ${wl(r.model_correct, r.games)} since ${esc(since)}` : 'season (backtested)');
-      t = `This season the model has picked the winner in <strong>${r.season_correct} of ${r.season_games}</strong> games (${pct(r.season_correct, r.season_games)}).`;
-      if (bt.games) t += ` <strong>${bt.correct} of ${bt.games}</strong> of those are backtested: games from before the site logged its picks, re-run with today's player ratings and each game's actual lineup, so they flatter the model a little.`;
-      if (r.games) t += ` The other <strong>${r.model_correct} of ${r.games}</strong> (${pct(r.model_correct, r.games)}) are live picks made before tip-off since ${esc(since)}.`;
-    } else {
-      chip.innerHTML = `<strong>${wl(r.model_correct, r.games)} · ${pct(r.model_correct, r.games)}</strong>model picks since ${esc(since)}`;
-      t = `The model picked the winner in <strong>${r.model_correct} of ${r.games}</strong> games since ${esc(since)} (${pct(r.model_correct, r.games)}).`;
-    }
-    if (r.dk_games) chip.innerHTML += `<span class="vs-dk">Same ${r.dk_games} games: model ${wl(r.model_correct_same, r.dk_games)} · DraftKings ${wl(r.dk_correct, r.dk_games)}</span>`;
-    chip.title = bt.games ? `Season record = ${bt.games} backtested games + ${r.games || 0} live pre-game picks` : '';
+    chip.innerHTML = `<span class="rec-l">Season record${info('rec', how)}</span>
+      <span class="rec"><span>Model</span><b>${wl(mc, n)}</b><em>${p1(mc, n)}</em></span>
+      ${r.dk_games ? `<span class="rec dk"><span>DraftKings</span><b>${wl(r.dk_correct, n)}</b><em>${p1(r.dk_correct, n)}</em></span>` : ''}`;
     chip.hidden = false;
-    if (r.dk_games) t += ` In the ${r.dk_games} live games with a DraftKings line, the DraftKings favourite won ${r.dk_correct} and the model's pick won ${r.model_correct_same}.`;
-    $('#record').innerHTML = t;
+    $('#about-stats').insertAdjacentHTML('beforeend', `<div><dt>This season</dt><dd><b>${p1(mc, n)}</b> winners picked${r.dk_games ? `, DraftKings ${p1(r.dk_correct, n)}` : ''}</dd><dd class="sub">${n} games, ratings as of each game day · log loss ${r.model_logloss}${r.dk_logloss ? ` (DraftKings ${r.dk_logloss})` : ''}</dd></div>`);
   }
 
   function renderDay() {
@@ -94,132 +83,121 @@
     const sum = $('#day-summary');
     if (past) { sum.hidden = false; sum.innerHTML = `The model picked <strong>${d.correct} of ${d.n}</strong> winners.`; }
     else sum.hidden = true;
-    renderBooks(); renderGames();
+    renderGames();
   }
   $('#day-prev').onclick = () => { if (state.day < state.results.length) { state.day++; renderDay(); } };
   $('#day-next').onclick = () => { if (state.day > 0) { state.day--; renderDay(); } };
 
   const dayGames = () => state.day === 0 ? state.today.games : state.results[state.day - 1].games;
-  function available(key) { return dayGames().some(g => g.books && g.books[key] != null); }
   const bookHome = (g) => { const b = g.books?.[state.book]; return b == null ? null : (typeof b === 'number' ? b : b.home); };
 
-  function renderBooks() {
-    const books = state.today.books || {};
-    if (!available(state.book)) state.book = Object.keys(books).find(available) || state.book;
-    $('#books').innerHTML = Object.entries(books).map(([k, n]) =>
-      `<button type="button" role="radio" aria-checked="${k === state.book}" data-book="${k}" ${available(k) ? '' : 'disabled title="No odds posted"'}>${esc(n)}</button>`).join('');
-    const pick = k => { state.book = k; localStorage.setItem('book', k); renderBooks(); renderGames(); };
-    $('#books').onclick = e => { const b = e.target.closest('button[data-book]'); if (b && !b.disabled) pick(b.dataset.book); };
-    $('#books').onkeydown = e => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-      const btns = [...$('#books').querySelectorAll('button:not(:disabled)')];
-      const i = btns.findIndex(b => b.dataset.book === state.book);
-      const n = btns[(i + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length];
-      if (n) { pick(n.dataset.book); $(`#books [data-book="${n.dataset.book}"]`).focus(); }
-    };
-  }
-
   function renderGames() {
-    const el = $('#games'), games = [...dayGames()];
+    const el = $('#games'), games = dayGames();
+    $('.games-head').hidden = !games.length;
+    $('.games-head span:nth-child(5)').textContent = state.day > 0 ? 'Result' : 'vs DK';
     if (!games.length) { el.innerHTML = `<div class="empty"><h2>No games today</h2><p>Use the arrows above to see recent results.</p></div>`; return; }
-    if (state.day > 0) { el.innerHTML = games.map(resultCard).join(''); return; }
-    const gap = g => { const b = bookHome(g); return b == null ? -1 : Math.abs(g.model.home - b); };
-    const fi = games.reduce((best, g, i) => gap(g) > gap(games[best]) ? i : best, 0);
-    const featured = games.splice(fi, 1)[0];
-    el.innerHTML = card(featured, true) + games.map(g => card(g, false)).join('');
+    el.innerHTML = state.day > 0 ? games.map(resultRow).join('') : games.map(gameRow).join('');
   }
+  $('#games').addEventListener('click', e => {
+    const b = e.target.closest('button.row[data-game]'); if (!b) return;
+    const id = b.dataset.game, open = !state.openGames.has(id);
+    open ? state.openGames.add(id) : state.openGames.delete(id);
+    b.setAttribute('aria-expanded', open);
+    $('#detail-' + CSS.escape(id)).hidden = !open;
+  });
 
-  function resultCard(g) {
-    const bh = bookHome(g), bookName = state.today.books[state.book];
-    const hw = g.home.pts > g.away.pts;
-    const pick = g.model >= .5 ? g.home : g.away;
-    const row = (s, p, b, won) => `<span class="team ${won ? '' : 'loser'}">${esc(s.city || s.abbr)} ${esc(s.name || '')}</span>
-      <span class="pm num ${p >= .5 ? 'fav' : ''}">${pct(p)}</span><span class="pb num">${b == null ? '–' : pct(b)}</span>
-      <span class="final ${won ? '' : 'loser'}">${s.pts}</span>`;
+  // probability bar: away share on the left (black), home share on the right (green), DraftKings tick
+  function probBar(pHome, bHome, label) {
+    const mark = bHome == null ? '' : `<span class="mark" style="left:calc(${((1 - bHome) * 100).toFixed(1)}% - 1px)"></span>`;
+    return `<span class="track" role="img" aria-label="${esc(label)}"><span class="home" style="width:${(pHome * 100).toFixed(1)}%"></span>${mark}</span>`;
+  }
+  const teamCell = (s, side, extra = '') => `<span class="side ${side}"><span class="nm">${esc(s.name || s.abbr)}</span><small>${extra}</small></span>`;
+
+  function gameRow(g) {
+    const bh = bookHome(g), open = state.openGames.has(g.game_id);
+    const t = g.time_utc ? timeFmt.format(new Date(g.time_utc)) : '';
+    const live = g.state && g.state !== 'pre';
+    const tag = s => [s.abbr, `${s.info.w}-${s.info.l}`, s.b2b ? 'B2B' : ''].filter(Boolean).map(esc).join(' · ');
+    const favA = g.model.home < .5;
+    let gap = '<span class="gap none">No line</span>';
+    if (bh != null) {
+      const diff = Math.round((g.model.home - bh) * 100), who = diff >= 0 ? g.home : g.away;
+      gap = Math.abs(diff) < 1 ? '<span class="gap">Even</span>' : `<span class="gap"><b>+${Math.abs(diff)}</b> ${esc(who.abbr)}</span>`;
+    }
+    const label = `Model: ${g.away.name} ${pct(g.model.away)}, ${g.home.name} ${pct(g.model.home)}${bh != null ? `. DraftKings: ${pct(1 - bh)}, ${pct(bh)}` : ''}`;
     return `<article class="game">
-      <p class="meta num">Final<span class="${g.correct ? 'mark-ok' : 'mark-no'}">${g.correct ? 'Model right' : 'Model wrong'}</span></p>
-      <div class="score res">
-        <span></span><span class="h">Model</span><span class="h">${esc(bookName)}</span><span class="h">Score</span>
-        ${row(g.away, 1 - g.model, bh == null ? null : 1 - bh, !hw)}${row(g.home, g.model, bh, hw)}
-      </div>
-      <p class="edge">The model picked the ${esc(pick.name || pick.abbr)} at ${pct(Math.max(g.model, 1 - g.model))}.${bh != null ? ` ${esc(bookName)} had them at ${pct(pick === g.home ? bh : 1 - bh)}.` : ''}</p>
+      <button type="button" class="row" data-game="${esc(g.game_id)}" aria-expanded="${open}" aria-controls="detail-${esc(g.game_id)}">
+        <span class="when num">${live ? `<span class="live">${esc(g.status)}</span>` : esc(t)}</span>
+        ${teamCell(g.away, 'away', tag(g.away))}
+        <span class="probs num">
+          <span class="pline"><b class="${favA ? 'fav' : ''}">${pct(g.model.away)}</b>${probBar(g.model.home, bh, label)}<b class="${favA ? '' : 'fav'}">${pct(g.model.home)}</b></span>
+          <span class="dk">${bh != null ? `DK ${pct(1 - bh)} · ${pct(bh)}` : 'No DraftKings line yet'}</span>
+        </span>
+        ${teamCell(g.home, 'home', tag(g.home))}
+        ${gap}
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="detail" id="detail-${esc(g.game_id)}" ${open ? '' : 'hidden'}>${detailPanel(g)}</div>
     </article>`;
   }
 
-  function card(g, featured) {
-    const b = g.books?.[state.book], bookName = state.today.books[state.book];
-    const t = g.time_utc ? timeFmt.format(new Date(g.time_utc)) : '';
-    const fav = g.model.home >= .5 ? 'home' : 'away';
-    const row = (side) => {
-      const s = g[side];
-      const tags = [side, s.b2b ? 'B2B' : '', `${s.info.w}-${s.info.l}`].filter(Boolean).join(' · ');
-      return `<span class="team">${esc(s.city)} ${esc(s.name)}<small>${esc(tags)}</small></span>
-        <span class="pm num ${fav === side ? 'fav' : ''}">${pct(g.model[side])}</span>
-        <span class="pb num">${b ? pct(b[side]) : '–'}</span>`;
-    };
-    let edgeTxt;
-    if (b) {
-      const diff = Math.round((g.model.home - b.home) * 100), who = diff >= 0 ? g.home : g.away, n = Math.abs(diff);
-      edgeTxt = n < 1 ? `The model and ${esc(bookName)} agree on this one.`
-        : `The model gives the ${esc(who.name)} <strong>${n} point${n === 1 ? '' : 's'}</strong> more win chance than ${esc(bookName)}.`;
-      if (b.ml_home != null) edgeTxt += ` <span class="num" style="color:var(--muted)">(${esc(g.away.abbr)} ${b.ml_away > 0 ? '+' : ''}${b.ml_away}, ${esc(g.home.abbr)} ${b.ml_home > 0 ? '+' : ''}${b.ml_home})</span>`;
-    } else edgeTxt = `<span style="color:var(--muted)">No ${esc(bookName)} line posted yet.</span>`;
-    const mark = b ? `<span class="mark" style="left:calc(${(b.away * 100).toFixed(1)}% - 1px)" title="${esc(bookName)}"></span>` : '';
-    const live = g.state && g.state !== 'pre' ? '<span class="tag">' + esc(g.status) + '</span>' : '';
-    const main = `
-      <div>
-        <p class="meta num">${featured && b ? '<span class="tag">Biggest gap</span>' : ''}${live}${esc(t)}${g.arena ? ' · ' + esc(g.arena) : ''}</p>
-        <div class="score">
-          <span></span><span class="h">Model</span><span class="h">${esc(bookName)}</span>
-          ${row('away')}${row('home')}
-        </div>
-        <div class="bar" role="img" aria-label="Model: ${esc(g.home.name)} ${pct(g.model.home)}${b ? `, ${esc(bookName)}: ${pct(b.home)}` : ''}">
-          <div class="track"><div class="home" style="width:${(g.model.home * 100).toFixed(1)}%"></div></div>
-          ${mark}
-          <div class="keys"><span>${esc(g.away.abbr)}</span><span>${b ? '▏ ' + esc(bookName) + ' line' : ''}</span><span>${esc(g.home.abbr)}</span></div>
-        </div>
-        <p class="edge">${edgeTxt}</p>
-        ${featured ? facts(g) : ''}
-      </div>`;
-    if (featured) return `<article class="game featured">${main}${detailPanel(g, false)}</article>`;
-    return `<article class="game">${main}<details class="more"><summary>Lineups and team info</summary>${detailPanel(g, true)}</details></article>`;
+  function resultRow(g) {
+    const bh = bookHome(g), hw = g.home.pts > g.away.pts;
+    const favA = g.model < .5;
+    const label = `Model: ${g.away.name || g.away.abbr} ${pct(1 - g.model)}, ${g.home.name || g.home.abbr} ${pct(g.model)}`;
+    return `<article class="game result">
+      <div class="row">
+        <span class="when num">Final</span>
+        ${teamCell(g.away, 'away' + (hw ? ' loser' : ''), `${esc(g.away.abbr)} · <b class="pts">${g.away.pts}</b>`)}
+        <span class="probs num">
+          <span class="pline"><b class="${favA ? 'fav' : ''}">${pct(1 - g.model)}</b>${probBar(g.model, bh, label)}<b class="${favA ? '' : 'fav'}">${pct(g.model)}</b></span>
+          <span class="dk">${bh != null ? `DK ${pct(1 - bh)} · ${pct(bh)}` : 'No DraftKings line'}</span>
+        </span>
+        ${teamCell(g.home, 'home' + (hw ? '' : ' loser'), `<b class="pts">${g.home.pts}</b> · ${esc(g.home.abbr)}`)}
+        <span class="${g.correct ? 'mark-ok' : 'mark-no'}">${g.correct ? 'Model right' : 'Model wrong'}</span>
+      </div>
+    </article>`;
   }
+
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 
   function lineup(s) {
     const li = p => `<li><span>${esc(p.name)}<span class="pos">${esc(p.pos || '')}</span>${p.questionable ? '<span class="q" title="Questionable or day-to-day">?</span>' : ''}</span><span class="rt ${p.rating < 0 ? 'neg' : ''}">${sgn(p.rating)}</span></li>`;
-    return `<div><p class="lu-team">${esc(s.name)}</p><ul class="lu">
-      ${s.starters.map(li).join('')}
-      ${s.bench.length ? '<li class="sub"><span>Bench</span><span></span></li>' + s.bench.map(li).join('') : ''}
+    const head = (l, v) => `<li class="sub"><span>${l}</span><span>avg <b class="rt">${v == null ? '–' : sgn(v)}</b></span></li>`;
+    const inj = s.injuries || [];
+    const ij = i => `<li><span>${esc(i.name)}<span class="st">${esc(i.status)}</span></span><span class="rt ${i.rating < 0 ? 'neg' : ''}">${i.rating == null ? '–' : sgn(i.rating)}</span></li>`;
+    return `<div class="lu-col"><p class="lu-team">${esc(s.city || '')} ${esc(s.name)}</p><ul class="lu">
+      ${head('Starters', avg(s.starters.map(p => p.rating)))}${s.starters.map(li).join('')}
+      ${head('Bench', avg(s.bench.map(p => p.rating)))}${s.bench.map(li).join('')}
+      ${inj.length ? `<li class="sub"><span>Injuries</span><span></span></li>${inj.map(ij).join('')}` : ''}
     </ul></div>`;
   }
 
   function facts(g) {
     const a = g.away, h = g.home;
-    const f = (k, va, vh) => `<div class="k">${k}</div><div class="v">${va}</div><div class="v">${vh}</div>`;
-    const rest = s => s.b2b ? 'Back-to-back' : 'Rested';
-    return `<div class="facts">
-        <div class="hd"></div><div class="hd">${esc(a.abbr)}</div><div class="hd">${esc(h.abbr)}</div>
+    const f = (k, va, vh) => `<div class="v">${va}</div><div class="k">${k}</div><div class="v">${vh}</div>`;
+    const rest = s => s.b2b ? 'B2B' : 'Rested';
+    const sm = s => sgn(avg(s.starters.map(p => p.rating))), bm = s => sgn(avg(s.bench.map(p => p.rating)));
+    const t = g.time_utc ? timeFmt.format(new Date(g.time_utc)) : '';
+    return `<div class="facts-col"><p class="lu-team center">${esc(t)}${g.arena ? ' · ' + esc(g.arena) : ''}</p><div class="facts">
+        <div class="hd">${esc(a.abbr)}</div><div class="hd"></div><div class="hd">${esc(h.abbr)}</div>
+        ${f('Starters avg', sm(a), sm(h))}
+        ${f('Bench avg', bm(a), bm(h))}
+        ${f('Elo', Math.round(a.info.elo), Math.round(h.info.elo))}
         ${f('Record', `${a.info.w}-${a.info.l}`, `${h.info.w}-${h.info.l}`)}
         ${f('Last 10', a.info.l10, h.info.l10)}
         ${f('Streak', a.info.streak || '–', h.info.streak || '–')}
         ${f('Home', a.info.home_rec, h.info.home_rec)}
         ${f('Away', a.info.away_rec, h.info.away_rec)}
-        ${f('Points per game', a.info.ppg ?? '–', h.info.ppg ?? '–')}
-        ${f('Allowed per game', a.info.oppg ?? '–', h.info.oppg ?? '–')}
-        ${f('Elo', Math.round(a.info.elo), Math.round(h.info.elo))}
+        ${f('Points', a.info.ppg ?? '–', h.info.ppg ?? '–')}
+        ${f('Allowed', a.info.oppg ?? '–', h.info.oppg ?? '–')}
         ${f('Rest', rest(a), rest(h))}
-      </div>`;
+      </div></div>`;
   }
 
-  function detailPanel(g, withFacts) {
-    const outs = [...g.away.injuries.map(i => ({ ...i, t: g.away.abbr })), ...g.home.injuries.map(i => ({ ...i, t: g.home.abbr }))]
-      .filter(i => /out/i.test(i.status));
-    return `<div class="panel">
-      <h3>Projected lineups · RAPTOR</h3>
-      <div class="cols" style="margin-top:14px">${lineup(g.away)}${lineup(g.home)}</div>
-      ${withFacts ? facts(g) : ''}
-      ${outs.length ? `<p class="outs"><strong>Out:</strong> ${outs.map(i => `${esc(i.name)} (${esc(i.t)})`).join(', ')}</p>` : ''}
-    </div>`;
+  function detailPanel(g) {
+    return `<div class="panel"><div class="dcols">${lineup(g.away)}${facts(g)}${lineup(g.home)}</div>
+      <p class="note">Projected lineups with each player's RAPTOR rating. Starters are the last game's starters minus players ruled out; the bench is players with 5+ minutes in 3 of the team's last 5 games.</p></div>`;
   }
 
   // ------------------------------------------------------------ player ratings

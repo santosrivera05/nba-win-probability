@@ -210,3 +210,24 @@ def odds(api_key, books):
               timeout=30)
     r.raise_for_status()
     return r.json(), r.headers.get("x-requests-remaining")
+
+
+ESPN_CORE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{0}/competitions/{0}/odds"
+
+
+def espn_dk_close(game_id):
+    """DraftKings closing moneyline for a finished game from ESPN, as a no-vig home win probability (None if absent)."""
+    from .model import american_to_prob
+    j = _get(ESPN_CORE.format(game_id))
+    for it in j.get("items", []):
+        if it.get("provider", {}).get("name") != "DraftKings":
+            continue
+        def ml(t):
+            v = (t.get("close") or {}).get("moneyLine", {}).get("american") or t.get("moneyLine")
+            return None if v in (None, "", "OFF") else float(str(v).replace("+", ""))
+        h, a = ml(it.get("homeTeamOdds", {})), ml(it.get("awayTeamOdds", {}))
+        if h is None or a is None:
+            return None
+        ph, pa = american_to_prob(h), american_to_prob(a)
+        return ph / (ph + pa)
+    return None
