@@ -227,16 +227,24 @@ def main():
 
     # ---------------- games already under way: show the last pre-game numbers, not live odds
     pred_path = os.path.join(ROOT, "data", "predictions.csv")
-    if os.path.exists(pred_path):
-        prev_p = pd.read_csv(pred_path, dtype={"game_id": str}).sort_values("run_at").drop_duplicates("game_id", keep="last")
-        prev_p = prev_p.set_index("game_id")
-        for g in out_games:
-            if g.get("state") not in (None, "pre") and g["game_id"] in prev_p.index:
-                r = prev_p.loc[g["game_id"]]
-                g["model"] = {"home": round(float(r.p_model), 4), "away": round(1 - float(r.p_model), 4)}
-                g["books"] = {k: {"home": round(float(r["p_" + k]), 4), "away": round(1 - float(r["p_" + k]), 4)}
-                              for k in C.BOOKS if "p_" + k in r and pd.notna(r["p_" + k])}
-                g["pregame"] = True
+    prev_p = pd.read_csv(pred_path, dtype={"game_id": str}).sort_values("run_at").drop_duplicates("game_id", keep="last") \
+        .set_index("game_id") if os.path.exists(pred_path) else pd.DataFrame()
+    for g in out_games:
+        if g.get("state") in (None, "pre"):
+            continue
+        if g["game_id"] in prev_p.index:
+            r = prev_p.loc[g["game_id"]]
+            g["model"] = {"home": round(float(r.p_model), 4), "away": round(1 - float(r.p_model), 4)}
+            g["books"] = {k: {"home": round(float(r["p_" + k]), 4), "away": round(1 - float(r["p_" + k]), 4)}
+                          for k in C.BOOKS if "p_" + k in r and pd.notna(r["p_" + k])}
+        else:   # no run before tip-off: use DraftKings' closing line from ESPN instead of the live in-game odds
+            try:
+                q = F.espn_dk_close(g["game_id"])
+            except Exception as e:
+                q = None
+                WARN.append(f"dk close {g['game_id']}: {e}")
+            g["books"] = {"draftkings": {"home": round(q, 4), "away": round(1 - q, 4)}} if q is not None else {}
+        g["pregame"] = True
 
     # ---------------- history: predictions and daily ratings
     rows = [{"date": day_s, "run_at": now.strftime("%Y-%m-%d %H:%M"), "game_id": g["game_id"],
