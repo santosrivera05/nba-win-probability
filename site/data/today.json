@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-25 13:06 EST",
+ "updated": "2026-12-25 13:07 EST",
  "season": "2026-27",
  "games_played": 453,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "471",
+ "odds_remaining": "470",
  "record": {
   "games": 453,
   "through": "2026-12-23",
@@ -295,7 +295,12 @@
    "parts": {
     "margin": -4.02
    },
-   "books": {},
+   "books": {
+    "draftkings": {
+     "home": 0.3766,
+     "away": 0.6234
+    }
+   },
    "pregame": true
   },
   {
@@ -550,7 +555,7 @@
      "away": 0.3302,
      "ml_home": -230,
      "ml_away": 191,
-     "updated": "2026-12-25T18:05:33Z"
+     "updated": "2026-12-25T18:07:08Z"
     }
    }
   },
@@ -814,7 +819,7 @@
      "away": 0.4923,
      "ml_home": -112,
      "ml_away": -105,
-     "updated": "2026-12-25T18:05:33Z"
+     "updated": "2026-12-25T18:07:08Z"
     }
    }
   },
@@ -1099,7 +1104,7 @@
      "away": 0.3766,
      "ml_home": -185,
      "ml_away": 155,
-     "updated": "2026-12-25T18:05:33Z"
+     "updated": "2026-12-25T18:07:08Z"
     }
    }
   },
@@ -1384,7 +1389,7 @@
      "away": 0.6234,
      "ml_home": 155,
      "ml_away": -185,
-     "updated": "2026-12-25T18:05:33Z"
+     "updated": "2026-12-25T18:07:08Z"
     }
    }
   }
