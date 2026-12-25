@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-25 13:03 EST",
+ "updated": "2026-12-25 13:06 EST",
  "season": "2026-27",
  "games_played": 453,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "472",
+ "odds_remaining": "471",
  "record": {
   "games": 453,
   "through": "2026-12-23",
@@ -33,7 +33,7 @@
    "arena": "Madison Square Garden",
    "city": "New York",
    "label": "",
-   "status": "2:54 - 2nd",
+   "status": "2:43 - 2nd",
    "state": "in",
    "home": {
     "abbr": "NYK",
@@ -550,7 +550,7 @@
      "away": 0.3302,
      "ml_home": -230,
      "ml_away": 191,
-     "updated": "2026-12-25T18:03:10Z"
+     "updated": "2026-12-25T18:05:33Z"
     }
    }
   },
@@ -814,7 +814,7 @@
      "away": 0.4923,
      "ml_home": -112,
      "ml_away": -105,
-     "updated": "2026-12-25T18:03:10Z"
+     "updated": "2026-12-25T18:05:33Z"
     }
    }
   },
@@ -1099,7 +1099,7 @@
      "away": 0.3766,
      "ml_home": -185,
      "ml_away": 155,
-     "updated": "2026-12-25T18:03:10Z"
+     "updated": "2026-12-25T18:05:33Z"
     }
    }
   },
@@ -1384,7 +1384,7 @@
      "away": 0.6234,
      "ml_home": 155,
      "ml_away": -185,
-     "updated": "2026-12-25T18:03:10Z"
+     "updated": "2026-12-25T18:05:33Z"
     }
    }
   }
