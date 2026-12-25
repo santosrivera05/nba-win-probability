@@ -220,7 +220,8 @@ def espn_dk_close(game_id):
     from .model import american_to_prob
     j = _get(ESPN_CORE.format(game_id))
     for it in j.get("items", []):
-        if it.get("provider", {}).get("name") != "DraftKings":
+        name = str(it.get("provider", {}).get("name", "")).replace(" ", "").lower()
+        if name != "draftkings":          # ESPN writes "DraftKings" or "Draft Kings"; skip "... - Live Odds"
             continue
         def ml(t):
             v = (t.get("close") or {}).get("moneyLine", {}).get("american") or t.get("moneyLine")
