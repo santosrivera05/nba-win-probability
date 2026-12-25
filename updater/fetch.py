@@ -3,7 +3,7 @@
 Sources: ESPN (schedule, scores, box scores, injuries), Basketball-Reference (season stats),
 stats.nba.com (hustle stats and on-court opponent shooting only: two requests per run).
 """
-import re, time
+import json, re, time
 import requests
 import pandas as pd
 from bs4 import BeautifulSoup
@@ -227,7 +227,9 @@ def espn_dk_close(game_id):
             return None if v in (None, "", "OFF") else float(str(v).replace("+", ""))
         h, a = ml(it.get("homeTeamOdds", {})), ml(it.get("awayTeamOdds", {}))
         if h is None or a is None:
+            print("espn_dk_close", game_id, "no moneyline:", json.dumps(it.get("homeTeamOdds", {}))[:300], flush=True)
             return None
         ph, pa = american_to_prob(h), american_to_prob(a)
         return ph / (ph + pa)
+    print("espn_dk_close", game_id, "providers:", [it.get("provider", {}).get("name") for it in j.get("items", [])], flush=True)
     return None
