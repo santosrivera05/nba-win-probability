@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-25 13:07 EST",
+ "updated": "2026-12-25 14:08 EST",
  "season": "2026-27",
  "games_played": 453,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "470",
+ "odds_remaining": "469",
  "record": {
   "games": 453,
   "through": "2026-12-23",
@@ -23,8 +23,8 @@
   "model_logloss_same": 0.612
  },
  "warnings": [
-  "nba_hustle_2026-27: newest copy is 1.9 days old",
-  "nba_matchup_2026-27: newest copy is 1.9 days old"
+  "nba_hustle_2026-27: newest copy is 2.0 days old",
+  "nba_matchup_2026-27: newest copy is 2.0 days old"
  ],
  "games": [
   {
@@ -33,7 +33,7 @@
    "arena": "Madison Square Garden",
    "city": "New York",
    "label": "",
-   "status": "2:43 - 2nd",
+   "status": "10:06 - 4th",
    "state": "in",
    "home": {
     "abbr": "NYK",
@@ -173,7 +173,7 @@
       "pos": "F",
       "rating": 11.65,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Devin Vassell",
@@ -249,6 +249,13 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Victor Wembanyama",
+      "status": "Day-To-Day",
+      "detail": "Wembanyama racked up 25 points (7-19 FG, 1-5 3Pt, 10-13 FT), 16 rebounds, two blocks and two steals over 34 minutes during Wednesday's 94-90 victory over the Nets.",
+      "rating": 11.65,
+      "rated": true
+     },
      {
       "name": "Maliq Brown",
       "status": "Day-To-Day",
@@ -555,7 +562,7 @@
      "away": 0.3302,
      "ml_home": -230,
      "ml_away": 191,
-     "updated": "2026-12-25T18:07:08Z"
+     "updated": "2026-12-25T19:10:42Z"
     }
    }
   },
@@ -815,11 +822,11 @@
    },
    "books": {
     "draftkings": {
-     "home": 0.5077,
-     "away": 0.4923,
-     "ml_home": -112,
-     "ml_away": -105,
-     "updated": "2026-12-25T18:07:08Z"
+     "home": 0.5176,
+     "away": 0.4824,
+     "ml_home": -117,
+     "ml_away": -101,
+     "updated": "2026-12-25T19:10:42Z"
     }
    }
   },
@@ -1104,7 +1111,7 @@
      "away": 0.3766,
      "ml_home": -185,
      "ml_away": 155,
-     "updated": "2026-12-25T18:07:08Z"
+     "updated": "2026-12-25T19:10:42Z"
     }
    }
   },
@@ -1389,7 +1396,7 @@
      "away": 0.6234,
      "ml_home": 155,
      "ml_away": -185,
-     "updated": "2026-12-25T18:07:08Z"
+     "updated": "2026-12-25T19:10:42Z"
     }
    }
   }
