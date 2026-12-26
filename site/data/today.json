@@ -1,8 +1,8 @@
 {
- "date": "2026-12-25",
- "updated": "2026-12-25 20:55 EST",
+ "date": "2026-12-26",
+ "updated": "2026-12-26 13:15 EST",
  "season": "2026-27",
- "games_played": 453,
+ "games_played": 458,
  "books": {
   "draftkings": "DraftKings"
  },
@@ -10,523 +10,1037 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "468",
+ "odds_remaining": "466",
  "record": {
-  "games": 453,
-  "through": "2026-12-23",
-  "model_correct": 295,
-  "model_logloss": 0.612,
-  "dk_games": 453,
-  "dk_correct": 299,
+  "games": 458,
+  "through": "2026-12-25",
+  "model_correct": 299,
+  "model_logloss": 0.613,
+  "dk_games": 458,
+  "dk_correct": 302,
   "dk_logloss": 0.605,
-  "model_correct_same": 295,
-  "model_logloss_same": 0.612
+  "model_correct_same": 299,
+  "model_logloss_same": 0.613
  },
  "warnings": [
-  "nba_hustle_2026-27: newest copy is 2.2 days old",
-  "nba_matchup_2026-27: newest copy is 2.2 days old"
+  "nba_hustle_2026-27: newest copy is 2.9 days old",
+  "nba_matchup_2026-27: newest copy is 2.9 days old"
  ],
  "games": [
   {
-   "game_id": "401909097",
-   "time_utc": "2026-12-25T17:00Z",
-   "arena": "Madison Square Garden",
-   "city": "New York",
+   "game_id": "401910187",
+   "time_utc": "2026-12-26T18:00Z",
+   "arena": "Capital One Arena",
+   "city": "Washington",
    "label": "",
-   "status": "Final",
-   "state": "post",
+   "status": "9:36 - 1st",
+   "state": "in",
    "home": {
-    "abbr": "NYK",
-    "city": "New York",
-    "name": "Knicks",
+    "abbr": "WAS",
+    "city": "Washington",
+    "name": "Wizards",
     "b2b": 0,
     "info": {
-     "w": 15,
-     "l": 15,
-     "l10": "3-7",
-     "streak": "L3",
-     "home_rec": "7-7",
-     "away_rec": "8-8",
-     "ppg": 109.2,
-     "oppg": 107.3,
-     "elo": 1559.6,
+     "w": 11,
+     "l": 20,
+     "l10": "4-6",
+     "streak": "L1",
+     "home_rec": "6-9",
+     "away_rec": "5-11",
+     "ppg": 108.9,
+     "oppg": 115.1,
+     "elo": 1354.7,
      "last_date": "2026-12-23"
     },
     "starters": [
      {
-      "name": "OG Anunoby",
+      "name": "AJ Dybantsa",
       "pos": "F",
-      "rating": 1.49,
+      "rating": -3.47,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Karl-Anthony Towns",
+      "name": "Alex Sarr",
       "pos": "C",
-      "rating": 4.27,
+      "rating": 0.39,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Josh Hart",
+      "name": "Trae Young",
       "pos": "G",
-      "rating": 0.87,
+      "rating": 1.57,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Mikal Bridges",
+      "name": "Bilal Coulibaly",
       "pos": "G",
-      "rating": 0.71,
+      "rating": -1.02,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Jalen Brunson",
+      "name": "Will Riley",
       "pos": "G",
-      "rating": 3.01,
+      "rating": -2.66,
       "rated": true,
       "questionable": false
      }
     ],
     "bench": [
      {
-      "name": "Tyler Kolek",
+      "name": "Tre Johnson",
       "pos": "G",
-      "rating": -0.04,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "James Wiseman",
-      "pos": "C",
       "rating": -4.36,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Jose Alvarado",
-      "pos": "G",
-      "rating": -0.48,
+      "name": "Khris Middleton",
+      "pos": "F",
+      "rating": -4.46,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Dalton Knecht",
-      "pos": "F",
-      "rating": -3.74,
+      "name": "Bub Carrington",
+      "pos": "G",
+      "rating": -3.42,
       "rated": true,
       "questionable": false
      }
     ],
     "injuries": [
      {
-      "name": "Miles McBride",
+      "name": "Kyshawn George",
       "status": "Out",
-      "detail": "McBride (groin) won't play in Friday's game against the Spurs.",
-      "rating": 0.41,
+      "detail": "George (groin) has been ruled out for Saturday's game against Portland.",
+      "rating": -0.4,
       "rated": true
      },
      {
-      "name": "Landry Shamet",
+      "name": "Anthony Davis",
       "status": "Out",
-      "detail": "Shamet (calf) won't play Friday against the Spurs.",
-      "rating": -1.01,
+      "detail": "Davis (back) has been ruled out for Saturday's game against the Trail Blazers.",
+      "rating": 3.02,
       "rated": true
      },
      {
-      "name": "Mohamed Diawara",
+      "name": "Tristan Vukcevic",
       "status": "Out",
-      "detail": "Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports.",
-      "rating": -2.21,
+      "detail": "Vukcevic (hip) has been ruled out for Thursday's game at Miami.",
+      "rating": -1.38,
+      "rated": true
+     },
+     {
+      "name": "Justin Champagnie",
+      "status": "Out",
+      "detail": "Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic.",
+      "rating": 0.8,
+      "rated": true
+     },
+     {
+      "name": "Jamir Watkins",
+      "status": "Out",
+      "detail": "The Wizards announced Thursday that Watkins has undergone surgery for a torn ACL.",
+      "rating": -2.68,
       "rated": true
      }
     ]
    },
    "away": {
-    "abbr": "SAS",
-    "city": "San Antonio",
-    "name": "Spurs",
+    "abbr": "POR",
+    "city": "Portland",
+    "name": "Trail Blazers",
     "b2b": 0,
     "info": {
-     "w": 26,
-     "l": 7,
-     "l10": "8-2",
-     "streak": "W3",
-     "home_rec": "12-4",
-     "away_rec": "14-3",
-     "ppg": 114.6,
-     "oppg": 105.3,
-     "elo": 1678.5,
+     "w": 17,
+     "l": 13,
+     "l10": "3-7",
+     "streak": "L2",
+     "home_rec": "7-6",
+     "away_rec": "10-7",
+     "ppg": 112.9,
+     "oppg": 110.4,
+     "elo": 1534.7,
      "last_date": "2026-12-23"
     },
     "starters": [
      {
-      "name": "Julian Champagnie",
+      "name": "Toumani Camara",
       "pos": "F",
       "rating": 0.62,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Victor Wembanyama",
+      "name": "Deni Avdija",
       "pos": "F",
-      "rating": 11.65,
+      "rating": 3.01,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Devin Vassell",
-      "pos": "G",
-      "rating": 1.62,
+      "name": "Donovan Clingan",
+      "pos": "C",
+      "rating": 4.32,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Stephon Castle",
+      "name": "Scoot Henderson",
       "pos": "G",
-      "rating": 3.02,
+      "rating": -2.85,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Dylan Harper",
+      "name": "Jayson Kent",
       "pos": "G",
-      "rating": 2.24,
+      "rating": -3.22,
       "rated": true,
       "questionable": false
      }
     ],
     "bench": [
      {
-      "name": "Carter Bryant",
-      "pos": "F",
-      "rating": -1.56,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Tobias Harris",
-      "pos": "F",
-      "rating": 0.45,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Jordan McLaughlin",
+      "name": "Ja Morant",
       "pos": "G",
-      "rating": -0.52,
+      "rating": 0.07,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Tarris Reed Jr.",
-      "pos": "C",
-      "rating": -4.5,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Luke Kornet",
-      "pos": "C",
-      "rating": 0.94,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Ja'Kobi Gillespie",
+      "name": "Sidy Cissoko",
       "pos": "G",
-      "rating": -2.44,
+      "rating": -1.09,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Harrison Barnes",
-      "pos": "F",
-      "rating": -2.18,
+      "name": "Jrue Holiday",
+      "pos": "G",
+      "rating": 1.32,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Robert Williams III",
+      "pos": "C",
+      "rating": 2.28,
       "rated": true,
       "questionable": false
      }
     ],
     "injuries": [
      {
-      "name": "Maliq Brown",
-      "status": "Day-To-Day",
-      "detail": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",
-      "rating": -3.48,
+      "name": "Damian Lillard",
+      "status": "Out",
+      "detail": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN.",
+      "rating": 3.14,
       "rated": true
      },
      {
-      "name": "Jayden Quaintance",
+      "name": "Vit Krejci",
       "status": "Out",
-      "detail": "Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
-      "rating": -2.77,
-      "rated": false
-     },
-     {
-      "name": "De'Aaron Fox",
-      "status": "Out",
-      "detail": "Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports.",
-      "rating": 1.05,
+      "detail": "Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports.",
+      "rating": -1.03,
       "rated": true
      },
      {
-      "name": "Keldon Johnson",
+      "name": "Shaedon Sharpe",
       "status": "Out",
-      "detail": "Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports.",
-      "rating": -0.7,
+      "detail": "Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN.",
+      "rating": -2.22,
       "rated": true
      }
     ]
    },
    "model": {
-    "home": 0.3697,
-    "away": 0.6303
+    "home": 0.2523,
+    "away": 0.7477
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
-    "Elo Diff noG": -118.91,
-    "Starters Mean rtg Diff": -1.76,
-    "Bench Mean rtg Diff": -0.754,
-    "Bench Std Diff": 0.182,
-    "Starters Std Diff": -2.621
+    "Elo Diff noG": -179.97,
+    "Starters Mean rtg Diff": -1.414,
+    "Bench Mean rtg Diff": -4.725,
+    "Bench Std Diff": -0.803,
+    "Starters Std Diff": -1.165
    },
    "parts": {
-    "margin": -4.02
+    "margin": -8.08
    },
    "books": {
     "draftkings": {
-     "home": 0.3766,
-     "away": 0.6234
+     "home": 0.2818,
+     "away": 0.7182
     }
    },
    "pregame": true
   },
   {
-   "game_id": "401909098",
-   "time_utc": "2026-12-25T19:30Z",
-   "arena": "TD Garden",
-   "city": "Boston",
+   "game_id": "401910188",
+   "time_utc": "2026-12-26T20:30Z",
+   "arena": "State Farm Arena",
+   "city": "Atlanta",
    "label": "",
-   "status": "Final",
-   "state": "post",
+   "status": "12/26 - 3:30 PM EST",
+   "state": "pre",
    "home": {
-    "abbr": "BOS",
-    "city": "Boston",
-    "name": "Celtics",
+    "abbr": "ATL",
+    "city": "Atlanta",
+    "name": "Hawks",
     "b2b": 0,
     "info": {
-     "w": 23,
-     "l": 8,
-     "l10": "10-0",
-     "streak": "W11",
-     "home_rec": "13-2",
-     "away_rec": "10-6",
-     "ppg": 113.0,
-     "oppg": 103.8,
-     "elo": 1653.8,
+     "w": 18,
+     "l": 11,
+     "l10": "5-5",
+     "streak": "W1",
+     "home_rec": "8-6",
+     "away_rec": "10-5",
+     "ppg": 114.2,
+     "oppg": 111.4,
+     "elo": 1578.7,
      "last_date": "2026-12-23"
     },
     "starters": [
      {
-      "name": "Paul George",
+      "name": "Onyeka Okongwu",
       "pos": "F",
-      "rating": 2.11,
+      "rating": 1.54,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Jayson Tatum",
-      "pos": "F",
-      "rating": 5.1,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Neemias Queta",
-      "pos": "C",
-      "rating": 1.62,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Derrick White",
+      "name": "Nickeil Alexander-Walker",
       "pos": "G",
-      "rating": 3.99,
+      "rating": 0.15,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Jordan Walsh",
+      "name": "Luguentz Dort",
       "pos": "G",
-      "rating": -0.68,
+      "rating": -1.89,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Dyson Daniels",
+      "pos": "G",
+      "rating": 4.28,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Kingston Flemings",
+      "pos": "G",
+      "rating": -3.45,
       "rated": true,
       "questionable": false
      }
     ],
     "bench": [
      {
-      "name": "Sam Hauser",
+      "name": "Corey Kispert",
       "pos": "F",
-      "rating": 0.79,
+      "rating": -0.9,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Baylor Scheierman",
-      "pos": "G",
-      "rating": 0.16,
+      "name": "Zuby Ejiofor",
+      "pos": "F",
+      "rating": -1.57,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Payton Pritchard",
-      "pos": "G",
-      "rating": 1.1,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Mitchell Robinson",
+      "name": "Jock Landale",
       "pos": "C",
-      "rating": 0.92,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Hugo Gonzalez",
-      "pos": "G",
       "rating": -1.29,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Luka Garza",
-      "pos": "C",
-      "rating": 1.1,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Ron Harper Jr.",
+      "name": "RayJ Dennis",
       "pos": "G",
-      "rating": -1.37,
+      "rating": -3.51,
       "rated": true,
       "questionable": false
      }
     ],
     "injuries": [
      {
-      "name": "Amari Williams",
+      "name": "Aaron Wiggins",
       "status": "Out",
-      "detail": "Williams (teeth) is out for Friday's game against the Heat, Bobby Krivitsky of Forbes.com reports.",
-      "rating": -3.06,
+      "detail": "Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Locked On Podcast Network reports.",
+      "rating": -0.6,
       "rated": true
+     },
+     {
+      "name": "Mouhamed Gueye",
+      "status": "Out",
+      "detail": "Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Tuesday.",
+      "rating": 0.08,
+      "rated": true
+     },
+     {
+      "name": "CJ McCollum",
+      "status": "Out",
+      "detail": "The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 days.",
+      "rating": -0.34,
+      "rated": true
+     },
+     {
+      "name": "Jalen Johnson",
+      "status": "Out",
+      "detail": "Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' official site reports.",
+      "rating": 2.25,
+      "rated": true
+     },
+     {
+      "name": "Asa Newell",
+      "status": "Out",
+      "detail": "Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports.",
+      "rating": -1.17,
+      "rated": true
+     },
+     {
+      "name": "Henri Veesaar",
+      "status": "Out",
+      "detail": "Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday.",
+      "rating": -2.77,
+      "rated": false
      }
     ]
    },
    "away": {
-    "abbr": "MIA",
-    "city": "Miami",
-    "name": "Heat",
+    "abbr": "CHA",
+    "city": "Charlotte",
+    "name": "Hornets",
     "b2b": 0,
     "info": {
-     "w": 20,
-     "l": 10,
-     "l10": "7-3",
-     "streak": "L1",
-     "home_rec": "13-4",
-     "away_rec": "7-6",
-     "ppg": 118.5,
-     "oppg": 116.8,
-     "elo": 1568.3,
+     "w": 11,
+     "l": 18,
+     "l10": "6-4",
+     "streak": "W2",
+     "home_rec": "8-9",
+     "away_rec": "3-9",
+     "ppg": 104.8,
+     "oppg": 108.7,
+     "elo": 1473.5,
      "last_date": "2026-12-23"
     },
     "starters": [
      {
-      "name": "Giannis Antetokounmpo",
+      "name": "Brandon Miller",
       "pos": "F",
-      "rating": 6.45,
+      "rating": 0.26,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Bam Adebayo",
+      "name": "Naz Reid",
       "pos": "C",
-      "rating": 3.08,
+      "rating": -0.6,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Klay Thompson",
-      "pos": "G",
-      "rating": -0.09,
+      "name": "Ryan Kalkbrenner",
+      "pos": "C",
+      "rating": 0.55,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Davion Mitchell",
+      "name": "Grayson Allen",
       "pos": "G",
-      "rating": 0.54,
+      "rating": 1.51,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
-      "name": "Pelle Larsson",
+      "name": "Dennis Schroder",
       "pos": "G",
-      "rating": -0.51,
+      "rating": -3.13,
       "rated": true,
       "questionable": false
      }
     ],
     "bench": [
      {
-      "name": "Ryan Conwell",
-      "pos": "G",
-      "rating": -2.38,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Nikola Jovic",
+      "name": "Grant Williams",
       "pos": "F",
-      "rating": -0.24,
+      "rating": 0.19,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Bobby Portis",
+      "name": "Christian Anderson",
+      "pos": "G",
+      "rating": -2.87,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Tidjane Salaun",
+      "pos": "F",
+      "rating": -0.95,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "injuries": [
+     {
+      "name": "Coby White",
+      "status": "Out",
+      "detail": "White (groin) has been ruled out for Saturday's game against the Hawks.",
+      "rating": -0.05,
+      "rated": true
+     },
+     {
+      "name": "Moussa Diabate",
+      "status": "Out",
+      "detail": "Diabate (concussion) has been ruled out for Saturday's game against the Hawks.",
+      "rating": 1.03,
+      "rated": true
+     },
+     {
+      "name": "Grayson Allen",
+      "status": "Day-To-Day",
+      "detail": "Allen (knee) is listed as questionable for Saturday's game against the Hawks.",
+      "rating": 1.51,
+      "rated": true
+     },
+     {
+      "name": "Kon Knueppel",
+      "status": "Out",
+      "detail": "Knueppel (hamstring) is listed as out for Monday's game against the 76ers.",
+      "rating": 3.57,
+      "rated": true
+     }
+    ]
+   },
+   "model": {
+    "home": 0.5919,
+    "away": 0.4081
+   },
+   "features": {
+    "AB2B": 0.0,
+    "HB2B": 0.0,
+    "Elo Diff noG": 105.19,
+    "Starters Mean rtg Diff": 0.408,
+    "Bench Mean rtg Diff": -0.607,
+    "Bench Std Diff": -0.257,
+    "Starters Std Diff": 1.112
+   },
+   "parts": {
+    "margin": 2.63
+   },
+   "books": {
+    "draftkings": {
+     "home": 0.6456,
+     "away": 0.3544,
+     "ml_home": -205,
+     "ml_away": 171,
+     "updated": "2026-12-26T18:15:34Z"
+    }
+   }
+  },
+  {
+   "game_id": "401910189",
+   "time_utc": "2026-12-26T22:00Z",
+   "arena": "Delta Center",
+   "city": "Salt Lake City",
+   "label": "",
+   "status": "12/26 - 5:00 PM EST",
+   "state": "pre",
+   "home": {
+    "abbr": "UTA",
+    "city": "Utah",
+    "name": "Jazz",
+    "b2b": 0,
+    "info": {
+     "w": 8,
+     "l": 23,
+     "l10": "4-6",
+     "streak": "W1",
+     "home_rec": "3-12",
+     "away_rec": "5-11",
+     "ppg": 111.4,
+     "oppg": 117.3,
+     "elo": 1347.8,
+     "last_date": "2026-12-23"
+    },
+    "starters": [
+     {
+      "name": "Lauri Markkanen",
+      "pos": "F",
+      "rating": 1.01,
+      "rated": true,
+      "questionable": true
+     },
+     {
+      "name": "Jaren Jackson Jr.",
+      "pos": "F",
+      "rating": 0.41,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Brice Sensabaugh",
+      "pos": "F",
+      "rating": -1.57,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Keyonte George",
+      "pos": "G",
+      "rating": 1.0,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Ace Bailey",
+      "pos": "G",
+      "rating": -1.82,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "bench": [
+     {
+      "name": "Svi Mykhailiuk",
+      "pos": "G",
+      "rating": -3.5,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Jusuf Nurkic",
+      "pos": "C",
+      "rating": 0.13,
+      "rated": true,
+      "questionable": true
+     },
+     {
+      "name": "Jaxson Hayes",
+      "pos": "C",
+      "rating": 0.23,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Cam Thomas",
+      "pos": "G",
+      "rating": -4.44,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Josh Okogie",
+      "pos": "G",
+      "rating": -1.97,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "injuries": [
+     {
+      "name": "Lauri Markkanen",
+      "status": "Day-To-Day",
+      "detail": "Markkanen (calf) is listed as questionable for Saturday's game versus Indiana.",
+      "rating": 1.01,
+      "rated": true
+     },
+     {
+      "name": "Jusuf Nurkic",
+      "status": "Day-To-Day",
+      "detail": "Nurkic is questionable for Saturday's game against the Pacers due to a right foot injury.",
+      "rating": 0.13,
+      "rated": true
+     },
+     {
+      "name": "Josh Green",
+      "status": "Out",
+      "detail": "Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lake Tribune.",
+      "rating": -1.98,
+      "rated": true
+     },
+     {
+      "name": "Darryn Peterson",
+      "status": "Out",
+      "detail": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports.",
+      "rating": -0.99,
+      "rated": true
+     }
+    ]
+   },
+   "away": {
+    "abbr": "IND",
+    "city": "Indiana",
+    "name": "Pacers",
+    "b2b": 0,
+    "info": {
+     "w": 13,
+     "l": 17,
+     "l10": "7-3",
+     "streak": "W1",
+     "home_rec": "6-8",
+     "away_rec": "7-9",
+     "ppg": 113.8,
+     "oppg": 112.7,
+     "elo": 1435.6,
+     "last_date": "2026-12-23"
+    },
+    "starters": [
+     {
+      "name": "Pascal Siakam",
+      "pos": "F",
+      "rating": 0.21,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Jalen Slawson",
+      "pos": "F",
+      "rating": -1.03,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Ivica Zubac",
+      "pos": "C",
+      "rating": -0.84,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Andrew Nembhard",
+      "pos": "G",
+      "rating": -0.46,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Aaron Nesmith",
+      "pos": "G",
+      "rating": -1.24,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kelly Oubre Jr.",
+      "pos": "G",
+      "rating": -1.26,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Obi Toppin",
+      "pos": "F",
+      "rating": 1.13,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "T.J. McConnell",
+      "pos": "G",
+      "rating": 1.7,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Blake Wesley",
+      "pos": "G",
+      "rating": -2.9,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Larry Nance Jr.",
+      "pos": "F",
+      "rating": -1.18,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Jay Huff",
+      "pos": "C",
+      "rating": 0.65,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Johnny Furphy",
+      "pos": "G",
+      "rating": -2.96,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "injuries": [
+     {
+      "name": "Tyrese Haliburton",
+      "status": "Out",
+      "detail": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports.",
+      "rating": 6.37,
+      "rated": true
+     },
+     {
+      "name": "Quenton Jackson",
+      "status": "Out",
+      "detail": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star.",
+      "rating": -0.54,
+      "rated": true
+     },
+     {
+      "name": "Ben Sheppard",
+      "status": "Out",
+      "detail": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports.",
+      "rating": -1.97,
+      "rated": true
+     }
+    ]
+   },
+   "model": {
+    "home": 0.5432,
+    "away": 0.4568
+   },
+   "features": {
+    "AB2B": 0.0,
+    "HB2B": 0.0,
+    "Elo Diff noG": -87.8,
+    "Starters Mean rtg Diff": 0.478,
+    "Bench Mean rtg Diff": -1.221,
+    "Bench Std Diff": 0.131,
+    "Starters Std Diff": 0.737
+   },
+   "parts": {
+    "margin": 1.17
+   },
+   "books": {
+    "draftkings": {
+     "home": 0.4269,
+     "away": 0.5731,
+     "ml_home": 125,
+     "ml_away": -148,
+     "updated": "2026-12-26T18:15:34Z"
+    }
+   }
+  },
+  {
+   "game_id": "401910190",
+   "time_utc": "2026-12-26T23:00Z",
+   "arena": "Barclays Center",
+   "city": "Brooklyn",
+   "label": "",
+   "status": "12/26 - 6:00 PM EST",
+   "state": "pre",
+   "home": {
+    "abbr": "BKN",
+    "city": "Brooklyn",
+    "name": "Nets",
+    "b2b": 0,
+    "info": {
+     "w": 11,
+     "l": 19,
+     "l10": "6-4",
+     "streak": "L1",
+     "home_rec": "4-11",
+     "away_rec": "7-8",
+     "ppg": 109.8,
+     "oppg": 114.2,
+     "elo": 1383.5,
+     "last_date": "2026-12-23"
+    },
+    "starters": [
+     {
+      "name": "Julius Randle",
+      "pos": "F",
+      "rating": -0.39,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Trey Murphy III",
+      "pos": "F",
+      "rating": 1.42,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Danny Wolf",
+      "pos": "F",
+      "rating": -1.01,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Day'Ron Sharpe",
+      "pos": "C",
+      "rating": 2.8,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Mikel Brown Jr.",
+      "pos": "G",
+      "rating": -3.39,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "bench": [
+     {
+      "name": "Egor Demin",
+      "pos": "G",
+      "rating": -1.96,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Noah Clowney",
+      "pos": "F",
+      "rating": -1.4,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Jordan Poole",
+      "pos": "G",
+      "rating": -1.21,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Grant Nelson",
       "pos": "F",
       "rating": -1.84,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Andrew Wiggins",
-      "pos": "F",
-      "rating": -1.33,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Tim Hardaway Jr.",
+      "name": "Keon Ellis",
       "pos": "G",
-      "rating": -2.34,
+      "rating": -1.51,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Dru Smith",
-      "pos": "G",
-      "rating": 1.93,
+      "name": "Moritz Wagner",
+      "pos": "C",
+      "rating": 0.1,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "injuries": [
      {
-      "name": "Myron Gardner",
+      "name": "Nolan Traore",
+      "status": "Out",
+      "detail": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",
+      "rating": -2.04,
+      "rated": true
+     }
+    ]
+   },
+   "away": {
+    "abbr": "NOP",
+    "city": "New Orleans",
+    "name": "Pelicans",
+    "b2b": 0,
+    "info": {
+     "w": 8,
+     "l": 24,
+     "l10": "1-9",
+     "streak": "L6",
+     "home_rec": "4-15",
+     "away_rec": "4-9",
+     "ppg": 112.3,
+     "oppg": 118.6,
+     "elo": 1333.5,
+     "last_date": "2026-12-23"
+    },
+    "starters": [
+     {
+      "name": "Michael Porter Jr.",
       "pos": "F",
-      "rating": -1.34,
+      "rating": 0.16,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Yves Missi",
+      "pos": "C",
+      "rating": -1.56,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Jalen Green",
+      "pos": "G",
+      "rating": -1.64,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Bryce McGowens",
+      "pos": "G",
+      "rating": -1.59,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Jeremiah Fears",
+      "pos": "G",
+      "rating": -2.15,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "bench": [
+     {
+      "name": "Zion Williamson",
+      "pos": "F",
+      "rating": 2.37,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Saddiq Bey",
+      "pos": "F",
+      "rating": -0.12,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Derik Queen",
+      "pos": "C",
+      "rating": -0.39,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Herbert Jones",
+      "pos": "F",
+      "rating": -3.38,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Trendon Watford",
+      "pos": "F",
+      "rating": -2.66,
       "rated": true,
       "questionable": false
      }
@@ -534,828 +1048,1203 @@
     "injuries": []
    },
    "model": {
-    "home": 0.6707,
-    "away": 0.3293
+    "home": 0.6506,
+    "away": 0.3494
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
-    "Elo Diff noG": 85.49,
-    "Starters Mean rtg Diff": 0.534,
-    "Bench Mean rtg Diff": 1.279,
-    "Bench Std Diff": -0.389,
-    "Starters Std Diff": -0.597
+    "Elo Diff noG": 50.08,
+    "Starters Mean rtg Diff": 1.242,
+    "Bench Mean rtg Diff": -0.467,
+    "Bench Std Diff": -1.362,
+    "Starters Std Diff": 1.331
    },
    "parts": {
-    "margin": 5.13
+    "margin": 4.47
    },
    "books": {
     "draftkings": {
-     "home": 0.6698,
-     "away": 0.3302
+     "home": 0.5514,
+     "away": 0.4486,
+     "ml_home": -135,
+     "ml_away": 114,
+     "updated": "2026-12-26T18:15:34Z"
     }
-   },
-   "pregame": true
+   }
   },
   {
-   "game_id": "401909099",
-   "time_utc": "2026-12-25T22:00Z",
-   "arena": "crypto.com Arena",
-   "city": "Los Angeles",
+   "game_id": "401910191",
+   "time_utc": "2026-12-27T00:00Z",
+   "arena": "Kia Center",
+   "city": "Orlando",
    "label": "",
-   "status": "Final",
-   "state": "post",
+   "status": "12/26 - 7:00 PM EST",
+   "state": "pre",
    "home": {
-    "abbr": "LAL",
-    "city": "Los Angeles",
-    "name": "Lakers",
+    "abbr": "ORL",
+    "city": "Orlando",
+    "name": "Magic",
     "b2b": 0,
     "info": {
-     "w": 23,
-     "l": 7,
-     "l10": "7-3",
+     "w": 15,
+     "l": 14,
+     "l10": "6-4",
      "streak": "L1",
-     "home_rec": "10-4",
-     "away_rec": "13-3",
-     "ppg": 117.1,
-     "oppg": 112.4,
-     "elo": 1643.8,
+     "home_rec": "3-9",
+     "away_rec": "12-5",
+     "ppg": 109.6,
+     "oppg": 109.2,
+     "elo": 1524.8,
      "last_date": "2026-12-23"
     },
     "starters": [
      {
-      "name": "Jake LaRavia",
+      "name": "Tristan da Silva",
       "pos": "F",
-      "rating": -0.49,
+      "rating": -0.9,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Walker Kessler",
+      "name": "Nikola Vucevic",
       "pos": "C",
-      "rating": 2.28,
+      "rating": 0.32,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Matisse Thybulle",
-      "pos": "G",
-      "rating": 3.81,
+      "name": "Wendell Carter Jr.",
+      "pos": "C",
+      "rating": 0.22,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Austin Reaves",
+      "name": "Desmond Bane",
       "pos": "G",
-      "rating": 1.63,
+      "rating": 2.14,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Quentin Grimes",
+      "name": "Jalen Suggs",
       "pos": "G",
-      "rating": -0.32,
+      "rating": 2.06,
       "rated": true,
       "questionable": false
      }
     ],
     "bench": [
      {
-      "name": "Ziaire Williams",
-      "pos": "F",
-      "rating": -0.46,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Collin Sexton",
+      "name": "Anthony Black",
       "pos": "G",
-      "rating": -0.05,
+      "rating": 0.53,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Sandro Mamukelashvili",
-      "pos": "F",
-      "rating": 1.19,
+      "name": "Kevin Porter Jr.",
+      "pos": "G",
+      "rating": 1.4,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Adou Thiero",
-      "pos": "F",
-      "rating": -2.48,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Jarred Vanderbilt",
-      "pos": "F",
-      "rating": -0.77,
+      "name": "Jevon Carter",
+      "pos": "G",
+      "rating": -0.31,
       "rated": true,
       "questionable": false
      }
     ],
     "injuries": [
      {
-      "name": "Luka Doncic",
+      "name": "Jase Richardson",
       "status": "Out",
-      "detail": "Doncic (quadriceps) has been ruled out for Friday's game against the 76ers.",
-      "rating": 8.87,
+      "detail": "Richardson (concussion) has been ruled out for Saturday's game against Toronto.",
+      "rating": -1.95,
       "rated": true
+     },
+     {
+      "name": "Franz Wagner",
+      "status": "Out",
+      "detail": "Wagner (ankle) is progressing well in his recovery and is expected to be back on the court some time next week, Philip Rossman-Reich of OrlandoMagicDaily.com reports.",
+      "rating": 2.09,
+      "rated": true
+     },
+     {
+      "name": "Paolo Banchero",
+      "status": "Out",
+      "detail": "Banchero (ankle) has been ruled out for Monday's game against the Kings.",
+      "rating": 1.09,
+      "rated": true
+     },
+     {
+      "name": "Goga Bitadze",
+      "status": "Out",
+      "detail": "Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign, Jason Beede of the Orlando Sentinel reports.",
+      "rating": 0.29,
+      "rated": true
+     },
+     {
+      "name": "Noah Penda",
+      "status": "Out",
+      "detail": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland.",
+      "rating": -2.81,
+      "rated": true
+     },
+     {
+      "name": "Jonathan Isaac",
+      "status": "Out",
+      "detail": "Isaac (knee) won't play Wednesday versus the Cavs.",
+      "rating": 0.17,
+      "rated": true
+     },
+     {
+      "name": "Izaiyah Nelson",
+      "status": "Out",
+      "detail": "Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports.",
+      "rating": -2.77,
+      "rated": false
      }
     ]
    },
    "away": {
-    "abbr": "PHI",
-    "city": "Philadelphia",
-    "name": "76ers",
+    "abbr": "TOR",
+    "city": "Toronto",
+    "name": "Raptors",
     "b2b": 0,
     "info": {
-     "w": 19,
-     "l": 11,
-     "l10": "3-7",
+     "w": 12,
+     "l": 18,
+     "l10": "4-6",
      "streak": "L2",
-     "home_rec": "11-6",
-     "away_rec": "8-5",
-     "ppg": 110.3,
+     "home_rec": "7-8",
+     "away_rec": "5-10",
+     "ppg": 111.3,
      "oppg": 112.4,
-     "elo": 1548.8,
+     "elo": 1469.9,
      "last_date": "2026-12-23"
     },
     "starters": [
      {
-      "name": "Dean Wade",
+      "name": "RJ Barrett",
       "pos": "F",
-      "rating": -0.45,
+      "rating": -1.81,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Adem Bona",
-      "pos": "C",
-      "rating": -2.69,
+      "name": "Collin Murray-Boyles",
+      "pos": "F",
+      "rating": 1.46,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Jaylen Brown",
+      "name": "Allen Graves",
+      "pos": "F",
+      "rating": -1.99,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Immanuel Quickley",
       "pos": "G",
-      "rating": 1.07,
+      "rating": 2.77,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Tyrese Maxey",
+      "name": "Jamal Shead",
       "pos": "G",
-      "rating": 4.0,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "VJ Edgecombe",
-      "pos": "G",
-      "rating": 0.82,
+      "rating": -0.99,
       "rated": true,
       "questionable": false
      }
     ],
     "bench": [
      {
-      "name": "LeBron James",
-      "pos": "F",
-      "rating": 2.94,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Kentavious Caldwell-Pope",
+      "name": "Ja'Kobe Walter",
       "pos": "G",
-      "rating": -3.02,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Anfernee Simons",
-      "pos": "G",
-      "rating": -2.5,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Dominick Barlow",
-      "pos": "F",
       "rating": -0.3,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Jabari Walker",
-      "pos": "F",
-      "rating": -1.73,
+      "name": "Alijah Martin",
+      "pos": "G",
+      "rating": -2.43,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Justin Edwards",
-      "pos": "F",
-      "rating": -2.27,
+      "name": "Nate Bittle",
+      "pos": "C",
+      "rating": -3.29,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Malachi Smith",
+      "pos": "G",
+      "rating": -2.47,
       "rated": true,
       "questionable": false
      }
     ],
     "injuries": [
      {
-      "name": "Joel Embiid",
-      "status": "Out",
-      "detail": "Embiid (ankle) has been ruled out for Friday's game against the Lakers, per the official NBA injury report.",
-      "rating": 1.45,
+      "name": "Jamison Battle",
+      "status": "Day-To-Day",
+      "detail": "Battle (ankle) is considered questionable for Saturday's game against the Magic.",
+      "rating": -1.8,
       "rated": true
      },
      {
-      "name": "Ariel Hukporti",
+      "name": "Jakob Poeltl",
       "status": "Out",
-      "detail": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN.",
-      "rating": -2.67,
-      "rated": true
-     }
-    ]
-   },
-   "model": {
-    "home": 0.6735,
-    "away": 0.3265
-   },
-   "features": {
-    "AB2B": 0.0,
-    "HB2B": 0.0,
-    "Elo Diff noG": 95.05,
-    "Starters Mean rtg Diff": 0.832,
-    "Bench Mean rtg Diff": 0.633,
-    "Bench Std Diff": -0.827,
-    "Starters Std Diff": -0.557
-   },
-   "parts": {
-    "margin": 5.22
-   },
-   "books": {
-    "draftkings": {
-     "home": 0.5176,
-     "away": 0.4824
-    }
-   },
-   "pregame": true
-  },
-  {
-   "game_id": "401909100",
-   "time_utc": "2026-12-26T01:00Z",
-   "arena": "Target Center",
-   "city": "Minneapolis",
-   "label": "",
-   "status": "6:06 - 2nd",
-   "state": "in",
-   "home": {
-    "abbr": "MIN",
-    "city": "Minnesota",
-    "name": "Timberwolves",
-    "b2b": 0,
-    "info": {
-     "w": 21,
-     "l": 10,
-     "l10": "6-4",
-     "streak": "W1",
-     "home_rec": "10-7",
-     "away_rec": "11-3",
-     "ppg": 115.5,
-     "oppg": 108.5,
-     "elo": 1588.5,
-     "last_date": "2026-12-23"
-    },
-    "starters": [
-     {
-      "name": "Jaden McDaniels",
-      "pos": "F",
-      "rating": 0.95,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Rudy Gobert",
-      "pos": "C",
-      "rating": 1.17,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Ayo Dosunmu",
-      "pos": "G",
-      "rating": 1.43,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "LaMelo Ball",
-      "pos": "G",
-      "rating": 3.23,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Trey Lyles",
-      "pos": "F",
+      "detail": "Poeltl (oblique) is questionable for Saturday's game against Orlando.",
       "rating": -0.42,
-      "rated": true,
-      "questionable": false
-     }
-    ],
-    "bench": [
-     {
-      "name": "Zyon Pullin",
-      "pos": "G",
-      "rating": -1.66,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Jaylen Clark",
-      "pos": "G",
-      "rating": -0.29,
-      "rated": true,
-      "questionable": false
-     }
-    ],
-    "injuries": [
-     {
-      "name": "Jonathan Kuminga",
-      "status": "Out",
-      "detail": "Kuminga (foot/heel) has been ruled out for Friday's game against the Thunder.",
-      "rating": -0.62,
       "rated": true
      },
      {
-      "name": "Terrence Shannon Jr.",
+      "name": "Trayce Jackson-Davis",
       "status": "Out",
-      "detail": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma City.",
-      "rating": -1.5,
+      "detail": "Jackson-Davis (ankle) has been ruled out for Tuesday's game at Washington, Blake Murphy of Sportsnet.ca reports.",
+      "rating": 0.66,
       "rated": true
      },
      {
-      "name": "Bones Hyland",
+      "name": "Scottie Barnes",
       "status": "Out",
-      "detail": "Hyland (right ankle sprain) is out for Friday's game against the Thunder.",
-      "rating": 2.84,
+      "detail": "Head coach Darko Rajakovic said Sunday that Barnes will miss at least one more week due to a right knee hyperextension, though he avoided structural damage, per NBA reporter Marc Stein.",
+      "rating": 3.64,
       "rated": true
      },
      {
-      "name": "Joan Beringer",
+      "name": "Kawhi Leonard",
       "status": "Out",
-      "detail": "Beringer (knee) has been ruled out for Friday's game against Oklahoma City.",
-      "rating": -0.15,
-      "rated": true
-     },
-     {
-      "name": "Anthony Edwards",
-      "status": "Out",
-      "detail": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",
-      "rating": 4.25,
-      "rated": true
-     }
-    ]
-   },
-   "away": {
-    "abbr": "OKC",
-    "city": "Oklahoma City",
-    "name": "Thunder",
-    "b2b": 0,
-    "info": {
-     "w": 16,
-     "l": 14,
-     "l10": "6-4",
-     "streak": "W1",
-     "home_rec": "8-5",
-     "away_rec": "8-9",
-     "ppg": 113.2,
-     "oppg": 110.8,
-     "elo": 1586.1,
-     "last_date": "2026-12-23"
-    },
-    "starters": [
-     {
-      "name": "Isaiah Hartenstein",
-      "pos": "C",
-      "rating": 1.57,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Kenrich Williams",
-      "pos": "G",
-      "rating": -0.15,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Shai Gilgeous-Alexander",
-      "pos": "G",
-      "rating": 7.79,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Jared McCain",
-      "pos": "G",
-      "rating": -1.13,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Bennett Stirtz",
-      "pos": "G",
-      "rating": 0.35,
-      "rated": true,
-      "questionable": false
-     }
-    ],
-    "bench": [
-     {
-      "name": "Aday Mara",
-      "pos": "C",
-      "rating": 0.5,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Nique Clifford",
-      "pos": "G",
-      "rating": -3.65,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Nikola Topic",
-      "pos": "G",
-      "rating": -4.09,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Josh Dix",
-      "pos": "G",
-      "rating": -4.58,
-      "rated": true,
-      "questionable": false
-     }
-    ],
-    "injuries": [
-     {
-      "name": "Jaylin Williams",
-      "status": "Out",
-      "detail": "Williams (illness) is out for Friday's game against the Timberwolves, per Clemente Almanza of USA Today.",
-      "rating": 3.91,
-      "rated": true
-     },
-     {
-      "name": "Ajay Mitchell",
-      "status": "Out",
-      "detail": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania of ESPN reports.",
-      "rating": 0.99,
-      "rated": true
-     },
-     {
-      "name": "Jalen Williams",
-      "status": "Out",
-      "detail": "Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report.",
-      "rating": 2.07,
-      "rated": true
-     },
-     {
-      "name": "Thomas Sorber",
-      "status": "Out",
-      "detail": "Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve Mc",
-      "rating": -2.77,
-      "rated": false
-     },
-     {
-      "name": "Cason Wallace",
-      "status": "Out",
-      "detail": "Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, Clemente Almanza of USA Today reports.",
-      "rating": 2.53,
-      "rated": true
-     },
-     {
-      "name": "Chet Holmgren",
-      "status": "Out",
-      "detail": "Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports.",
-      "rating": 5.19,
+      "detail": "Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports.",
+      "rating": 4.97,
       "rated": true
      }
     ]
    },
    "model": {
-    "home": 0.6008,
-    "away": 0.3992
+    "home": 0.7342,
+    "away": 0.2658
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
-    "Elo Diff noG": 2.47,
-    "Starters Mean rtg Diff": -0.414,
-    "Bench Mean rtg Diff": 1.98,
-    "Bench Std Diff": -1.337,
-    "Starters Std Diff": -2.004
+    "Elo Diff noG": 54.92,
+    "Starters Mean rtg Diff": 0.88,
+    "Bench Mean rtg Diff": 2.663,
+    "Bench Std Diff": -0.409,
+    "Starters Std Diff": -0.726
    },
    "parts": {
-    "margin": 2.84
+    "margin": 7.37
    },
    "books": {
     "draftkings": {
-     "home": 0.6234,
-     "away": 0.3766
+     "home": 0.5928,
+     "away": 0.4072,
+     "ml_home": -161,
+     "ml_away": 136,
+     "updated": "2026-12-26T18:15:34Z"
     }
-   },
-   "pregame": true
+   }
   },
   {
-   "game_id": "401909101",
-   "time_utc": "2026-12-26T03:30Z",
-   "arena": "Chase Center",
-   "city": "San Francisco",
+   "game_id": "401910192",
+   "time_utc": "2026-12-27T01:00Z",
+   "arena": "United Center",
+   "city": "Chicago",
    "label": "",
-   "status": "12/25 - 10:30 PM EST",
+   "status": "12/26 - 8:00 PM EST",
    "state": "pre",
    "home": {
-    "abbr": "GSW",
-    "city": "Golden State",
-    "name": "Warriors",
+    "abbr": "CHI",
+    "city": "Chicago",
+    "name": "Bulls",
     "b2b": 0,
     "info": {
-     "w": 15,
-     "l": 15,
-     "l10": "4-6",
-     "streak": "L2",
-     "home_rec": "10-3",
-     "away_rec": "5-12",
-     "ppg": 113.2,
-     "oppg": 113.7,
-     "elo": 1461.3,
+     "w": 13,
+     "l": 17,
+     "l10": "5-5",
+     "streak": "W1",
+     "home_rec": "6-9",
+     "away_rec": "7-8",
+     "ppg": 115.9,
+     "oppg": 118.9,
+     "elo": 1453.6,
      "last_date": "2026-12-23"
     },
     "starters": [
      {
-      "name": "Gui Santos",
+      "name": "Isaac Okoro",
       "pos": "F",
-      "rating": 0.04,
+      "rating": -1.48,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Yaxel Lendeborg",
+      "name": "Matas Buzelis",
       "pos": "F",
-      "rating": -1.12,
+      "rating": -1.28,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Stephen Curry",
-      "pos": "G",
-      "rating": 6.94,
-      "rated": true,
-      "questionable": true
-     },
-     {
-      "name": "Brandin Podziemski",
-      "pos": "G",
-      "rating": 2.64,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Charles Bassey",
+      "name": "Nic Claxton",
       "pos": "C",
-      "rating": -1.31,
+      "rating": 0.55,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Norman Powell",
+      "pos": "G",
+      "rating": -0.83,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Josh Giddey",
+      "pos": "G",
+      "rating": 1.03,
       "rated": true,
       "questionable": false
      }
     ],
     "bench": [
      {
-      "name": "Gary Payton II",
+      "name": "Tre Jones",
       "pos": "G",
-      "rating": -0.97,
+      "rating": 2.45,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Brandon Williams",
+      "name": "Buddy Hield",
       "pos": "G",
       "rating": -0.73,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Will Richard",
-      "pos": "G",
-      "rating": -1.64,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Georges Niang",
+      "name": "Leonard Miller",
       "pos": "F",
-      "rating": -4.16,
+      "rating": -1.33,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Al Horford",
-      "pos": "C",
-      "rating": 0.66,
+      "name": "Zach Collins",
+      "pos": "F",
+      "rating": -0.66,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Dailyn Swain",
+      "pos": "G",
+      "rating": -3.95,
       "rated": true,
       "questionable": false
      }
     ],
     "injuries": [
      {
-      "name": "De'Anthony Melton",
-      "status": "Out",
-      "detail": "Melton (knee) has been ruled out for Friday's game against Denver.",
-      "rating": -0.43,
-      "rated": true
-     },
-     {
-      "name": "Draymond Green",
-      "status": "Out",
-      "detail": "Green (abdomen) is probable for Friday's game against the Nuggets.",
-      "rating": -0.58,
-      "rated": true
-     },
-     {
-      "name": "Stephen Curry",
+      "name": "Noa Essengue",
       "status": "Day-To-Day",
-      "detail": "Curry (elbow) is questionable for Friday's game against Denver.",
-      "rating": 6.94,
+      "detail": "Essengue (hip) has been upgraded to probable for Saturday's game against Detroit.",
+      "rating": -2.39,
       "rated": true
      },
      {
-      "name": "Moses Moody",
+      "name": "Patrick Williams",
       "status": "Out",
-      "detail": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks.",
-      "rating": 0.44,
+      "detail": "Williams (hamstring) has been ruled out for Saturday's game against Detroit.",
+      "rating": -3.28,
       "rated": true
      },
      {
-      "name": "Jimmy Butler III",
+      "name": "Caleb Wilson",
       "status": "Out",
-      "detail": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.",
-      "rating": 3.4,
+      "detail": "Wilson (hand) has been upgraded to probable for Saturday's game against the Pistons.",
+      "rating": -2.74,
       "rated": true
      },
      {
-      "name": "Kristaps Porzingis",
+      "name": "Jalen Smith",
       "status": "Out",
-      "detail": "Porzingis announced on his social media that he's stepping away from basketball.",
-      "rating": 3.76,
+      "detail": "Smith (calf) has been ruled out for Saturday's game against the Pistons.",
+      "rating": 0.85,
       "rated": true
      }
     ]
    },
    "away": {
-    "abbr": "DEN",
-    "city": "Denver",
-    "name": "Nuggets",
+    "abbr": "DET",
+    "city": "Detroit",
+    "name": "Pistons",
     "b2b": 0,
     "info": {
-     "w": 16,
-     "l": 12,
-     "l10": "5-5",
-     "streak": "W2",
-     "home_rec": "5-6",
-     "away_rec": "11-6",
-     "ppg": 116.1,
-     "oppg": 114.9,
-     "elo": 1574.6,
+     "w": 17,
+     "l": 13,
+     "l10": "4-6",
+     "streak": "L1",
+     "home_rec": "7-7",
+     "away_rec": "10-6",
+     "ppg": 111.3,
+     "oppg": 108.3,
+     "elo": 1567.8,
      "last_date": "2026-12-23"
     },
     "starters": [
      {
-      "name": "Cameron Johnson",
+      "name": "Duncan Robinson",
       "pos": "F",
-      "rating": -0.44,
+      "rating": 0.62,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Nikola Jokic",
-      "pos": "C",
-      "rating": 7.58,
+      "name": "John Collins",
+      "pos": "F",
+      "rating": -1.79,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Jamal Murray",
+      "name": "Isaiah Joe",
       "pos": "G",
-      "rating": 5.22,
+      "rating": 2.32,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Christian Braun",
+      "name": "Ausar Thompson",
       "pos": "G",
-      "rating": -0.6,
+      "rating": 3.8,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Julian Strawther",
+      "name": "Daniss Jenkins",
       "pos": "G",
-      "rating": -2.82,
+      "rating": 0.47,
       "rated": true,
       "questionable": false
      }
     ],
     "bench": [
      {
-      "name": "Marvin Bagley III",
-      "pos": "F",
-      "rating": -0.04,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Derrick Jones Jr.",
-      "pos": "F",
-      "rating": 0.22,
-      "rated": true,
-      "questionable": false
-     },
-     {
-      "name": "Kris Dunn",
+      "name": "Kevin Huerter",
       "pos": "G",
-      "rating": 0.08,
+      "rating": 0.31,
       "rated": true,
       "questionable": false
      },
      {
-      "name": "Ryan Nembhard",
+      "name": "Ronald Holland II",
+      "pos": "F",
+      "rating": 0.32,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Ebuka Okorie",
       "pos": "G",
-      "rating": -2.71,
+      "rating": -3.36,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Paul Reed",
+      "pos": "F",
+      "rating": 3.67,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Tolu Smith",
+      "pos": "F",
+      "rating": -3.34,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Javonte Green",
+      "pos": "G",
+      "rating": 0.23,
       "rated": true,
       "questionable": false
      }
     ],
     "injuries": [
      {
-      "name": "Rui Hachimura",
+      "name": "Jalen Duren",
       "status": "Out",
-      "detail": "Hachimura (illness) has been ruled out for Friday's game against the Warriors.",
-      "rating": -2.96,
+      "detail": "Duren (hamstring) has been ruled out for Saturday's game against the Bulls",
+      "rating": 4.68,
       "rated": true
      },
      {
-      "name": "Spencer Jones",
+      "name": "Cade Cunningham",
       "status": "Out",
-      "detail": "Jones (thumb) has been ruled out for Friday's game against Golden State.",
-      "rating": -2.1,
+      "detail": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN.",
+      "rating": 5.55,
       "rated": true
      },
      {
-      "name": "Trevon Brazile",
+      "name": "Taurean Prince",
       "status": "Out",
-      "detail": "Brazile (thumb) has been ruled out for Friday's game against Golden State.",
-      "rating": -1.75,
-      "rated": true
-     },
-     {
-      "name": "DeMar DeRozan",
-      "status": "Out",
-      "detail": "DeRozan will be away from the Nuggets while both sides work through a potential separation, Shams Charania of ESPN reports.",
-      "rating": -2.56,
+      "detail": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
+      "rating": -4.18,
       "rated": true
      }
     ]
    },
    "model": {
-    "home": 0.4891,
-    "away": 0.5109
+    "home": 0.3899,
+    "away": 0.6101
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
-    "Elo Diff noG": -113.26,
-    "Starters Mean rtg Diff": -0.35,
-    "Bench Mean rtg Diff": -0.755,
-    "Bench Std Diff": 0.37,
-    "Starters Std Diff": -0.839
+    "Elo Diff noG": -114.17,
+    "Starters Mean rtg Diff": -1.486,
+    "Bench Mean rtg Diff": -0.482,
+    "Bench Std Diff": -0.39,
+    "Starters Std Diff": -0.877
    },
    "parts": {
-    "margin": -0.42
+    "margin": -3.39
    },
    "books": {
     "draftkings": {
-     "home": 0.4014,
-     "away": 0.5986,
-     "ml_home": 139,
-     "ml_away": -166,
-     "updated": "2026-12-26T01:54:43Z"
+     "home": 0.3766,
+     "away": 0.6234,
+     "ml_home": 155,
+     "ml_away": -185,
+     "updated": "2026-12-26T18:15:34Z"
+    }
+   }
+  },
+  {
+   "game_id": "401910193",
+   "time_utc": "2026-12-27T01:00Z",
+   "arena": "American Airlines Center",
+   "city": "Dallas",
+   "label": "",
+   "status": "12/26 - 8:00 PM EST",
+   "state": "pre",
+   "home": {
+    "abbr": "DAL",
+    "city": "Dallas",
+    "name": "Mavericks",
+    "b2b": 0,
+    "info": {
+     "w": 18,
+     "l": 11,
+     "l10": "6-4",
+     "streak": "W3",
+     "home_rec": "10-5",
+     "away_rec": "8-6",
+     "ppg": 114.3,
+     "oppg": 111.9,
+     "elo": 1505.0,
+     "last_date": "2026-12-23"
+    },
+    "starters": [
+     {
+      "name": "Caleb Martin",
+      "pos": "F",
+      "rating": -1.34,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Daniel Gafford",
+      "pos": "F",
+      "rating": 1.61,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Morez Johnson Jr.",
+      "pos": "F",
+      "rating": -3.67,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Cooper Flagg",
+      "pos": "F",
+      "rating": 5.07,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Zaccharie Risacher",
+      "pos": "F",
+      "rating": -1.28,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "bench": [
+     {
+      "name": "Santi Aldama",
+      "pos": "F",
+      "rating": 0.43,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Naji Marshall",
+      "pos": "F",
+      "rating": -0.35,
+      "rated": true,
+      "questionable": true
+     },
+     {
+      "name": "Max Christie",
+      "pos": "G",
+      "rating": -1.46,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Walter Clayton Jr.",
+      "pos": "G",
+      "rating": -1.76,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Moussa Cisse",
+      "pos": "C",
+      "rating": -2.32,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "injuries": [
+     {
+      "name": "Tarik Biberovic",
+      "status": "Out",
+      "detail": "Biberovic (heel) has been upgraded to probable for Saturday's game against the Suns.",
+      "rating": -2.77,
+      "rated": false
+     },
+     {
+      "name": "Tobi Lawal",
+      "status": "Day-To-Day",
+      "detail": "Lawal (ankle) has been downgraded to doubtful for Saturday's game against Phoenix.",
+      "rating": -3.52,
+      "rated": true
+     },
+     {
+      "name": "Naji Marshall",
+      "status": "Day-To-Day",
+      "detail": "Marshall (shoulder) has been upgraded to probable for Saturday's game against Phoenix.",
+      "rating": -0.35,
+      "rated": true
+     },
+     {
+      "name": "Kyrie Irving",
+      "status": "Out",
+      "detail": "Irving (knee) has been ruled out for Saturday's game against the Suns.",
+      "rating": 1.79,
+      "rated": true
+     },
+     {
+      "name": "Jett Howard",
+      "status": "Out",
+      "detail": "Howard (knee) has been ruled out for Wednesday's game against the Kings.",
+      "rating": -2.7,
+      "rated": true
+     },
+     {
+      "name": "Dereck Lively II",
+      "status": "Out",
+      "detail": "Lively (foot) has been cleared for full-contact practices and scrimmages.",
+      "rating": -0.24,
+      "rated": true
+     },
+     {
+      "name": "P.J. Washington",
+      "status": "Out",
+      "detail": "Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports.",
+      "rating": -1.14,
+      "rated": true
+     }
+    ]
+   },
+   "away": {
+    "abbr": "PHX",
+    "city": "Phoenix",
+    "name": "Suns",
+    "b2b": 0,
+    "info": {
+     "w": 15,
+     "l": 15,
+     "l10": "6-4",
+     "streak": "L1",
+     "home_rec": "7-9",
+     "away_rec": "8-6",
+     "ppg": 112.0,
+     "oppg": 113.6,
+     "elo": 1506.5,
+     "last_date": "2026-12-23"
+    },
+    "starters": [
+     {
+      "name": "Miles Bridges",
+      "pos": "F",
+      "rating": 2.02,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Ryan Dunn",
+      "pos": "F",
+      "rating": -0.02,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Khaman Maluach",
+      "pos": "C",
+      "rating": -1.76,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Devin Booker",
+      "pos": "G",
+      "rating": 1.87,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Dejounte Murray",
+      "pos": "G",
+      "rating": -1.77,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "bench": [
+     {
+      "name": "Jordan Goodwin",
+      "pos": "G",
+      "rating": 0.64,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Oso Ighodaro",
+      "pos": "F",
+      "rating": -0.73,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Jamaree Bouyea",
+      "pos": "G",
+      "rating": -1.59,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Rasheer Fleming",
+      "pos": "F",
+      "rating": -1.31,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Luke Kennard",
+      "pos": "G",
+      "rating": -0.86,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "injuries": [
+     {
+      "name": "Collin Gillespie",
+      "status": "Out",
+      "detail": "Gillespie (ankle) is questionable for Saturday's game against the Mavericks.",
+      "rating": 1.65,
+      "rated": true
+     },
+     {
+      "name": "Dillon Brooks",
+      "status": "Out",
+      "detail": "Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports.",
+      "rating": -2.81,
+      "rated": true
+     },
+     {
+      "name": "Koa Peat",
+      "status": "Out",
+      "detail": "Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports.",
+      "rating": -3.6,
+      "rated": true
+     },
+     {
+      "name": "Mark Williams",
+      "status": "Out",
+      "detail": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports.",
+      "rating": 1.54,
+      "rated": true
+     }
+    ]
+   },
+   "model": {
+    "home": 0.5463,
+    "away": 0.4537
+   },
+   "features": {
+    "AB2B": 0.0,
+    "HB2B": 0.0,
+    "Elo Diff noG": -1.48,
+    "Starters Mean rtg Diff": 0.01,
+    "Bench Mean rtg Diff": -0.322,
+    "Bench Std Diff": 0.226,
+    "Starters Std Diff": 1.345
+   },
+   "parts": {
+    "margin": 1.26
+   },
+   "books": {
+    "draftkings": {
+     "home": 0.5609,
+     "away": 0.4391,
+     "ml_home": -140,
+     "ml_away": 119,
+     "updated": "2026-12-26T18:15:34Z"
+    }
+   }
+  },
+  {
+   "game_id": "401910194",
+   "time_utc": "2026-12-27T03:30Z",
+   "arena": "Intuit Dome",
+   "city": "Inglewood",
+   "label": "",
+   "status": "12/26 - 10:30 PM EST",
+   "state": "pre",
+   "home": {
+    "abbr": "LAC",
+    "city": "LA",
+    "name": "Clippers",
+    "b2b": 0,
+    "info": {
+     "w": 6,
+     "l": 23,
+     "l10": "2-8",
+     "streak": "W1",
+     "home_rec": "5-9",
+     "away_rec": "1-14",
+     "ppg": 108.3,
+     "oppg": 115.8,
+     "elo": 1399.1,
+     "last_date": "2026-12-23"
+    },
+    "starters": [
+     {
+      "name": "Aaron Gordon",
+      "pos": "F",
+      "rating": -0.51,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Brandon Ingram",
+      "pos": "F",
+      "rating": -2.21,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Baba Miller",
+      "pos": "F",
+      "rating": -2.61,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Yanic Konan Niederhauser",
+      "pos": "C",
+      "rating": -2.76,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Max Strus",
+      "pos": "G",
+      "rating": -1.71,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kobe Sanders",
+      "pos": "G",
+      "rating": -2.79,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Brook Lopez",
+      "pos": "C",
+      "rating": 0.71,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Keaton Wagler",
+      "pos": "G",
+      "rating": -2.63,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Gradey Dick",
+      "pos": "G",
+      "rating": -2.44,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Jalen Pickett",
+      "pos": "G",
+      "rating": -1.2,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Cam Christie",
+      "pos": "G",
+      "rating": -2.21,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "injuries": [
+     {
+      "name": "Darius Garland",
+      "status": "Out",
+      "detail": "Garland (ankle) is listed as out for Saturday's game versus Memphis.",
+      "rating": -0.53,
+      "rated": true
+     },
+     {
+      "name": "Isaiah Jackson",
+      "status": "Out",
+      "detail": "Jackson (illness) has been ruled out for Saturday's game against the Grizzlies.",
+      "rating": 0.08,
+      "rated": true
+     },
+     {
+      "name": "Bradley Beal",
+      "status": "Out",
+      "detail": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",
+      "rating": -2.79,
+      "rated": true
+     },
+     {
+      "name": "Jordan Miller",
+      "status": "Out",
+      "detail": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",
+      "rating": -1.31,
+      "rated": true
+     }
+    ]
+   },
+   "away": {
+    "abbr": "MEM",
+    "city": "Memphis",
+    "name": "Grizzlies",
+    "b2b": 0,
+    "info": {
+     "w": 21,
+     "l": 11,
+     "l10": "6-4",
+     "streak": "W2",
+     "home_rec": "9-8",
+     "away_rec": "12-3",
+     "ppg": 115.5,
+     "oppg": 108.8,
+     "elo": 1496.2,
+     "last_date": "2026-12-23"
+    },
+    "starters": [
+     {
+      "name": "Kris Murray",
+      "pos": "F",
+      "rating": -0.48,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Cedric Coward",
+      "pos": "F",
+      "rating": 1.58,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Jaylen Wells",
+      "pos": "F",
+      "rating": -0.54,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Zach Edey",
+      "pos": "C",
+      "rating": -0.13,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Cam Spencer",
+      "pos": "G",
+      "rating": 3.71,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "bench": [
+     {
+      "name": "Jerami Grant",
+      "pos": "F",
+      "rating": -1.35,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Isaiah Stewart",
+      "pos": "C",
+      "rating": 0.16,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Scotty Pippen Jr.",
+      "pos": "G",
+      "rating": -0.13,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Javon Small",
+      "pos": "G",
+      "rating": 0.6,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Taylor Hendricks",
+      "pos": "F",
+      "rating": -2.35,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Jahmai Mashack",
+      "pos": "G",
+      "rating": -3.11,
+      "rated": true,
+      "questionable": false
+     },
+     {
+      "name": "Olivier-Maxence Prosper",
+      "pos": "F",
+      "rating": -1.64,
+      "rated": true,
+      "questionable": false
+     }
+    ],
+    "injuries": [
+     {
+      "name": "Quinten Post",
+      "status": "Out",
+      "detail": "Post (ankle) is listed as out for Saturday's game versus the Clippers.",
+      "rating": -0.51,
+      "rated": true
+     },
+     {
+      "name": "Karim Lopez",
+      "status": "Out",
+      "detail": "Lopez (hamstring) has been ruled out for Monday's game at New Orleans.",
+      "rating": -3.44,
+      "rated": true
+     },
+     {
+      "name": "Lawson Lovering",
+      "status": "Day-To-Day",
+      "detail": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
+      "rating": -2.99,
+      "rated": true
+     },
+     {
+      "name": "Ty Jerome",
+      "status": "Out",
+      "detail": "Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports.",
+      "rating": 3.33,
+      "rated": true
+     },
+     {
+      "name": "GG Jackson",
+      "status": "Out",
+      "detail": "Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.",
+      "rating": -1.98,
+      "rated": true
+     },
+     {
+      "name": "Richie Saunders",
+      "status": "Out",
+      "detail": "Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",
+      "rating": -2.77,
+      "rated": false
+     }
+    ]
+   },
+   "model": {
+    "home": 0.2823,
+    "away": 0.7177
+   },
+   "features": {
+    "AB2B": 0.0,
+    "HB2B": 0.0,
+    "Elo Diff noG": -97.12,
+    "Starters Mean rtg Diff": -2.788,
+    "Bench Mean rtg Diff": -0.643,
+    "Bench Std Diff": -0.057,
+    "Starters Std Diff": -0.824
+   },
+   "parts": {
+    "margin": -6.96
+   },
+   "books": {
+    "draftkings": {
+     "home": 0.2488,
+     "away": 0.7512,
+     "ml_home": 286,
+     "ml_away": -359,
+     "updated": "2026-12-26T18:15:34Z"
     }
    }
   }
