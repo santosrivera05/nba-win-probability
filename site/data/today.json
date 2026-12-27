@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-26 13:15 EST",
+ "updated": "2026-12-26 21:45 EST",
  "season": "2026-27",
  "games_played": 458,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "466",
+ "odds_remaining": "464",
  "record": {
   "games": 458,
   "through": "2026-12-25",
@@ -23,8 +23,8 @@
   "model_logloss_same": 0.613
  },
  "warnings": [
-  "nba_hustle_2026-27: newest copy is 2.9 days old",
-  "nba_matchup_2026-27: newest copy is 2.9 days old"
+  "nba_hustle_2026-27: newest copy is 3.3 days old",
+  "nba_matchup_2026-27: newest copy is 3.3 days old"
  ],
  "games": [
   {
@@ -33,8 +33,8 @@
    "arena": "Capital One Arena",
    "city": "Washington",
    "label": "",
-   "status": "9:36 - 1st",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "WAS",
     "city": "Washington",
@@ -61,6 +61,13 @@
       "questionable": false
      },
      {
+      "name": "Kyshawn George",
+      "pos": "F",
+      "rating": -0.4,
+      "rated": true,
+      "questionable": true
+     },
+     {
       "name": "Alex Sarr",
       "pos": "C",
       "rating": 0.39,
@@ -80,16 +87,23 @@
       "rating": -1.02,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Will Riley",
       "pos": "G",
       "rating": -2.66,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
+     {
+      "name": "Anthony Davis",
+      "pos": "F",
+      "rating": 3.02,
+      "rated": true,
+      "questionable": true
+     },
      {
       "name": "Tre Johnson",
       "pos": "G",
@@ -115,14 +129,14 @@
     "injuries": [
      {
       "name": "Kyshawn George",
-      "status": "Out",
+      "status": "Day-To-Day",
       "detail": "George (groin) has been ruled out for Saturday's game against Portland.",
       "rating": -0.4,
       "rated": true
      },
      {
       "name": "Anthony Davis",
-      "status": "Out",
+      "status": "Day-To-Day",
       "detail": "Davis (back) has been ruled out for Saturday's game against the Trail Blazers.",
       "rating": 3.02,
       "rated": true
@@ -259,20 +273,20 @@
     ]
    },
    "model": {
-    "home": 0.2523,
-    "away": 0.7477
+    "home": 0.3529,
+    "away": 0.6471
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": -179.97,
-    "Starters Mean rtg Diff": -1.414,
-    "Bench Mean rtg Diff": -4.725,
-    "Bench Std Diff": -0.803,
-    "Starters Std Diff": -1.165
+    "Starters Mean rtg Diff": -0.962,
+    "Bench Mean rtg Diff": -3.021,
+    "Bench Std Diff": 1.506,
+    "Starters Std Diff": -1.348
    },
    "parts": {
-    "margin": -8.08
+    "margin": -4.55
    },
    "books": {
     "draftkings": {
@@ -288,8 +302,8 @@
    "arena": "State Farm Arena",
    "city": "Atlanta",
    "label": "",
-   "status": "12/26 - 3:30 PM EST",
-   "state": "pre",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "ATL",
     "city": "Atlanta",
@@ -466,14 +480,21 @@
       "questionable": true
      },
      {
+      "name": "Coby White",
+      "pos": "G",
+      "rating": -0.05,
+      "rated": true,
+      "questionable": true
+     }
+    ],
+    "bench": [
+     {
       "name": "Dennis Schroder",
       "pos": "G",
       "rating": -3.13,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Grant Williams",
       "pos": "F",
@@ -489,6 +510,13 @@
       "questionable": false
      },
      {
+      "name": "Moussa Diabate",
+      "pos": "F",
+      "rating": 1.03,
+      "rated": true,
+      "questionable": true
+     },
+     {
       "name": "Tidjane Salaun",
       "pos": "F",
       "rating": -0.95,
@@ -498,15 +526,8 @@
     ],
     "injuries": [
      {
-      "name": "Coby White",
-      "status": "Out",
-      "detail": "White (groin) has been ruled out for Saturday's game against the Hawks.",
-      "rating": -0.05,
-      "rated": true
-     },
-     {
       "name": "Moussa Diabate",
-      "status": "Out",
+      "status": "Day-To-Day",
       "detail": "Diabate (concussion) has been ruled out for Saturday's game against the Hawks.",
       "rating": 1.03,
       "rated": true
@@ -514,8 +535,15 @@
      {
       "name": "Grayson Allen",
       "status": "Day-To-Day",
-      "detail": "Allen (knee) is listed as questionable for Saturday's game against the Hawks.",
+      "detail": "Allen (knee) has been ruled out for Saturday's game at Atlanta.",
       "rating": 1.51,
+      "rated": true
+     },
+     {
+      "name": "Coby White",
+      "status": "Day-To-Day",
+      "detail": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports.",
+      "rating": -0.05,
       "rated": true
      },
      {
@@ -535,23 +563,21 @@
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": 105.19,
-    "Starters Mean rtg Diff": 0.408,
-    "Bench Mean rtg Diff": -0.607,
-    "Bench Std Diff": -0.257,
-    "Starters Std Diff": 1.112
+    "Starters Mean rtg Diff": -0.208,
+    "Bench Mean rtg Diff": -0.671,
+    "Bench Std Diff": -0.635,
+    "Starters Std Diff": 1.987
    },
    "parts": {
-    "margin": 2.63
+    "margin": 0.65
    },
    "books": {
     "draftkings": {
      "home": 0.6456,
-     "away": 0.3544,
-     "ml_home": -205,
-     "ml_away": 171,
-     "updated": "2026-12-26T18:15:34Z"
+     "away": 0.3544
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910189",
@@ -559,8 +585,8 @@
    "arena": "Delta Center",
    "city": "Salt Lake City",
    "label": "",
-   "status": "12/26 - 5:00 PM EST",
-   "state": "pre",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "UTA",
     "city": "Utah",
@@ -584,7 +610,7 @@
       "pos": "F",
       "rating": 1.01,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Jaren Jackson Jr.",
@@ -624,13 +650,6 @@
       "questionable": false
      },
      {
-      "name": "Jusuf Nurkic",
-      "pos": "C",
-      "rating": 0.13,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Jaxson Hayes",
       "pos": "C",
       "rating": 0.23,
@@ -654,30 +673,23 @@
     ],
     "injuries": [
      {
-      "name": "Lauri Markkanen",
-      "status": "Day-To-Day",
-      "detail": "Markkanen (calf) is listed as questionable for Saturday's game versus Indiana.",
-      "rating": 1.01,
-      "rated": true
-     },
-     {
       "name": "Jusuf Nurkic",
-      "status": "Day-To-Day",
-      "detail": "Nurkic is questionable for Saturday's game against the Pacers due to a right foot injury.",
+      "status": "Out",
+      "detail": "Nurkic (foot) has been ruled out for Saturday's game against the Pacers.",
       "rating": 0.13,
       "rated": true
      },
      {
       "name": "Josh Green",
       "status": "Out",
-      "detail": "Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lake Tribune.",
+      "detail": "Green (ankle) was cleared to return to practice Saturday.",
       "rating": -1.98,
       "rated": true
      },
      {
       "name": "Darryn Peterson",
       "status": "Out",
-      "detail": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports.",
+      "detail": "Peterson (adductor) will be re-evaluated in one week.",
       "rating": -0.99,
       "rated": true
      }
@@ -821,22 +833,20 @@
     "HB2B": 0.0,
     "Elo Diff noG": -87.8,
     "Starters Mean rtg Diff": 0.478,
-    "Bench Mean rtg Diff": -1.221,
-    "Bench Std Diff": 0.131,
+    "Bench Mean rtg Diff": -1.731,
+    "Bench Std Diff": 0.016,
     "Starters Std Diff": 0.737
    },
    "parts": {
-    "margin": 1.17
+    "margin": 0.61
    },
    "books": {
     "draftkings": {
      "home": 0.4269,
-     "away": 0.5731,
-     "ml_home": 125,
-     "ml_away": -148,
-     "updated": "2026-12-26T18:15:34Z"
+     "away": 0.5731
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910190",
@@ -844,8 +854,8 @@
    "arena": "Barclays Center",
    "city": "Brooklyn",
    "label": "",
-   "status": "12/26 - 6:00 PM EST",
-   "state": "pre",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "BKN",
     "city": "Brooklyn",
@@ -1066,12 +1076,10 @@
    "books": {
     "draftkings": {
      "home": 0.5514,
-     "away": 0.4486,
-     "ml_home": -135,
-     "ml_away": 114,
-     "updated": "2026-12-26T18:15:34Z"
+     "away": 0.4486
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910191",
@@ -1079,8 +1087,8 @@
    "arena": "Kia Center",
    "city": "Orlando",
    "label": "",
-   "status": "12/26 - 7:00 PM EST",
-   "state": "pre",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "ORL",
     "city": "Orlando",
@@ -1144,13 +1152,6 @@
       "questionable": false
      },
      {
-      "name": "Kevin Porter Jr.",
-      "pos": "G",
-      "rating": 1.4,
-      "rated": true,
-      "questionable": false
-     },
-     {
       "name": "Jevon Carter",
       "pos": "G",
       "rating": -0.31,
@@ -1159,6 +1160,13 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Kevin Porter Jr.",
+      "status": "Out",
+      "detail": "Porter (hip) won't return to Saturday's game against Toronto.",
+      "rating": 1.4,
+      "rated": true
+     },
      {
       "name": "Jase Richardson",
       "status": "Out",
@@ -1297,16 +1305,9 @@
     "injuries": [
      {
       "name": "Jamison Battle",
-      "status": "Day-To-Day",
-      "detail": "Battle (ankle) is considered questionable for Saturday's game against the Magic.",
-      "rating": -1.8,
-      "rated": true
-     },
-     {
-      "name": "Jakob Poeltl",
       "status": "Out",
-      "detail": "Poeltl (oblique) is questionable for Saturday's game against Orlando.",
-      "rating": -0.42,
+      "detail": "Battle (ankle) has been ruled out for Saturday's game against Orlando, Vivek Jacob of the Raptors' official site reports.",
+      "rating": -1.8,
       "rated": true
      },
      {
@@ -1341,22 +1342,20 @@
     "HB2B": 0.0,
     "Elo Diff noG": 54.92,
     "Starters Mean rtg Diff": 0.88,
-    "Bench Mean rtg Diff": 2.663,
-    "Bench Std Diff": -0.409,
+    "Bench Mean rtg Diff": 2.232,
+    "Bench Std Diff": -0.687,
     "Starters Std Diff": -0.726
    },
    "parts": {
-    "margin": 7.37
+    "margin": 6.86
    },
    "books": {
     "draftkings": {
      "home": 0.5928,
-     "away": 0.4072,
-     "ml_home": -161,
-     "ml_away": 136,
-     "updated": "2026-12-26T18:15:34Z"
+     "away": 0.4072
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910192",
@@ -1364,8 +1363,8 @@
    "arena": "United Center",
    "city": "Chicago",
    "label": "",
-   "status": "12/26 - 8:00 PM EST",
-   "state": "pre",
+   "status": "4:22 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "CHI",
     "city": "Chicago",
@@ -1459,10 +1458,10 @@
     ],
     "injuries": [
      {
-      "name": "Noa Essengue",
-      "status": "Day-To-Day",
-      "detail": "Essengue (hip) has been upgraded to probable for Saturday's game against Detroit.",
-      "rating": -2.39,
+      "name": "Jalen Smith",
+      "status": "Out",
+      "detail": "Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",
+      "rating": 0.85,
       "rated": true
      },
      {
@@ -1470,20 +1469,6 @@
       "status": "Out",
       "detail": "Williams (hamstring) has been ruled out for Saturday's game against Detroit.",
       "rating": -3.28,
-      "rated": true
-     },
-     {
-      "name": "Caleb Wilson",
-      "status": "Out",
-      "detail": "Wilson (hand) has been upgraded to probable for Saturday's game against the Pistons.",
-      "rating": -2.74,
-      "rated": true
-     },
-     {
-      "name": "Jalen Smith",
-      "status": "Out",
-      "detail": "Smith (calf) has been ruled out for Saturday's game against the Pistons.",
-      "rating": 0.85,
       "rated": true
      }
     ]
@@ -1514,13 +1499,6 @@
       "questionable": false
      },
      {
-      "name": "John Collins",
-      "pos": "F",
-      "rating": -1.79,
-      "rated": true,
-      "questionable": false
-     },
-     {
       "name": "Isaiah Joe",
       "pos": "G",
       "rating": 2.32,
@@ -1540,16 +1518,16 @@
       "rating": 0.47,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Kevin Huerter",
       "pos": "G",
       "rating": 0.31,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Ronald Holland II",
       "pos": "F",
@@ -1588,17 +1566,24 @@
     ],
     "injuries": [
      {
-      "name": "Jalen Duren",
+      "name": "John Collins",
       "status": "Out",
-      "detail": "Duren (hamstring) has been ruled out for Saturday's game against the Bulls",
-      "rating": 4.68,
+      "detail": "Collins (ankle) won't return to Saturday's game versus the Bulls, Hunter Patterson of The Athletic reports.",
+      "rating": -1.79,
       "rated": true
      },
      {
       "name": "Cade Cunningham",
       "status": "Out",
-      "detail": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN.",
+      "detail": "Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks.",
       "rating": 5.55,
+      "rated": true
+     },
+     {
+      "name": "Jalen Duren",
+      "status": "Out",
+      "detail": "Duren (hamstring) has been ruled out for Saturday's game against the Bulls",
+      "rating": 4.68,
       "rated": true
      },
      {
@@ -1618,23 +1603,21 @@
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": -114.17,
-    "Starters Mean rtg Diff": -1.486,
-    "Bench Mean rtg Diff": -0.482,
-    "Bench Std Diff": -0.39,
-    "Starters Std Diff": -0.877
+    "Starters Mean rtg Diff": -1.906,
+    "Bench Mean rtg Diff": -0.348,
+    "Bench Std Diff": -0.601,
+    "Starters Std Diff": -0.35
    },
    "parts": {
-    "margin": -3.39
+    "margin": -4.53
    },
    "books": {
     "draftkings": {
      "home": 0.3766,
-     "away": 0.6234,
-     "ml_home": 155,
-     "ml_away": -185,
-     "updated": "2026-12-26T18:15:34Z"
+     "away": 0.6234
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910193",
@@ -1642,8 +1625,8 @@
    "arena": "American Airlines Center",
    "city": "Dallas",
    "label": "",
-   "status": "12/26 - 8:00 PM EST",
-   "state": "pre",
+   "status": "4:04 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "DAL",
     "city": "Dallas",
@@ -1711,7 +1694,7 @@
       "pos": "F",
       "rating": -0.35,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Max Christie",
@@ -1737,24 +1720,10 @@
     ],
     "injuries": [
      {
-      "name": "Tarik Biberovic",
-      "status": "Out",
-      "detail": "Biberovic (heel) has been upgraded to probable for Saturday's game against the Suns.",
-      "rating": -2.77,
-      "rated": false
-     },
-     {
       "name": "Tobi Lawal",
-      "status": "Day-To-Day",
-      "detail": "Lawal (ankle) has been downgraded to doubtful for Saturday's game against Phoenix.",
+      "status": "Out",
+      "detail": "Lawal (ankle) is out for Saturday's game against the Suns.",
       "rating": -3.52,
-      "rated": true
-     },
-     {
-      "name": "Naji Marshall",
-      "status": "Day-To-Day",
-      "detail": "Marshall (shoulder) has been upgraded to probable for Saturday's game against Phoenix.",
-      "rating": -0.35,
       "rated": true
      },
      {
@@ -1880,13 +1849,6 @@
     ],
     "injuries": [
      {
-      "name": "Collin Gillespie",
-      "status": "Out",
-      "detail": "Gillespie (ankle) is questionable for Saturday's game against the Mavericks.",
-      "rating": 1.65,
-      "rated": true
-     },
-     {
       "name": "Dillon Brooks",
       "status": "Out",
       "detail": "Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports.",
@@ -1928,12 +1890,10 @@
    "books": {
     "draftkings": {
      "home": 0.5609,
-     "away": 0.4391,
-     "ml_home": -140,
-     "ml_away": 119,
-     "updated": "2026-12-26T18:15:34Z"
+     "away": 0.4391
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910194",
@@ -2240,11 +2200,11 @@
    },
    "books": {
     "draftkings": {
-     "home": 0.2488,
-     "away": 0.7512,
-     "ml_home": 286,
-     "ml_away": -359,
-     "updated": "2026-12-26T18:15:34Z"
+     "home": 0.2338,
+     "away": 0.7662,
+     "ml_home": 311,
+     "ml_away": -394,
+     "updated": "2026-12-27T02:45:17Z"
     }
    }
   }

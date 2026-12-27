@@ -130,3 +130,4 @@ date,run_at,game_id,home,away,p_model,p_draftkings,p_fanduel,p_betmgm,p_williamh
 2026-12-26,2026-12-26 13:15,401910192,CHI,DET,0.3899,0.3766,,,,ensemble
 2026-12-26,2026-12-26 13:15,401910193,DAL,PHX,0.5463,0.5609,,,,ensemble
 2026-12-26,2026-12-26 13:15,401910194,LAC,MEM,0.2823,0.2488,,,,ensemble
+2026-12-26,2026-12-26 21:45,401910194,LAC,MEM,0.2823,0.2338,,,,ensemble
