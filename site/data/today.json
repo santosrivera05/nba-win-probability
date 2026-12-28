@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27 20:41 EST",
+ "updated": "2026-12-27 22:09 EST",
  "season": "2026-27",
  "games_played": 466,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "457",
+ "odds_remaining": "456",
  "record": {
   "games": 466,
   "through": "2026-12-26",
@@ -1632,8 +1632,8 @@
    "arena": "Little Caesars Arena",
    "city": "Detroit",
    "label": "",
-   "status": "8:04 - 3rd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "DET",
     "city": "Detroit",
@@ -1793,7 +1793,7 @@
       "pos": "C",
       "rating": 4.38,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Ja Morant",
@@ -1834,6 +1834,13 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Donovan Clingan",
+      "status": "Day-To-Day",
+      "detail": "Clingan will not return to Sunday's game against the Pistons due to a right ankle injury.",
+      "rating": 4.38,
+      "rated": true
+     },
      {
       "name": "Robert Williams III",
       "status": "Out",
@@ -1894,8 +1901,8 @@
    "arena": "Frost Bank Center",
    "city": "San Antonio",
    "label": "",
-   "status": "1:15 - 3rd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "SAS",
     "city": "San Antonio",
@@ -2177,7 +2184,7 @@
    "arena": "Ball Arena",
    "city": "Denver",
    "label": "",
-   "status": "0.0 - 1st",
+   "status": "6:15 - 4th",
    "state": "in",
    "home": {
     "abbr": "DEN",
@@ -2453,8 +2460,8 @@
    "arena": "Chase Center",
    "city": "San Francisco",
    "label": "",
-   "status": "12/27 - 8:30 PM EST",
-   "state": "pre",
+   "status": "5:21 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "GSW",
     "city": "Golden State",
@@ -2718,12 +2725,10 @@
    "books": {
     "draftkings": {
      "home": 0.51,
-     "away": 0.49,
-     "ml_home": -113,
-     "ml_away": -104,
-     "updated": "2026-12-28T01:41:22Z"
+     "away": 0.49
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910205",
@@ -2731,8 +2736,8 @@
    "arena": "Intuit Dome",
    "city": "Inglewood",
    "label": "",
-   "status": "12/27 - 9:00 PM EST",
-   "state": "pre",
+   "status": "Halftime",
+   "state": "in",
    "home": {
     "abbr": "LAC",
     "city": "LA",
@@ -2955,13 +2960,6 @@
     ],
     "injuries": [
      {
-      "name": "Joel Embiid",
-      "status": "Out",
-      "detail": "Embiid (ankle) is listed as questionable for Sunday's game against the Clippers.",
-      "rating": 1.47,
-      "rated": true
-     },
-     {
       "name": "LeBron James",
       "status": "Out",
       "detail": "James (back) has been ruled out for Sunday's game against the Clippers.",
@@ -2996,12 +2994,10 @@
    "books": {
     "draftkings": {
      "home": 0.1997,
-     "away": 0.8003,
-     "ml_home": 381,
-     "ml_away": -499,
-     "updated": "2026-12-28T01:41:22Z"
+     "away": 0.8003
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910206",
@@ -3009,8 +3005,8 @@
    "arena": "crypto.com Arena",
    "city": "Los Angeles",
    "label": "",
-   "status": "12/27 - 9:00 PM EST",
-   "state": "pre",
+   "status": "1:01 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "LAL",
     "city": "Los Angeles",
@@ -3288,12 +3284,10 @@
    "books": {
     "draftkings": {
      "home": 0.5316,
-     "away": 0.4684,
-     "ml_home": -124,
-     "ml_away": 105,
-     "updated": "2026-12-28T01:41:22Z"
+     "away": 0.4684
     }
-   }
+   },
+   "pregame": true
   }
  ]
 }
