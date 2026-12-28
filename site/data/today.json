@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "updated": "2026-12-28 18:05 EST",
+ "updated": "2026-12-28 18:45 EST",
  "season": "2026-27",
  "games_played": 478,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "455",
+ "odds_remaining": "454",
  "record": {
   "games": 478,
   "through": "2026-12-27",
@@ -67,7 +67,7 @@
      {
       "name": "Jakob Poeltl",
       "pos": "C",
-      "rating": -0.47,
+      "rating": -0.48,
       "rated": true,
       "questionable": false
      },
@@ -81,7 +81,7 @@
      {
       "name": "Ja'Kobe Walter",
       "pos": "G",
-      "rating": -0.49,
+      "rating": -0.5,
       "rated": true,
       "questionable": false
      }
@@ -90,21 +90,21 @@
      {
       "name": "Allen Graves",
       "pos": "F",
-      "rating": -2.13,
+      "rating": -2.14,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jamal Shead",
       "pos": "G",
-      "rating": -1.26,
+      "rating": -1.27,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Alijah Martin",
       "pos": "G",
-      "rating": -2.5,
+      "rating": -2.51,
       "rated": true,
       "questionable": false
      },
@@ -113,7 +113,7 @@
       "pos": "C",
       "rating": -3.02,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Malachi Smith",
@@ -128,21 +128,7 @@
       "name": "Scottie Barnes",
       "status": "Out",
       "detail": "Barnes (right knee strain) has resumed on-court activities as part of his return-to-play progression and will be re-evaluated in one week, per Marc J. Spears of ESPN.com.",
-      "rating": 3.65,
-      "rated": true
-     },
-     {
-      "name": "Nate Bittle",
-      "status": "Day-To-Day",
-      "detail": "Bittle (shin) has been downgraded to probable for Monday's game against New Orleans.",
-      "rating": -3.02,
-      "rated": true
-     },
-     {
-      "name": "Jamison Battle",
-      "status": "Day-To-Day",
-      "detail": "Battle (ankle) is listed as questionable for Monday's game against the Pelicans, Vivek Jacob of the Raptors' official site reports.",
-      "rating": -1.82,
+      "rating": 3.64,
       "rated": true
      },
      {
@@ -189,14 +175,14 @@
      {
       "name": "Zion Williamson",
       "pos": "F",
-      "rating": 2.33,
+      "rating": 2.32,
       "rated": true,
       "questionable": false
      },
      {
       "name": "DeAndre Jordan",
       "pos": "C",
-      "rating": -1.78,
+      "rating": -1.79,
       "rated": true,
       "questionable": false
      },
@@ -210,7 +196,7 @@
      {
       "name": "Jeremiah Fears",
       "pos": "G",
-      "rating": -2.19,
+      "rating": -2.2,
       "rated": true,
       "questionable": false
      }
@@ -219,35 +205,35 @@
      {
       "name": "Saddiq Bey",
       "pos": "F",
-      "rating": 0.05,
+      "rating": 0.04,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Yves Missi",
       "pos": "C",
-      "rating": -1.66,
+      "rating": -1.67,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Derik Queen",
       "pos": "C",
-      "rating": -0.31,
+      "rating": -0.32,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Herbert Jones",
       "pos": "F",
-      "rating": -3.39,
+      "rating": -3.4,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Bryce McGowens",
       "pos": "G",
-      "rating": -1.6,
+      "rating": -1.61,
       "rated": true,
       "questionable": false
      },
@@ -262,20 +248,20 @@
     "injuries": []
    },
    "model": {
-    "home": 0.648,
-    "away": 0.352
+    "home": 0.6482,
+    "away": 0.3518
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff noG": 136.64,
-    "Starters Mean rtg Diff": 0.934,
-    "Bench Mean rtg Diff": -0.621,
-    "Bench Std Diff": -0.648,
-    "Starters Std Diff": -0.105
+    "Starters Mean rtg Diff": 0.936,
+    "Bench Mean rtg Diff": -0.618,
+    "Bench Std Diff": -0.649,
+    "Starters Std Diff": -0.102
    },
    "parts": {
-    "margin": 4.38
+    "margin": 4.39
    },
    "books": {
     "draftkings": {
@@ -283,7 +269,7 @@
      "away": 0.384,
      "ml_home": -179,
      "ml_away": 150,
-     "updated": "2026-12-28T23:05:41Z"
+     "updated": "2026-12-28T23:45:35Z"
     }
    }
   },
@@ -316,28 +302,28 @@
      {
       "name": "Paul George",
       "pos": "F",
-      "rating": 2.04,
+      "rating": 2.03,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jayson Tatum",
       "pos": "F",
-      "rating": 5.48,
+      "rating": 5.47,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Neemias Queta",
       "pos": "C",
-      "rating": 1.76,
+      "rating": 1.75,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Derrick White",
       "pos": "G",
-      "rating": 4.35,
+      "rating": 4.34,
       "rated": true,
       "questionable": false
      },
@@ -360,14 +346,14 @@
      {
       "name": "Sam Hauser",
       "pos": "F",
-      "rating": 0.65,
+      "rating": 0.64,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Mitchell Robinson",
       "pos": "C",
-      "rating": 0.9,
+      "rating": 0.89,
       "rated": true,
       "questionable": false
      },
@@ -423,35 +409,35 @@
      {
       "name": "Jarrett Allen",
       "pos": "C",
-      "rating": 2.13,
+      "rating": 2.17,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Evan Mobley",
       "pos": "C",
-      "rating": 3.2,
+      "rating": 3.22,
       "rated": true,
       "questionable": false
      },
      {
       "name": "James Harden",
       "pos": "G",
-      "rating": 2.77,
+      "rating": 2.78,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Donovan Mitchell",
       "pos": "G",
-      "rating": 3.47,
+      "rating": 3.42,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Sam Merrill",
       "pos": "G",
-      "rating": 1.0,
+      "rating": 0.92,
       "rated": true,
       "questionable": false
      }
@@ -460,7 +446,7 @@
      {
       "name": "Craig Porter Jr.",
       "pos": "G",
-      "rating": 0.03,
+      "rating": 0.06,
       "rated": true,
       "questionable": false
      },
@@ -474,14 +460,14 @@
      {
       "name": "Meleek Thomas",
       "pos": "G",
-      "rating": -1.79,
+      "rating": -1.69,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Thomas Bryant",
       "pos": "C",
-      "rating": -0.79,
+      "rating": -0.74,
       "rated": true,
       "questionable": false
      }
@@ -504,20 +490,20 @@
     ]
    },
    "model": {
-    "home": 0.6966,
-    "away": 0.3034
+    "home": 0.6956,
+    "away": 0.3044
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": 144.24,
-    "Starters Mean rtg Diff": 0.12,
-    "Bench Mean rtg Diff": 1.208,
-    "Bench Std Diff": 0.373,
-    "Starters Std Diff": 1.203
+    "Starters Mean rtg Diff": 0.124,
+    "Bench Mean rtg Diff": 1.16,
+    "Bench Std Diff": 0.386,
+    "Starters Std Diff": 1.182
    },
    "parts": {
-    "margin": 6.01
+    "margin": 5.98
    },
    "books": {
     "draftkings": {
@@ -525,7 +511,7 @@
      "away": 0.2293,
      "ml_home": -405,
      "ml_away": 319,
-     "updated": "2026-12-28T23:05:41Z"
+     "updated": "2026-12-28T23:45:35Z"
     }
    }
   },
@@ -565,7 +551,7 @@
      {
       "name": "Ryan Dunn",
       "pos": "F",
-      "rating": -0.08,
+      "rating": -0.09,
       "rated": true,
       "questionable": false
      },
@@ -579,7 +565,7 @@
      {
       "name": "Devin Booker",
       "pos": "G",
-      "rating": 2.04,
+      "rating": 2.03,
       "rated": true,
       "questionable": false
      },
@@ -616,14 +602,14 @@
      {
       "name": "Rasheer Fleming",
       "pos": "F",
-      "rating": -1.36,
+      "rating": -1.37,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Luke Kennard",
       "pos": "G",
-      "rating": -1.15,
+      "rating": -1.16,
       "rated": true,
       "questionable": false
      }
@@ -633,7 +619,7 @@
       "name": "Dillon Brooks",
       "status": "Out",
       "detail": "Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports.",
-      "rating": -2.75,
+      "rating": -2.76,
       "rated": true
      },
      {
@@ -673,14 +659,14 @@
      {
       "name": "Gui Santos",
       "pos": "F",
-      "rating": 0.09,
+      "rating": -0.01,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Yaxel Lendeborg",
       "pos": "F",
-      "rating": -0.76,
+      "rating": -0.73,
       "rated": true,
       "questionable": false
      },
@@ -694,14 +680,14 @@
      {
       "name": "Brandon Williams",
       "pos": "G",
-      "rating": -0.81,
+      "rating": -0.87,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Charles Bassey",
       "pos": "C",
-      "rating": -1.45,
+      "rating": -1.42,
       "rated": true,
       "questionable": false
      }
@@ -710,7 +696,7 @@
      {
       "name": "Gary Payton II",
       "pos": "G",
-      "rating": -1.09,
+      "rating": -1.05,
       "rated": true,
       "questionable": false
      },
@@ -724,7 +710,7 @@
      {
       "name": "Georges Niang",
       "pos": "F",
-      "rating": -4.3,
+      "rating": -4.29,
       "rated": true,
       "questionable": false
      }
@@ -734,7 +720,7 @@
       "name": "Draymond Green",
       "status": "Out",
       "detail": "Green will not play in Monday's game against the Suns, Danny Emerman of SFStandard.com reports.",
-      "rating": -0.64,
+      "rating": -0.52,
       "rated": true
      },
      {
@@ -748,14 +734,14 @@
       "name": "Al Horford",
       "status": "Out",
       "detail": "Horford will not play in Monday's game against the Suns for rest purposes, Nick Friedell of The Athletic reports.",
-      "rating": 0.72,
+      "rating": 0.68,
       "rated": true
      },
      {
       "name": "Stephen Curry",
       "status": "Out",
       "detail": "Curry hyperextended his right knee during Sunday's game against the Timberwolves and is out for Monday's game against the Suns, Anthony Slater of ESPN.com reports.",
-      "rating": 6.76,
+      "rating": 6.84,
       "rated": true
      },
      {
@@ -782,28 +768,28 @@
     ]
    },
    "model": {
-    "home": 0.6841,
-    "away": 0.3159
+    "home": 0.6847,
+    "away": 0.3153
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": 33.31,
-    "Starters Mean rtg Diff": 0.102,
-    "Bench Mean rtg Diff": 1.511,
-    "Bench Std Diff": -0.628,
-    "Starters Std Diff": 0.297
+    "Starters Mean rtg Diff": 0.118,
+    "Bench Mean rtg Diff": 1.49,
+    "Bench Std Diff": -0.633,
+    "Starters Std Diff": 0.299
    },
    "parts": {
-    "margin": 5.58
+    "margin": 5.6
    },
    "books": {
     "draftkings": {
-     "home": 0.7573,
-     "away": 0.2427,
-     "ml_home": -372,
-     "ml_away": 296,
-     "updated": "2026-12-28T23:05:41Z"
+     "home": 0.7512,
+     "away": 0.2488,
+     "ml_home": -359,
+     "ml_away": 286,
+     "updated": "2026-12-28T23:45:35Z"
     }
    }
   },
@@ -836,35 +822,35 @@
      {
       "name": "Cameron Johnson",
       "pos": "F",
-      "rating": -0.45,
+      "rating": -0.5,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Derrick Jones Jr.",
       "pos": "F",
-      "rating": 0.22,
+      "rating": 0.11,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Nikola Jokic",
       "pos": "C",
-      "rating": 7.92,
+      "rating": 7.91,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Jamal Murray",
       "pos": "G",
-      "rating": 5.34,
+      "rating": 5.51,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Christian Braun",
       "pos": "G",
-      "rating": -0.57,
+      "rating": -0.64,
       "rated": true,
       "questionable": false
      }
@@ -873,35 +859,35 @@
      {
       "name": "Kris Dunn",
       "pos": "G",
-      "rating": -0.1,
+      "rating": -0.09,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Julian Strawther",
       "pos": "G",
-      "rating": -2.55,
+      "rating": -2.2,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Rui Hachimura",
       "pos": "F",
-      "rating": -2.96,
+      "rating": -2.94,
       "rated": true,
       "questionable": true
      },
      {
       "name": "Marvin Bagley III",
       "pos": "F",
-      "rating": 0.07,
+      "rating": -0.03,
       "rated": true,
       "questionable": false
      },
      {
       "name": "DeMar DeRozan",
       "pos": "G",
-      "rating": -2.54,
+      "rating": -2.5,
       "rated": true,
       "questionable": false
      }
@@ -911,21 +897,21 @@
       "name": "Trevon Brazile",
       "status": "Out",
       "detail": "Brazile (thumb) has been ruled out for Monday's game against Minnesota.",
-      "rating": -1.78,
+      "rating": -1.79,
       "rated": true
      },
      {
       "name": "Spencer Jones",
       "status": "Out",
       "detail": "Jones (thumb) has been ruled out for Monday's game against the Timberwolves.",
-      "rating": -2.1,
+      "rating": -2.07,
       "rated": true
      },
      {
       "name": "Rui Hachimura",
       "status": "Day-To-Day",
       "detail": "Hachimura (illness) is doubtful for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",
-      "rating": -2.96,
+      "rating": -2.94,
       "rated": true
      }
     ]
@@ -951,14 +937,14 @@
      {
       "name": "Jaden McDaniels",
       "pos": "F",
-      "rating": 0.94,
+      "rating": 1.0,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Rudy Gobert",
       "pos": "C",
-      "rating": 1.07,
+      "rating": 1.1,
       "rated": true,
       "questionable": false
      },
@@ -972,14 +958,14 @@
      {
       "name": "LaMelo Ball",
       "pos": "G",
-      "rating": 3.0,
+      "rating": 3.08,
       "rated": true,
       "questionable": false
      },
      {
       "name": "Trey Lyles",
       "pos": "F",
-      "rating": -0.47,
+      "rating": -0.44,
       "rated": true,
       "questionable": false
      }
@@ -988,7 +974,7 @@
      {
       "name": "Zyon Pullin",
       "pos": "G",
-      "rating": -1.81,
+      "rating": -1.85,
       "rated": true,
       "questionable": false
      }
@@ -998,14 +984,14 @@
       "name": "Jonathan Kuminga",
       "status": "Out",
       "detail": "Kuminga (right shoulder AC joint sprain) is expected to miss three to four weeks, per Shams Charania of ESPN.",
-      "rating": -0.54,
+      "rating": -0.57,
       "rated": true
      },
      {
       "name": "Joan Beringer",
       "status": "Out",
       "detail": "Beringer (knee) has been ruled out for Monday's game at Denver.",
-      "rating": -0.17,
+      "rating": -0.18,
       "rated": true
      },
      {
@@ -1026,41 +1012,41 @@
       "name": "Bones Hyland",
       "status": "Out",
       "detail": "Hyland (right ankle sprain) is out for Monday's game against the Nuggets.",
-      "rating": 2.79,
+      "rating": 2.78,
       "rated": true
      },
      {
       "name": "Anthony Edwards",
       "status": "Out",
       "detail": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",
-      "rating": 4.25,
+      "rating": 4.24,
       "rated": true
      }
     ]
    },
    "model": {
-    "home": 0.6925,
-    "away": 0.3075
+    "home": 0.6907,
+    "away": 0.3093
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 1.0,
     "Elo Diff noG": 22.86,
-    "Starters Mean rtg Diff": 1.33,
-    "Bench Mean rtg Diff": 0.194,
-    "Bench Std Diff": 1.317,
-    "Starters Std Diff": 2.381
+    "Starters Mean rtg Diff": 1.276,
+    "Bench Mean rtg Diff": 0.298,
+    "Bench Std Diff": 1.241,
+    "Starters Std Diff": 2.426
    },
    "parts": {
-    "margin": 5.87
+    "margin": 5.8
    },
    "books": {
     "draftkings": {
-     "home": 0.6677,
-     "away": 0.3323,
-     "ml_home": -228,
-     "ml_away": 189,
-     "updated": "2026-12-28T23:05:41Z"
+     "home": 0.6775,
+     "away": 0.3225,
+     "ml_home": -239,
+     "ml_away": 198,
+     "updated": "2026-12-28T23:45:35Z"
     }
    }
   }
