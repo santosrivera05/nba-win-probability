@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27 20:03 EST",
+ "updated": "2026-12-27 20:41 EST",
  "season": "2026-27",
  "games_played": 466,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "458",
+ "odds_remaining": "457",
  "record": {
   "games": 466,
   "through": "2026-12-26",
@@ -337,8 +337,8 @@
    "arena": "Rocket Arena",
    "city": "Cleveland",
    "label": "",
-   "status": "7:57 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "CLE",
     "city": "Cleveland",
@@ -491,7 +491,7 @@
       "pos": "G",
       "rating": -2.68,
       "rated": true,
-      "questionable": false
+      "questionable": true
      }
     ],
     "bench": [
@@ -525,6 +525,13 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Will Riley",
+      "status": "Day-To-Day",
+      "detail": "Riley will not return to Sunday's game against the Cavaliers due to a migraine, Josh Robbins of The Athletic reports.",
+      "rating": -2.68,
+      "rated": true
+     },
      {
       "name": "Tristan Vukcevic",
       "status": "Out",
@@ -585,8 +592,8 @@
    "arena": "Kaseya Center",
    "city": "Miami",
    "label": "",
-   "status": "9:45 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "MIA",
     "city": "Miami",
@@ -832,8 +839,8 @@
    "arena": "Madison Square Garden",
    "city": "New York",
    "label": "",
-   "status": "10:15 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "NYK",
     "city": "New York",
@@ -1094,8 +1101,8 @@
    "arena": "Kia Center",
    "city": "Orlando",
    "label": "",
-   "status": "9:13 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "ORL",
     "city": "Orlando",
@@ -1356,8 +1363,8 @@
    "arena": "Golden 1 Center",
    "city": "Sacramento",
    "label": "",
-   "status": "8:13 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "SAC",
     "city": "Sacramento",
@@ -1625,7 +1632,7 @@
    "arena": "Little Caesars Arena",
    "city": "Detroit",
    "label": "",
-   "status": "5:09 - 2nd",
+   "status": "8:04 - 3rd",
    "state": "in",
    "home": {
     "abbr": "DET",
@@ -1887,7 +1894,7 @@
    "arena": "Frost Bank Center",
    "city": "San Antonio",
    "label": "",
-   "status": "Halftime",
+   "status": "1:15 - 3rd",
    "state": "in",
    "home": {
     "abbr": "SAS",
@@ -2170,8 +2177,8 @@
    "arena": "Ball Arena",
    "city": "Denver",
    "label": "",
-   "status": "12/27 - 8:00 PM EST",
-   "state": "pre",
+   "status": "0.0 - 1st",
+   "state": "in",
    "home": {
     "abbr": "DEN",
     "city": "Denver",
@@ -2435,12 +2442,10 @@
    "books": {
     "draftkings": {
      "home": 0.8109,
-     "away": 0.1891,
-     "ml_home": -541,
-     "ml_away": 408,
-     "updated": "2026-12-28T01:03:29Z"
+     "away": 0.1891
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910204",
@@ -2712,11 +2717,11 @@
    },
    "books": {
     "draftkings": {
-     "home": 0.5088,
-     "away": 0.4912,
+     "home": 0.51,
+     "away": 0.49,
      "ml_home": -113,
-     "ml_away": -105,
-     "updated": "2026-12-28T01:03:29Z"
+     "ml_away": -104,
+     "updated": "2026-12-28T01:41:22Z"
     }
    }
   },
@@ -2990,11 +2995,11 @@
    },
    "books": {
     "draftkings": {
-     "home": 0.2093,
-     "away": 0.7907,
-     "ml_home": 359,
-     "ml_away": -465,
-     "updated": "2026-12-28T01:03:29Z"
+     "home": 0.1997,
+     "away": 0.8003,
+     "ml_home": 381,
+     "ml_away": -499,
+     "updated": "2026-12-28T01:41:22Z"
     }
    }
   },
@@ -3050,7 +3055,7 @@
       "pos": "G",
       "rating": 1.44,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Quentin Grimes",
@@ -3111,13 +3116,6 @@
       "detail": "Doncic (quadriceps) has been ruled out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports.",
       "rating": 8.76,
       "rated": true
-     },
-     {
-      "name": "Austin Reaves",
-      "status": "Day-To-Day",
-      "detail": "Reaves (illness) is listed as questionable for Sunday's game against the Grizzlies.",
-      "rating": 1.44,
-      "rated": true
      }
     ]
    },
@@ -3139,13 +3137,6 @@
      "last_date": "2026-12-26"
     },
     "starters": [
-     {
-      "name": "Kris Murray",
-      "pos": "F",
-      "rating": -0.42,
-      "rated": true,
-      "questionable": true
-     },
      {
       "name": "Cedric Coward",
       "pos": "F",
@@ -3173,22 +3164,22 @@
       "rating": 3.65,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Jerami Grant",
       "pos": "F",
       "rating": -1.34,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Scotty Pippen Jr.",
       "pos": "G",
       "rating": -0.19,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Isaiah Stewart",
@@ -3228,10 +3219,10 @@
     ],
     "injuries": [
      {
-      "name": "Scotty Pippen Jr.",
-      "status": "Day-To-Day",
-      "detail": "Pippen (back) is listed as questionable for Sunday's game against the Lakers.",
-      "rating": -0.19,
+      "name": "Kris Murray",
+      "status": "Out",
+      "detail": "Murray (back) is out for Sunday's game against the Lakers.",
+      "rating": -0.42,
       "rated": true
      },
      {
@@ -3239,13 +3230,6 @@
       "status": "Out",
       "detail": "Post (ankle) has been ruled out for Sunday's game against the Lakers.",
       "rating": -0.52,
-      "rated": true
-     },
-     {
-      "name": "Kris Murray",
-      "status": "Day-To-Day",
-      "detail": "Murray (back) is listed as questionable for Sunday's game against the Lakers.",
-      "rating": -0.42,
       "rated": true
      },
      {
@@ -3286,28 +3270,28 @@
     ]
    },
    "model": {
-    "home": 0.6992,
-    "away": 0.3008
+    "home": 0.7118,
+    "away": 0.2882
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff noG": 124.43,
-    "Starters Mean rtg Diff": 0.458,
-    "Bench Mean rtg Diff": 0.377,
-    "Bench Std Diff": 0.124,
-    "Starters Std Diff": 0.043
+    "Starters Mean rtg Diff": 0.642,
+    "Bench Mean rtg Diff": 0.309,
+    "Bench Std Diff": 0.052,
+    "Starters Std Diff": -0.13
    },
    "parts": {
-    "margin": 6.1
+    "margin": 6.55
    },
    "books": {
     "draftkings": {
-     "home": 0.4705,
-     "away": 0.5295,
-     "ml_home": 104,
-     "ml_away": -123,
-     "updated": "2026-12-28T01:03:29Z"
+     "home": 0.5316,
+     "away": 0.4684,
+     "ml_home": -124,
+     "ml_away": 105,
+     "updated": "2026-12-28T01:41:22Z"
     }
    }
   }
