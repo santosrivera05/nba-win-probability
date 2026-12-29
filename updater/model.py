@@ -155,11 +155,16 @@ def shrink(p, prior):
     return p
 
 
-# ------------------------------------------------------------------ Elo (noG)
+# ------------------------------------------------------------------ Elo
 def _expected(r0, ropp, home):
     if home:
         return round(1 / (1 + 10 ** ((ropp - (r0 + C.ELO_HOME_ADV)) / 400)), 2)
     return round(1 / (1 + 10 ** (((ropp + C.ELO_HOME_ADV) - r0) / 400)), 2)
+
+
+def _mov_mult(mov, winner_edge):
+    """FiveThirtyEight margin-of-victory multiplier; winner_edge = winner's Elo minus loser's, incl. home advantage."""
+    return ((mov + 3) ** 0.8) / (7.5 + 0.006 * winner_edge)
 
 
 def run_elo(seed, games):
@@ -171,8 +176,10 @@ def run_elo(seed, games):
     for r in games.itertuples():
         rh, ra = elo.setdefault(r.home, 1500.0), elo.setdefault(r.away, 1500.0)
         wh = int(r.home_pts > r.away_pts)
-        elo[r.home] = round(rh + C.ELO_K * (wh - _expected(rh, ra, True)), 2)
-        elo[r.away] = round(ra + C.ELO_K * ((1 - wh) - _expected(ra, rh, False)), 2)
+        k = C.ELO_K * (_mov_mult(abs(r.home_pts - r.away_pts), (rh + C.ELO_HOME_ADV - ra) if wh else (ra - (rh + C.ELO_HOME_ADV)))
+                       if C.ELO_USE_G else 1.0)
+        elo[r.home] = round(rh + k * (wh - _expected(rh, ra, True)), 2)
+        elo[r.away] = round(ra + k * ((1 - wh) - _expected(ra, rh, False)), 2)
         hist.append((r.date, r.home, rh, elo[r.home]))
         hist.append((r.date, r.away, ra, elo[r.away]))
     return elo, hist
@@ -241,7 +248,7 @@ def _agg(vals, prefix):
 def features(home_r, away_r, home_bench_r, away_bench_r, elo_h, elo_a, hb2b, ab2b):
     H = {**_agg(home_r, "Starters"), **_agg(home_bench_r, "Bench")}
     A = {**_agg(away_r, "Starters"), **_agg(away_bench_r, "Bench")}
-    f = {"AB2B": ab2b, "HB2B": hb2b, "Elo Diff noG": elo_h - elo_a}
+    f = {"AB2B": ab2b, "HB2B": hb2b, "Elo Diff G": elo_h - elo_a}
     for k in H:
         f[k + (" Diff" if "Std" in k else " rtg Diff")] = H[k] - A[k]
     return f

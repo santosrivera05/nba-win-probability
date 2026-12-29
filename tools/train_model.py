@@ -3,7 +3,7 @@
 Point-margin model (Santos's choice, 2026-12-23): ridge regression (alpha 1, standardised features) predicts the home
 point margin from the 7 features; a 1-variable logistic regression maps predicted margin to P(home win).
 
-    python tools/train_model.py path/to/game_winner_dataset_rolling.csv
+    python tools/train_model.py path/to/game_winner_dataset_rolling_def_mpw_eloG30.csv
 """
 import json, os, sys
 import numpy as np, pandas as pd
@@ -13,7 +13,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'seeds')
-F = ['AB2B', 'HB2B', 'Elo Diff noG', 'Starters Mean rtg Diff', 'Bench Mean rtg Diff', 'Bench Std Diff', 'Starters Std Diff']
+F = ['AB2B', 'HB2B', 'Elo Diff G', 'Starters Mean rtg Diff', 'Bench Mean rtg Diff', 'Bench Std Diff', 'Starters Std Diff']
 d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else 'game_winner_dataset_rolling.csv').sort_values(['date', 'game_id']).reset_index(drop=True)
 y, margin = d.Winner, d.home_pts - d.away_pts
 

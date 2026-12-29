@@ -24,9 +24,9 @@ Each run:
    (DWS/OWS scaled to an 82-game pace; `adj_fg_pct_matchup` = (2PM x 0.5 / league 2P% + 3PM x 0.5 / league 3P%) / FGA
    of shots defended, 20+ FGA defended, else league average), re-centres each half to a minutes-weighted mean of 0, then
    shrinks toward last season's rating (`seeds/prior_ratings_2027.csv`, the end-of-2025-26 ratings from the rolling
-   training chain): w = minutes / (minutes + k), k = 850 offense, 1200 defense for returning players (prior moved for
-   age and team changes), 390 / 290 for new players (prior = 25th percentile). Same settings the game model was trained with.
-4. Runs Elo (K 20, home advantage 60, no margin multiplier) from the end of 2025-26, regressed 25% to 1500.
+   training chain): w = minutes / (minutes + k), k = 850 offense, 1090 defense for returning players (prior moved for
+   age and team changes), 390 / 250 for new players (prior = 25th percentile). Same settings the game model was trained with.
+4. Runs Elo (K 30, home advantage 60, FiveThirtyEight margin-of-victory multiplier G) from the end of 2025-26, regressed 25% to 1500.
 5. Projects lineups: last game's starters minus players ESPN lists as Out (next-most-used player fills in); bench =
    non-starters with 5+ minutes in 3 of the last 5 games.
 6. Builds the 7 model features (home - away) and the win probability: ridge regression predicts the home point margin,
@@ -49,6 +49,6 @@ python -m http.server -d site 8000                  # open http://localhost:8000
 ```
 
 ## Files
-- `seeds/elo_end_2025-26.json`: team Elo after the 2025-26 playoffs (from game_winner/tlogs.txt).
+- `seeds/elo_end_2025-26.json`: team Elo (K 30 with G) after the 2025-26 playoffs (from game_winner/tlogs.txt).
 - `seeds/prior_ratings_2026.csv`: 2025-26 shrunk off/def RAPTOR by NBA player id (from raptor_shrunk.csv + match.csv).
 - `updater/config.py`: model coefficients, RAPTOR formulas, shrinkage and lineup settings.
