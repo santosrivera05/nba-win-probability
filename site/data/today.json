@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "updated": "2026-12-28 18:45 EST",
+ "updated": "2026-12-28 22:48 EST",
  "season": "2026-27",
  "games_played": 478,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "454",
+ "odds_remaining": "453",
  "record": {
   "games": 478,
   "through": "2026-12-27",
@@ -30,8 +30,8 @@
    "arena": "Scotiabank Arena",
    "city": "Toronto",
    "label": "",
-   "status": "12/28 - 7:30 PM EST",
-   "state": "pre",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "TOR",
     "city": "Toronto",
@@ -266,12 +266,10 @@
    "books": {
     "draftkings": {
      "home": 0.616,
-     "away": 0.384,
-     "ml_home": -179,
-     "ml_away": 150,
-     "updated": "2026-12-28T23:45:35Z"
+     "away": 0.384
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910208",
@@ -279,8 +277,8 @@
    "arena": "TD Garden",
    "city": "Boston",
    "label": "",
-   "status": "12/28 - 8:00 PM EST",
-   "state": "pre",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "BOS",
     "city": "Boston",
@@ -508,12 +506,10 @@
    "books": {
     "draftkings": {
      "home": 0.7707,
-     "away": 0.2293,
-     "ml_home": -405,
-     "ml_away": 319,
-     "updated": "2026-12-28T23:45:35Z"
+     "away": 0.2293
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910209",
@@ -521,8 +517,8 @@
    "arena": "Mortgage Matchup Center",
    "city": "Phoenix",
    "label": "",
-   "status": "12/28 - 9:00 PM EST",
-   "state": "pre",
+   "status": "6.7 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "PHX",
     "city": "Phoenix",
@@ -717,6 +713,13 @@
     ],
     "injuries": [
      {
+      "name": "Stephen Curry",
+      "status": "Out",
+      "detail": "The Warriors announced Monday that Curry has been diagnosed with a right knee bone bruise and is considered day-to-day.",
+      "rating": 6.84,
+      "rated": true
+     },
+     {
       "name": "Draymond Green",
       "status": "Out",
       "detail": "Green will not play in Monday's game against the Suns, Danny Emerman of SFStandard.com reports.",
@@ -735,13 +738,6 @@
       "status": "Out",
       "detail": "Horford will not play in Monday's game against the Suns for rest purposes, Nick Friedell of The Athletic reports.",
       "rating": 0.68,
-      "rated": true
-     },
-     {
-      "name": "Stephen Curry",
-      "status": "Out",
-      "detail": "Curry hyperextended his right knee during Sunday's game against the Timberwolves and is out for Monday's game against the Suns, Anthony Slater of ESPN.com reports.",
-      "rating": 6.84,
       "rated": true
      },
      {
@@ -786,12 +782,10 @@
    "books": {
     "draftkings": {
      "home": 0.7512,
-     "away": 0.2488,
-     "ml_home": -359,
-     "ml_away": 286,
-     "updated": "2026-12-28T23:45:35Z"
+     "away": 0.2488
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910210",
@@ -799,8 +793,8 @@
    "arena": "Ball Arena",
    "city": "Denver",
    "label": "",
-   "status": "12/28 - 10:30 PM EST",
-   "state": "pre",
+   "status": "10:13 - 1st",
+   "state": "in",
    "home": {
     "abbr": "DEN",
     "city": "Denver",
@@ -871,13 +865,6 @@
       "questionable": false
      },
      {
-      "name": "Rui Hachimura",
-      "pos": "F",
-      "rating": -2.94,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Marvin Bagley III",
       "pos": "F",
       "rating": -0.03,
@@ -894,6 +881,13 @@
     ],
     "injuries": [
      {
+      "name": "Rui Hachimura",
+      "status": "Out",
+      "detail": "Hachimura (illness) is out for Monday's matchup with Minnesota.",
+      "rating": -2.94,
+      "rated": true
+     },
+     {
       "name": "Trevon Brazile",
       "status": "Out",
       "detail": "Brazile (thumb) has been ruled out for Monday's game against Minnesota.",
@@ -905,13 +899,6 @@
       "status": "Out",
       "detail": "Jones (thumb) has been ruled out for Monday's game against the Timberwolves.",
       "rating": -2.07,
-      "rated": true
-     },
-     {
-      "name": "Rui Hachimura",
-      "status": "Day-To-Day",
-      "detail": "Hachimura (illness) is doubtful for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",
-      "rating": -2.94,
       "rated": true
      }
     ]
@@ -1033,22 +1020,20 @@
     "HB2B": 1.0,
     "Elo Diff noG": 22.86,
     "Starters Mean rtg Diff": 1.276,
-    "Bench Mean rtg Diff": 0.298,
-    "Bench Std Diff": 1.241,
+    "Bench Mean rtg Diff": 0.645,
+    "Bench Std Diff": 1.15,
     "Starters Std Diff": 2.426
    },
    "parts": {
-    "margin": 5.8
+    "margin": 6.15
    },
    "books": {
     "draftkings": {
      "home": 0.6775,
-     "away": 0.3225,
-     "ml_home": -239,
-     "ml_away": 198,
-     "updated": "2026-12-28T23:45:35Z"
+     "away": 0.3225
     }
-   }
+   },
+   "pregame": true
   }
  ]
 }
