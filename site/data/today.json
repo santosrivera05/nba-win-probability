@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "updated": "2026-12-28 22:48 EST",
+ "updated": "2026-12-28 23:50 EST",
  "season": "2026-27",
  "games_played": 478,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "453",
+ "odds_remaining": "452",
  "record": {
   "games": 478,
   "through": "2026-12-27",
@@ -517,8 +517,8 @@
    "arena": "Mortgage Matchup Center",
    "city": "Phoenix",
    "label": "",
-   "status": "6.7 - 3rd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "PHX",
     "city": "Phoenix",
@@ -697,13 +697,6 @@
       "questionable": false
      },
      {
-      "name": "Will Richard",
-      "pos": "G",
-      "rating": -1.62,
-      "rated": true,
-      "questionable": false
-     },
-     {
       "name": "Georges Niang",
       "pos": "F",
       "rating": -4.29,
@@ -712,6 +705,13 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Will Richard",
+      "status": "Out",
+      "detail": "Richard won't return to Monday's game against the Suns due to lower back soreness.",
+      "rating": -1.62,
+      "rated": true
+     },
      {
       "name": "Stephen Curry",
       "status": "Out",
@@ -772,12 +772,12 @@
     "HB2B": 0.0,
     "Elo Diff noG": 33.31,
     "Starters Mean rtg Diff": 0.118,
-    "Bench Mean rtg Diff": 1.49,
-    "Bench Std Diff": -0.633,
+    "Bench Mean rtg Diff": 1.84,
+    "Bench Std Diff": -0.841,
     "Starters Std Diff": 0.299
    },
    "parts": {
-    "margin": 5.6
+    "margin": 5.93
    },
    "books": {
     "draftkings": {
@@ -793,7 +793,7 @@
    "arena": "Ball Arena",
    "city": "Denver",
    "label": "",
-   "status": "10:13 - 1st",
+   "status": "Halftime",
    "state": "in",
    "home": {
     "abbr": "DEN",
