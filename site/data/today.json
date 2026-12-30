@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 20:59 EST",
+ "updated": "2026-12-29 22:41 EST",
  "season": "2026-27",
  "games_played": 482,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "450",
+ "odds_remaining": "449",
  "record": {
   "games": 482,
   "through": "2026-12-28",
@@ -30,8 +30,8 @@
    "arena": "State Farm Arena",
    "city": "Atlanta",
    "label": "",
-   "status": "7:35 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "ATL",
     "city": "Atlanta",
@@ -285,8 +285,8 @@
    "arena": "Spectrum Center",
    "city": "Charlotte",
    "label": "",
-   "status": "End of 3rd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "CHA",
     "city": "Charlotte",
@@ -561,8 +561,8 @@
    "arena": "Gainbridge Fieldhouse",
    "city": "Indianapolis",
    "label": "",
-   "status": "9:44 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "IND",
     "city": "Indiana",
@@ -851,7 +851,7 @@
    "arena": "American Airlines Center",
    "city": "Dallas",
    "label": "",
-   "status": "6:39 - 2nd",
+   "status": "2:28 - 4th",
    "state": "in",
    "home": {
     "abbr": "DAL",
@@ -1119,8 +1119,8 @@
    "arena": "FedExForum",
    "city": "Memphis",
    "label": "",
-   "status": "3:58 - 2nd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "MEM",
     "city": "Memphis",
@@ -1423,8 +1423,8 @@
    "arena": "Paycom Center",
    "city": "Oklahoma City",
    "label": "",
-   "status": "1:53 - 2nd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "OKC",
     "city": "Oklahoma City",
@@ -1706,8 +1706,8 @@
    "arena": "Moda Center",
    "city": "Portland",
    "label": "",
-   "status": "12/29 - 10:00 PM EST",
-   "state": "pre",
+   "status": "End of 1st",
+   "state": "in",
    "home": {
     "abbr": "POR",
     "city": "Portland",
@@ -1957,12 +1957,10 @@
    "books": {
     "draftkings": {
      "home": 0.7518,
-     "away": 0.2482,
-     "ml_home": -360,
-     "ml_away": 287,
-     "updated": "2026-12-30T01:59:24Z"
+     "away": 0.2482
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910218",
@@ -1970,8 +1968,8 @@
    "arena": "Golden 1 Center",
    "city": "Sacramento",
    "label": "",
-   "status": "12/29 - 10:00 PM EST",
-   "state": "pre",
+   "status": "End of 1st",
+   "state": "in",
    "home": {
     "abbr": "SAC",
     "city": "Sacramento",
@@ -2117,7 +2115,7 @@
       "pos": "C",
       "rating": 1.25,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Tyrese Maxey",
@@ -2147,7 +2145,7 @@
       "pos": "F",
       "rating": 2.87,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Kentavious Caldwell-Pope",
@@ -2187,20 +2185,6 @@
       "rated": true
      },
      {
-      "name": "Joel Embiid",
-      "status": "Day-To-Day",
-      "detail": "Embiid (ankle) is listed as questionable for Tuesday's game against the Kings.",
-      "rating": 1.25,
-      "rated": true
-     },
-     {
-      "name": "LeBron James",
-      "status": "Day-To-Day",
-      "detail": "James (back) is listed as questionable for Tuesday's game against the Kings.",
-      "rating": 2.87,
-      "rated": true
-     },
-     {
       "name": "Ariel Hukporti",
       "status": "Out",
       "detail": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN.",
@@ -2228,12 +2212,10 @@
    "books": {
     "draftkings": {
      "home": 0.2489,
-     "away": 0.7511,
-     "ml_home": 286,
-     "ml_away": -358,
-     "updated": "2026-12-30T01:59:24Z"
+     "away": 0.7511
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910219",
@@ -2336,13 +2318,6 @@
     ],
     "injuries": [
      {
-      "name": "Luka Doncic",
-      "status": "Day-To-Day",
-      "detail": "Doncic (quadriceps) is listed as questionable for Tuesday's game against the Rockets.",
-      "rating": 8.53,
-      "rated": true
-     },
-     {
       "name": "Cameron Carr",
       "status": "Out",
       "detail": "Carr (hip) is out for Tuesday's game against the Rockets.",
@@ -2407,13 +2382,6 @@
     ],
     "bench": [
      {
-      "name": "Tari Eason",
-      "pos": "F",
-      "rating": 1.05,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Marcus Smart",
       "pos": "G",
       "rating": -1.26,
@@ -2459,36 +2427,36 @@
     "injuries": [
      {
       "name": "Tari Eason",
-      "status": "Day-To-Day",
-      "detail": "Eason (thigh) is questionable for Tuesday's game against the Lakers.",
+      "status": "Out",
+      "detail": "Eason (thigh) has been ruled out for Tuesday's game against the Lakers, Benjamin Royer of The Orange County Register reports.",
       "rating": 1.05,
       "rated": true
      }
     ]
    },
    "model": {
-    "home": 0.3976,
-    "away": 0.6024
+    "home": 0.4055,
+    "away": 0.5945
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff G": -57.83,
     "Starters Mean rtg Diff": -1.65,
-    "Bench Mean rtg Diff": -0.126,
-    "Bench Std Diff": -0.969,
+    "Bench Mean rtg Diff": 0.148,
+    "Bench Std Diff": -1.033,
     "Starters Std Diff": -0.278
    },
    "parts": {
-    "margin": -3.16
+    "margin": -2.91
    },
    "books": {
     "draftkings": {
-     "home": 0.4486,
-     "away": 0.5514,
-     "ml_home": 114,
-     "ml_away": -135,
-     "updated": "2026-12-30T01:59:24Z"
+     "home": 0.4705,
+     "away": 0.5295,
+     "ml_home": 104,
+     "ml_away": -123,
+     "updated": "2026-12-30T03:40:51Z"
     }
    }
   }
