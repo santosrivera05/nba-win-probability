@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 15:32 EST",
+ "updated": "2026-12-29 20:59 EST",
  "season": "2026-27",
  "games_played": 482,
  "books": {
@@ -10,7 +10,7 @@
   "hustle": true,
   "matchup": true
  },
- "odds_remaining": "451",
+ "odds_remaining": "450",
  "record": {
   "games": 482,
   "through": "2026-12-28",
@@ -30,8 +30,8 @@
    "arena": "State Farm Arena",
    "city": "Atlanta",
    "label": "",
-   "status": "12/29 - 7:00 PM EST",
-   "state": "pre",
+   "status": "7:35 - 4th",
+   "state": "in",
    "home": {
     "abbr": "ATL",
     "city": "Atlanta",
@@ -99,7 +99,7 @@
       "pos": "F",
       "rating": -1.01,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Jock Landale",
@@ -117,13 +117,6 @@
      }
     ],
     "injuries": [
-     {
-      "name": "CJ McCollum",
-      "status": "Out",
-      "detail": "McCollum (calf) has been upgraded to probable for Tuesday's game against the Bulls, Kevin Chouinard of the Hawks' official site reports.",
-      "rating": -0.31,
-      "rated": true
-     },
      {
       "name": "Mouhamed Gueye",
       "status": "Out",
@@ -143,13 +136,6 @@
       "status": "Out",
       "detail": "Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked On Podcast Network reports.",
       "rating": 2.1,
-      "rated": true
-     },
-     {
-      "name": "Corey Kispert",
-      "status": "Day-To-Day",
-      "detail": "Kispert (personal) is listed as questionable for Tuesday's game against Chicago.",
-      "rating": -1.01,
       "rated": true
      },
      {
@@ -205,7 +191,7 @@
       "pos": "C",
       "rating": 0.62,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Norman Powell",
@@ -249,7 +235,7 @@
       "pos": "F",
       "rating": -0.47,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Leonard Miller",
@@ -260,20 +246,6 @@
      }
     ],
     "injuries": [
-     {
-      "name": "Zach Collins",
-      "status": "Day-To-Day",
-      "detail": "Collins (illness) has been downgraded to questionable for Tuesday's game at Atlanta.",
-      "rating": -0.47,
-      "rated": true
-     },
-     {
-      "name": "Nic Claxton",
-      "status": "Day-To-Day",
-      "detail": "Claxton (foot) has been upgraded to probable for Tuesday's game at Atlanta.",
-      "rating": 0.62,
-      "rated": true
-     },
      {
       "name": "Jalen Smith",
       "status": "Out",
@@ -302,12 +274,10 @@
    "books": {
     "draftkings": {
      "home": 0.6568,
-     "away": 0.3432,
-     "ml_home": -216,
-     "ml_away": 180,
-     "updated": "2026-12-29T20:32:15Z"
+     "away": 0.3432
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910212",
@@ -315,8 +285,8 @@
    "arena": "Spectrum Center",
    "city": "Charlotte",
    "label": "",
-   "status": "12/29 - 7:00 PM EST",
-   "state": "pre",
+   "status": "End of 3rd",
+   "state": "in",
    "home": {
     "abbr": "CHA",
     "city": "Charlotte",
@@ -377,7 +347,7 @@
       "pos": "C",
       "rating": -0.73,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Christian Anderson",
@@ -421,20 +391,6 @@
       "status": "Out",
       "detail": "White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte.",
       "rating": -0.03,
-      "rated": true
-     },
-     {
-      "name": "Moussa Diabate",
-      "status": "Out",
-      "detail": "Diabate (concussion-like symptoms) is listed as probable for Tuesday's game against Orlando.",
-      "rating": 1.08,
-      "rated": true
-     },
-     {
-      "name": "Naz Reid",
-      "status": "Day-To-Day",
-      "detail": "Reid (right patellar tendinopathy) is probable for Tuesday's game against Orlando.",
-      "rating": -0.73,
       "rated": true
      }
     ]
@@ -594,12 +550,10 @@
    "books": {
     "draftkings": {
      "home": 0.5176,
-     "away": 0.4824,
-     "ml_home": -117,
-     "ml_away": -101,
-     "updated": "2026-12-29T20:32:15Z"
+     "away": 0.4824
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910213",
@@ -607,8 +561,8 @@
    "arena": "Gainbridge Fieldhouse",
    "city": "Indianapolis",
    "label": "",
-   "status": "12/29 - 7:00 PM EST",
-   "state": "pre",
+   "status": "9:44 - 4th",
+   "state": "in",
    "home": {
     "abbr": "IND",
     "city": "Indiana",
@@ -669,7 +623,7 @@
       "pos": "F",
       "rating": 0.24,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Aaron Nesmith",
@@ -715,20 +669,6 @@
      }
     ],
     "injuries": [
-     {
-      "name": "Jarace Walker",
-      "status": "Day-To-Day",
-      "detail": "Walker (illness) is listed as questionable for Tuesday's game against the Clippers.",
-      "rating": -2.97,
-      "rated": true
-     },
-     {
-      "name": "Pascal Siakam",
-      "status": "Day-To-Day",
-      "detail": "Siakam (personal reasons) is questionable for Tuesday's game against the Clippers.",
-      "rating": 0.24,
-      "rated": true
-     },
      {
       "name": "Tyrese Haliburton",
       "status": "Out",
@@ -819,7 +759,7 @@
       "pos": "F",
       "rating": -2.34,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Gradey Dick",
@@ -859,23 +799,9 @@
     ],
     "injuries": [
      {
-      "name": "Baba Miller",
-      "status": "Day-To-Day",
-      "detail": "Miller (foot) has been upgraded to probable for Tuesday's game at Indiana.",
-      "rating": -2.34,
-      "rated": true
-     },
-     {
-      "name": "Isaiah Jackson",
-      "status": "Out",
-      "detail": "Jackson (illness) has been upgraded to probable for Tuesday's game against Indiana, per the Clippers' official injury report.",
-      "rating": 0.06,
-      "rated": true
-     },
-     {
       "name": "Darius Garland",
-      "status": "Day-To-Day",
-      "detail": "Garland (ankle) has been downgraded to doubtful for Tuesday's game against Indiana, per the Clippers' official injury report.",
+      "status": "Out",
+      "detail": "Garland (ankle) has been ruled out for Tuesday's game at Indiana.",
       "rating": -0.54,
       "rated": true
      },
@@ -914,12 +840,10 @@
    "books": {
     "draftkings": {
      "home": 0.7498,
-     "away": 0.2502,
-     "ml_home": -355,
-     "ml_away": 284,
-     "updated": "2026-12-29T20:32:15Z"
+     "away": 0.2502
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910214",
@@ -927,8 +851,8 @@
    "arena": "American Airlines Center",
    "city": "Dallas",
    "label": "",
-   "status": "12/29 - 8:00 PM EST",
-   "state": "pre",
+   "status": "6:39 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "DAL",
     "city": "Dallas",
@@ -1184,12 +1108,10 @@
    "books": {
     "draftkings": {
      "home": 0.4727,
-     "away": 0.5273,
-     "ml_home": 103,
-     "ml_away": -122,
-     "updated": "2026-12-29T20:32:15Z"
+     "away": 0.5273
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910215",
@@ -1197,8 +1119,8 @@
    "arena": "FedExForum",
    "city": "Memphis",
    "label": "",
-   "status": "12/29 - 8:00 PM EST",
-   "state": "pre",
+   "status": "3:58 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "MEM",
     "city": "Memphis",
@@ -1262,13 +1184,6 @@
       "questionable": false
      },
      {
-      "name": "Kris Murray",
-      "pos": "F",
-      "rating": -0.41,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Scotty Pippen Jr.",
       "pos": "G",
       "rating": -0.33,
@@ -1299,17 +1214,17 @@
     ],
     "injuries": [
      {
+      "name": "Kris Murray",
+      "status": "Out",
+      "detail": "Murray (back) has been ruled out for Tuesday's game against the Spurs.",
+      "rating": -0.41,
+      "rated": true
+     },
+     {
       "name": "Quinten Post",
       "status": "Out",
       "detail": "Post (ankle) has been ruled out for Tuesday's game against the Spurs.",
       "rating": -0.43,
-      "rated": true
-     },
-     {
-      "name": "Kris Murray",
-      "status": "Day-To-Day",
-      "detail": "Murray (back) is questionable for Tuesday's game versus the Spurs.",
-      "rating": -0.41,
       "rated": true
      },
      {
@@ -1416,7 +1331,7 @@
       "pos": "F",
       "rating": 11.67,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Tobias Harris",
@@ -1448,20 +1363,6 @@
      }
     ],
     "injuries": [
-     {
-      "name": "Jordan McLaughlin",
-      "status": "Day-To-Day",
-      "detail": "McLaughlin (illness) is questionable for Tuesday's game against the Grizzlies.",
-      "rating": -0.37,
-      "rated": true
-     },
-     {
-      "name": "Victor Wembanyama",
-      "status": "Day-To-Day",
-      "detail": "Wembanyama (left ankle sprain) is questionable for Tuesday's game against the Grizzlies.",
-      "rating": 11.67,
-      "rated": true
-     },
      {
       "name": "Maliq Brown",
       "status": "Day-To-Day",
@@ -1501,22 +1402,20 @@
     "HB2B": 0.0,
     "Elo Diff G": -188.55,
     "Starters Mean rtg Diff": -1.314,
-    "Bench Mean rtg Diff": -0.942,
-    "Bench Std Diff": -4.218,
+    "Bench Mean rtg Diff": -0.947,
+    "Bench Std Diff": -4.122,
     "Starters Std Diff": 1.307
    },
    "parts": {
-    "margin": -5.07
+    "margin": -5.05
    },
    "books": {
     "draftkings": {
      "home": 0.3918,
-     "away": 0.6082,
-     "ml_home": 145,
-     "ml_away": -173,
-     "updated": "2026-12-29T20:32:15Z"
+     "away": 0.6082
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910216",
@@ -1524,8 +1423,8 @@
    "arena": "Paycom Center",
    "city": "Oklahoma City",
    "label": "",
-   "status": "12/29 - 8:00 PM EST",
-   "state": "pre",
+   "status": "1:53 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "OKC",
     "city": "Oklahoma City",
@@ -1796,12 +1695,10 @@
    "books": {
     "draftkings": {
      "home": 0.8267,
-     "away": 0.1733,
-     "ml_home": -620,
-     "ml_away": 454,
-     "updated": "2026-12-29T20:32:15Z"
+     "away": 0.1733
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910217",
@@ -1848,7 +1745,7 @@
       "pos": "C",
       "rating": 4.56,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Ja Morant",
@@ -1903,20 +1800,6 @@
      }
     ],
     "injuries": [
-     {
-      "name": "Damian Lillard",
-      "status": "Out",
-      "detail": "Lillard (calf), who remains listed as questionable, has been cleared to return to game action by the NBA's Fitness-to-Play Panel and is aiming to return Tuesday against the Nets, Chris Haynes of NBA T",
-      "rating": 3.05,
-      "rated": true
-     },
-     {
-      "name": "Donovan Clingan",
-      "status": "Day-To-Day",
-      "detail": "Clingan (ankle) is listed as questionable for Tuesday's game against the Nets.",
-      "rating": 4.56,
-      "rated": true
-     },
      {
       "name": "Vit Krejci",
       "status": "Out",
@@ -2073,11 +1956,11 @@
    },
    "books": {
     "draftkings": {
-     "home": 0.7574,
-     "away": 0.2426,
-     "ml_home": -373,
-     "ml_away": 296,
-     "updated": "2026-12-29T20:32:15Z"
+     "home": 0.7518,
+     "away": 0.2482,
+     "ml_home": -360,
+     "ml_away": 287,
+     "updated": "2026-12-30T01:59:24Z"
     }
    }
   },
@@ -2237,13 +2120,6 @@
       "questionable": true
      },
      {
-      "name": "Jaylen Brown",
-      "pos": "G",
-      "rating": 0.36,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Tyrese Maxey",
       "pos": "G",
       "rating": 4.26,
@@ -2256,16 +2132,16 @@
       "rating": 0.84,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Dean Wade",
       "pos": "F",
       "rating": -0.29,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "LeBron James",
       "pos": "F",
@@ -2305,8 +2181,8 @@
     "injuries": [
      {
       "name": "Jaylen Brown",
-      "status": "Day-To-Day",
-      "detail": "Brown (hamstring) is questionable for Tuesday's game against Sacramento due to left hamstring injury management.",
+      "status": "Out",
+      "detail": "Brown (left hamstring) is out for Tuesday's game against Sacramento, per Kris Rhim of ESPN.com.",
       "rating": 0.36,
       "rated": true
      },
@@ -2334,28 +2210,28 @@
     ]
    },
    "model": {
-    "home": 0.1905,
-    "away": 0.8095
+    "home": 0.2006,
+    "away": 0.7994
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff G": -271.7,
-    "Starters Mean rtg Diff": -3.304,
-    "Bench Mean rtg Diff": -1.853,
-    "Bench Std Diff": -1.228,
-    "Starters Std Diff": -0.574
+    "Starters Mean rtg Diff": -3.174,
+    "Bench Mean rtg Diff": -1.688,
+    "Bench Std Diff": -1.377,
+    "Starters Std Diff": -0.672
    },
    "parts": {
-    "margin": -10.73
+    "margin": -10.26
    },
    "books": {
     "draftkings": {
-     "home": 0.2327,
-     "away": 0.7673,
-     "ml_home": 313,
-     "ml_away": -396,
-     "updated": "2026-12-29T20:32:15Z"
+     "home": 0.2489,
+     "away": 0.7511,
+     "ml_home": 286,
+     "ml_away": -358,
+     "updated": "2026-12-30T01:59:24Z"
     }
    }
   },
@@ -2535,7 +2411,7 @@
       "pos": "F",
       "rating": 1.05,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Marcus Smart",
@@ -2580,7 +2456,15 @@
       "questionable": false
      }
     ],
-    "injuries": []
+    "injuries": [
+     {
+      "name": "Tari Eason",
+      "status": "Day-To-Day",
+      "detail": "Eason (thigh) is questionable for Tuesday's game against the Lakers.",
+      "rating": 1.05,
+      "rated": true
+     }
+    ]
    },
    "model": {
     "home": 0.3976,
@@ -2600,11 +2484,11 @@
    },
    "books": {
     "draftkings": {
-     "home": 0.4846,
-     "away": 0.5154,
-     "ml_home": -102,
-     "ml_away": -116,
-     "updated": "2026-12-29T20:32:15Z"
+     "home": 0.4486,
+     "away": 0.5514,
+     "ml_home": 114,
+     "ml_away": -135,
+     "updated": "2026-12-30T01:59:24Z"
     }
    }
   }
