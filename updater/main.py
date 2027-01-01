@@ -12,8 +12,18 @@ from . import config as C, fetch as F, model as M
 from .names import norm
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE = os.path.join(ROOT, "data", "cache")
-SITE_DATA = os.path.join(ROOT, "site", "data")
+# DATA_DIR (set on the hosted backend, e.g. a Railway volume) holds data/ and site/data; seeds stay in the repo.
+DATA_ROOT = os.path.abspath(os.environ.get("DATA_DIR") or ROOT)
+DATA = os.path.join(DATA_ROOT, "data")
+CACHE = os.path.join(DATA, "cache")
+SITE_DATA = os.path.join(DATA_ROOT, "site", "data")
+# BBREF_MAX_AGE_H > 0 reuses a Basketball-Reference copy younger than that (the hosted backend's frequent pricing
+# runs); 0 fetches every run. NBA_STALE_HOURS: age past which the NBA.com copy gets a warning.
+BBREF_MAX_AGE_H = float(os.environ.get("BBREF_MAX_AGE_H", "0"))
+NBA_STALE_HOURS = float(os.environ.get("NBA_STALE_HOURS", "36"))
+# ODDS_SOURCE: "oddsapi" (The Odds API for every game) or "espn" (DraftKings line from ESPN, free; The Odds API only
+# fills games ESPN has no line for).
+ODDS_SOURCE = os.environ.get("ODDS_SOURCE", "oddsapi").lower()
 ET = ZoneInfo("America/New_York")
 WARN = []
 
@@ -22,9 +32,13 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
-def cached(name, fn, *args):
-    """Fetch and cache as CSV; on failure fall back to the last good copy so one flaky source doesn't stop the run."""
+def cached(name, fn, *args, max_age_h=0):
+    """Fetch and cache as CSV; on failure fall back to the last good copy so one flaky source doesn't stop the run.
+    With max_age_h > 0, a cached copy younger than that is used without fetching."""
     path = os.path.join(CACHE, name + ".csv")
+    if max_age_h > 0 and os.path.exists(path) and (time.time() - os.path.getmtime(path)) / 3600 < max_age_h:
+        log(f"{name}: cached copy is fresh, not fetching")
+        return pd.read_csv(path)
     try:
         df = fn(*args)
         df.to_csv(path, index=False)
@@ -99,6 +113,7 @@ def update_box_cache(games, path):
 
 
 LOCAL_NBA = os.path.expanduser(os.environ.get("NBA_LOCAL_DATA", "~/nba-data"))
+NBA_AGE = {}
 
 
 def local_nba(name):
@@ -113,9 +128,12 @@ def local_nba(name):
     df = pd.read_csv(path, dtype={"GAME_ID": str})
     if path != os.path.join(CACHE, name + ".csv"):
         df.to_csv(os.path.join(CACHE, name + ".csv"), index=False)
+        m = os.path.getmtime(path)          # keep the source's time, so the copy doesn't look fresher than it is
+        os.utime(os.path.join(CACHE, name + ".csv"), (m, m))
     age_h = (time.time() - os.path.getmtime(path)) / 3600
     log(f"{name}: {len(df)} rows from {path} ({age_h:.0f} h old)")
-    if age_h > 36:
+    NBA_AGE[name] = round(age_h, 1)
+    if age_h > NBA_STALE_HOURS:
         WARN.append(f"{name}: newest copy is {age_h / 24:.1f} days old")
     return df
 
@@ -130,14 +148,34 @@ def optional(name, fn, *args):
         return None
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="US Eastern date to price (default today)")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    run(args.date)
+
+
+def dk_lines(games_pre):
+    """DraftKings no-vig home probability per pre-game game id from ESPN (None where ESPN has no line)."""
+    out = {}
+    for g in games_pre:
+        try:
+            out[g] = F.espn_dk_close(g)
+        except Exception as e:
+            out[g] = None
+            WARN.append(f"ESPN DraftKings line {g}: {e}")
+    return out
+
+
+def run(date=None, bbref_max_age_h=None):
+    """One full update. Returns the warnings. Safe to call repeatedly in one process (the hosted backend)."""
+    WARN.clear()
+    NBA_AGE.clear()
+    bb_age = BBREF_MAX_AGE_H if bbref_max_age_h is None else bbref_max_age_h
     os.makedirs(CACHE, exist_ok=True)
     os.makedirs(SITE_DATA, exist_ok=True)
     now = dt.datetime.now(ET)
-    day = pd.Timestamp(args.date) if args.date else pd.Timestamp(now.date())
+    day = pd.Timestamp(date) if date else pd.Timestamp(now.date())
     day_s = day.strftime("%Y-%m-%d")
     log("pricing", day_s)
 
@@ -153,13 +191,14 @@ def main():
     box = [b for b in box if b["date"] < day_s]
 
     # ---------------- player ratings
-    pp = cached("bbref_per_poss", F.bbref, C.BBREF_YEAR, "per_poss")
-    ab = cached("bbref_advanced", F.bbref, C.BBREF_YEAR, "advanced")
-    tb = cached("bbref_totals", F.bbref, C.BBREF_YEAR, "totals")
+    pp = cached("bbref_per_poss", F.bbref, C.BBREF_YEAR, "per_poss", max_age_h=bb_age)
+    ab = cached("bbref_advanced", F.bbref, C.BBREF_YEAR, "advanced", max_age_h=bb_age)
+    tb = cached("bbref_totals", F.bbref, C.BBREF_YEAR, "totals", max_age_h=bb_age)
     hustle = local_nba(f"nba_hustle_{C.SEASON}")
     if hustle is None:
         hustle = optional("nba_hustle", F.player_hustle, C.SEASON)
     matchup = local_nba(f"nba_matchup_{C.SEASON}")
+    nba_behind = int(len(games) - matchup.GAME_ID.nunique()) if matchup is not None and "GAME_ID" in matchup else None
     inputs = M.build_inputs(pp, ab, tb, hustle, matchup, team_games)
     if hustle is not None and inputs.charges.isna().mean() > 0.3:
         WARN.append(f"{inputs.charges.isna().sum()} players without NBA hustle match")
@@ -179,13 +218,17 @@ def main():
     inj["key"] = inj.name.map(norm)
 
     # ---------------- odds
-    try:
-        odds_json, remaining = F.odds(os.environ.get("ODDS_API_KEY"), list(C.BOOKS))
-        if not os.environ.get("ODDS_API_KEY"):
-            WARN.append("ODDS_API_KEY not set: no sportsbook odds")
-    except Exception as e:
-        odds_json, remaining = [], None
-        WARN.append(f"odds: {e}")
+    pre_ids = [g.game_id for g in today.itertuples() if g.state in (None, "pre")] if len(today) else []
+    espn_dk = dk_lines(pre_ids) if ODDS_SOURCE == "espn" else {}
+    odds_json, remaining = [], None
+    need_api = ODDS_SOURCE != "espn" or any(v is None for v in espn_dk.values())
+    if need_api:
+        try:
+            odds_json, remaining = F.odds(os.environ.get("ODDS_API_KEY"), list(C.BOOKS))
+            if not os.environ.get("ODDS_API_KEY") and ODDS_SOURCE != "espn":
+                WARN.append("ODDS_API_KEY not set: no sportsbook odds")
+        except Exception as e:
+            WARN.append(f"odds: {e}")
 
     # ---------------- price today's games
     yesterday = (day - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
@@ -219,6 +262,9 @@ def main():
                        elo.get(g.home, 1500.0), elo.get(g.away, 1500.0), h["b2b"], a["b2b"])
         p_home, parts = ens.predict(f)
         books = M.book_probs(odds_json, g.home_name, g.away_name, C.BOOKS, g.time_utc)
+        if espn_dk.get(g.game_id) is not None:
+            q = espn_dk[g.game_id]
+            books["draftkings"] = {"home": round(q, 4), "away": round(1 - q, 4), "source": "espn"}
         out_games.append({"game_id": g.game_id, "time_utc": g.time_utc, "arena": g.arena, "city": g.arena_city,
                           "label": "", "status": g.status, "state": g.state, "home": h, "away": a,
                           "model": {"home": round(p_home, 4), "away": round(1 - p_home, 4)},
@@ -226,7 +272,7 @@ def main():
                           "books": books})
 
     # ---------------- games already under way: show the last pre-game numbers, not live odds
-    pred_path = os.path.join(ROOT, "data", "predictions.csv")
+    pred_path = os.path.join(DATA, "predictions.csv")
     prev_p = pd.read_csv(pred_path, dtype={"game_id": str}).sort_values("run_at").drop_duplicates("game_id", keep="last") \
         .set_index("game_id") if os.path.exists(pred_path) else pd.DataFrame()
     for g in out_games:
@@ -267,7 +313,7 @@ def main():
                "teams": team_table(games, elo, elo_hist, names_by_tri(games, today))},
               open(os.path.join(SITE_DATA, "teams.json"), "w"), default=_j)
 
-    rd_path = os.path.join(ROOT, "data", "ratings_daily.csv")
+    rd_path = os.path.join(DATA, "ratings_daily.csv")
     rd_old = pd.read_csv(rd_path) if os.path.exists(rd_path) else pd.DataFrame(columns=["date", "key", "total"])
     rd_old = rd_old[rd_old.date != day_s]
     prev = rd_old[rd_old.date == rd_old.date.max()].drop_duplicates("key").set_index("key").total if len(rd_old) else pd.Series(dtype=float)
@@ -301,13 +347,15 @@ def main():
 
     meta = {"date": day_s, "updated": now.strftime("%Y-%m-%d %H:%M %Z"), "season": C.SEASON,
             "games_played": int(len(games)), "books": C.BOOKS,
-            "sources": {"hustle": hustle is not None, "matchup": matchup is not None}, "odds_remaining": remaining,
+            "sources": {"hustle": hustle is not None, "matchup": matchup is not None,
+                        "nba_age_hours": dict(NBA_AGE), "nba_games_behind": nba_behind}, "odds_remaining": remaining,
             "record": record, "warnings": WARN}
     json.dump({**meta, "games": out_games}, open(os.path.join(SITE_DATA, "today.json"), "w"), indent=1, default=_j)
     json.dump({**meta, "players": players}, open(os.path.join(SITE_DATA, "ratings.json"), "w"), default=_j)
     log(f"wrote {len(out_games)} games, {len(players)} players; warnings: {len(WARN)}")
     for w in WARN:
         log("WARN", w)
+    return list(WARN)
 
 
 def _j(o):
@@ -407,7 +455,7 @@ def asof_ratings(R):
     seed = pd.read_csv(os.path.join(ROOT, C.ROLLING_SEED))
     prior = seed[seed.date == "prior"].set_index("key").total.to_dict()
     snaps = {d: dict(zip(g.key, g.total)) for d, g in seed[seed.date != "prior"].groupby("date")}
-    rd_path = os.path.join(ROOT, "data", "ratings_daily.csv")
+    rd_path = os.path.join(DATA, "ratings_daily.csv")
     if os.path.exists(rd_path):
         rd = pd.read_csv(rd_path)
         for d, g in rd[rd.date >= C.RATINGS_LIVE_FROM].groupby("date"):
@@ -471,7 +519,7 @@ def season_record(games, elo_hist, box, model, dk, R):
            "dk_logloss": round(ll(both.dk, both.y), 3) if len(both) else None,
            "model_correct_same": int(((both.p > 0.5) == both.y).sum()),
            "model_logloss_same": round(ll(both.p, both.y), 3) if len(both) else None}
-    t.round(4).to_csv(os.path.join(ROOT, "data", "season_picks.csv"), index=False)
+    t.round(4).to_csv(os.path.join(DATA, "season_picks.csv"), index=False)
     log(f"season record: model {out['model_correct']}/{out['games']}, DraftKings {out['dk_correct']}/{out['dk_games']}")
     return out, t
 

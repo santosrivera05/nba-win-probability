@@ -36,7 +36,40 @@ Each run:
 
 If a source fails, the last cached copy is used and a warning is written into `today.json`.
 
-## Setup
+## Live hosting (Railway backend + Render frontend)
+Replaces the Mac runner and GitHub Pages. The backend (`server/app.py`) runs the same updater on a schedule and serves
+the JSON; the frontend is the same `site/` folder, reading from the backend.
+
+**Backend, Railway (Hobby plan)**
+1. New project > Deploy from GitHub repo > this repo. Railway builds the `Dockerfile` (`railway.json` keeps one replica
+   and a `/health` check).
+2. Add a volume to the service, mounted at `/data`. The first start copies `data/` and `site/data/` onto it.
+3. Variables: `UPLOAD_TOKEN` (any long random string; needed to upload NBA.com data), optionally `ODDS_API_KEY`
+   (backup line source) and `ALLOWED_ORIGINS` (the Render address; default allows any site to read).
+4. Settings > Networking > Generate domain. Check `https://<domain>/api/status`.
+
+Jobs (US Eastern): 5 AM nightly rebuild with fresh Basketball-Reference stats; from 10 AM a pricing run every 15 minutes
+while games are still to tip, plus one about 5 minutes before each tip-off; live scores every 60 s while games are
+on. Once a game starts, its pick is frozen and the DraftKings line switches to ESPN's closing line. DraftKings lines
+come from ESPN (`ODDS_SOURCE=espn`); The Odds API only fills games ESPN has no line for.
+
+**NBA.com data** (NBA.com refuses cloud servers, so it is still pulled through the browser on your Mac):
+- `GET /api/nba/matchup/games` lists the NBA game ids already loaded.
+- `POST /api/nba/matchup?mode=append` with the new games' `boxscoredefensivev2` rows as CSV
+  (GAME_ID, PLAYER_ID, PLAYER_NAME, TEAM_ID, MFGM, MFGA, MFG3M, MFG3A).
+- `POST /api/nba/hustle` with the full `leaguehustlestatsplayer` season totals as CSV.
+- Both need the header `Authorization: Bearer <UPLOAD_TOKEN>` and start a rebuild. The site says how many games the
+  NBA.com stats cover; until the next upload the ratings use the latest copy.
+- `POST /api/run` (same header) starts a rebuild by hand.
+
+**Frontend, Render (free static site)**: New > Blueprint > this repo (`render.yaml`), then set `API_BASE` to the
+Railway address. The build writes it into `site/config.js`. With `API_BASE` empty (GitHub Pages) the page reads the
+JSON files next to it, as before.
+
+Run the backend locally: `pip install -r requirements.txt -r requirements-server.txt`, then
+`DATA_DIR=var UPLOAD_TOKEN=test uvicorn server.app:app --port 8000` and set `window.API_BASE = 'http://localhost:8000'`.
+
+## Setup (GitHub Pages + Mac runner)
 - Repository secret `ODDS_API_KEY` (Settings > Secrets and variables > Actions).
 - Settings > Pages > Source: GitHub Actions.
 - Run it by hand from Actions > Daily update > Run workflow.

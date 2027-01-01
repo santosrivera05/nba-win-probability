@@ -6,7 +6,9 @@
   const f2 = x => x == null ? '–' : (x < 0 ? '−' : '') + Math.abs(x).toFixed(2);
   const state = { today: null, results: [], day: 0, ratings: null, teams: null, open: new Set(), openGames: new Set(),
                   book: 'draftkings', sort: { key: 'total', dir: -1 } };
-  const getJSON = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  // API_BASE (config.js) points at the hosted backend; empty = the JSON files next to this page (GitHub Pages)
+  const API = (window.API_BASE || '').replace(/\/?$/, (window.API_BASE ? '/' : ''));
+  const getJSON = async (u) => { const r = await fetch(API + u, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 
   // ------------------------------------------------------------ routing
   function route() {
@@ -49,12 +51,46 @@
       state.today = await getJSON('data/today.json');
     } catch (e) {
       $('#updated').textContent = 'Could not load today\'s games.';
-      $('#games').innerHTML = `<div class="empty"><h2>No data yet</h2><p>The updater hasn't produced today's file. Try again shortly.</p></div>`;
+      $('#game-list').innerHTML = `<div class="empty"><h2>No data yet</h2><p>The updater hasn't produced today's file. Try again shortly.</p></div>`;
       return;
     }
     try { state.results = (await getJSON('data/results.json')).days || []; } catch (e) { state.results = []; }
     state.results = state.results.filter(d => d.date < state.today.date);
-    renderRecord(); renderDay();
+    renderRecord(); renderDataNote(); renderDay();
+    schedulePoll();
+  }
+
+  // ------------------------------------------------------------ live refresh: scores while games are on, new picks before tip
+  let pollTimer = null;
+  function pollDelay() {
+    const now = Date.now(), games = state.today?.games || [];
+    if (games.some(g => g.state === 'in')) return 30e3;
+    if (games.some(g => g.state === 'pre' && g.time_utc && new Date(g.time_utc) - now < 15 * 60e3)) return 60e3;
+    return 5 * 60e3;
+  }
+  function schedulePoll() {
+    if (!API) return;                      // static copy: files only change on redeploy
+    clearTimeout(pollTimer);
+    pollTimer = setTimeout(async () => {
+      try {
+        const t = await getJSON('data/today.json');
+        if (t.date !== state.today.date) { location.reload(); return; }
+        state.today = t;
+        if (state.day === 0 && !$('#view-games').hidden) renderDay();
+      } catch (e) { /* keep showing the last copy */ }
+      schedulePoll();
+    }, document.hidden ? 5 * 60e3 : pollDelay());
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && state.today) { clearTimeout(pollTimer); pollTimer = setTimeout(schedulePoll, 0); } });
+
+  // NBA.com tracking data (charges, contests, shots defended) is refreshed by hand, so say how current it is
+  function renderDataNote() {
+    const s = state.today.sources || {}, behind = s.nba_games_behind, n = state.today.games_played;
+    if (behind == null || !n) return;
+    const hrs = Math.max(0, ...Object.values(s.nba_age_hours || {}));
+    const txt = behind <= 0 ? `Defensive tracking stats from NBA.com are up to date (all ${n} games).`
+      : `Defensive tracking stats from NBA.com cover ${n - behind} of ${n} games so far; the rest of each rating is current.`;
+    $('#about-stats').insertAdjacentHTML('afterend', `<p class="fine${hrs > 72 ? ' warn' : ''}">${esc(txt)}</p>`);
   }
 
   function renderRecord() {
@@ -78,12 +114,15 @@
     const past = state.day > 0, d = past ? state.results[state.day - 1] : null;
     const date = past ? d.date : state.today.date;
     $('#games-title').textContent = dayFmt.format(new Date(date + 'T12:00:00Z'));
-    $('#updated').innerHTML = past ? 'Results' : `<span class="dot" aria-hidden="true"></span>Updated ${esc(state.today.updated)}`;
+    const upd = state.today.live_updated && state.today.live_updated > state.today.updated ? `Scores updated ${esc(state.today.live_updated.slice(11, 16))}` : `Updated ${esc(state.today.updated)}`;
+    $('#updated').innerHTML = past ? 'Results' : `<span class="dot" aria-hidden="true"></span>${upd}`;
     $('#day-prev').disabled = state.day >= state.results.length;
     $('#day-next').disabled = state.day === 0;
     $('#day-prev').setAttribute('aria-label', state.day < state.results.length ? 'Previous day' : 'No earlier results');
     const sum = $('#day-summary');
+    const tn = state.today.tonight;
     if (past) { sum.hidden = false; sum.innerHTML = `The model picked <strong>${d.correct} of ${d.n}</strong> winners.`; }
+    else if (tn && tn.final) { sum.hidden = false; sum.innerHTML = tn.final === tn.games ? `The model picked <strong>${tn.correct} of ${tn.final}</strong> winners.` : `So far the model has picked <strong>${tn.correct} of ${tn.final}</strong> finished games.`; }
     else sum.hidden = true;
     renderGames();
   }
@@ -94,13 +133,13 @@
   const bookHome = (g) => { const b = g.books?.[state.book]; return b == null ? null : (typeof b === 'number' ? b : b.home); };
 
   function renderGames() {
-    const el = $('#games'), games = dayGames();
+    const el = $('#game-list'), games = dayGames();
     $('.games-head').hidden = !games.length;
     $('.games-head span:nth-child(5)').textContent = state.day > 0 ? 'Result' : 'vs DK';
     if (!games.length) { el.innerHTML = `<div class="empty"><h2>No games today</h2><p>Use the arrows above to see recent results.</p></div>`; return; }
     el.innerHTML = state.day > 0 ? games.map(resultRow).join('') : games.map(gameRow).join('');
   }
-  $('#games').addEventListener('click', e => {
+  $('#game-list').addEventListener('click', e => {
     const b = e.target.closest('button.row[data-game]'); if (!b) return;
     const id = b.dataset.game, open = !state.openGames.has(id);
     open ? state.openGames.add(id) : state.openGames.delete(id);
@@ -118,24 +157,32 @@
   function gameRow(g) {
     const bh = bookHome(g), open = state.openGames.has(g.game_id);
     const t = g.time_utc ? timeFmt.format(new Date(g.time_utc)) : '';
-    const live = g.state && g.state !== 'pre';
-    const tag = s => [s.abbr, `${s.info.w}-${s.info.l}`, s.b2b ? 'B2B' : ''].filter(Boolean).map(esc).join(' · ');
+    const live = g.state && g.state !== 'pre', final = g.state === 'post';
+    const scored = live && g.home.pts != null && g.away.pts != null;
+    const hw = scored && g.home.pts > g.away.pts, aw = scored && g.away.pts > g.home.pts;
+    const tag = (s, side) => {
+      const t = [s.abbr, `${s.info.w}-${s.info.l}`, s.b2b ? 'B2B' : ''].filter(Boolean).map(esc).join(' · ');
+      if (!scored) return t;
+      return side === 'away' ? `${esc(s.abbr)} · <b class="pts">${s.pts}</b>` : `<b class="pts">${s.pts}</b> · ${esc(s.abbr)}`;
+    };
     const favA = g.model.home < .5;
     let gap = '<span class="gap none">No line</span>';
     if (bh != null) {
       const diff = Math.round((g.model.home - bh) * 100), who = diff >= 0 ? g.home : g.away;
       gap = Math.abs(diff) < 1 ? '<span class="gap">Even</span>' : `<span class="gap"><b>+${Math.abs(diff)}</b> ${esc(who.abbr)}</span>`;
     }
+    if (final && g.correct != null) gap = `<span class="${g.correct ? 'mark-ok' : 'mark-no'}">${g.correct ? 'Right' : 'Wrong'}</span>`;
+    const dkName = live && g.books?.draftkings?.closing ? 'DK close' : 'DK';
     const label = `Model: ${g.away.name} ${pct(g.model.away)}, ${g.home.name} ${pct(g.model.home)}${bh != null ? `. DraftKings: ${pct(1 - bh)}, ${pct(bh)}` : ''}`;
     return `<article class="game">
       <button type="button" class="row" data-game="${esc(g.game_id)}" aria-expanded="${open}" aria-controls="detail-${esc(g.game_id)}">
-        <span class="when num">${live ? `<span class="live">${esc(g.status)}</span>` : esc(t)}</span>
-        ${teamCell(g.away, 'away', tag(g.away))}
+        <span class="when num">${final ? 'Final' : live ? `<span class="live">${esc(g.status)}</span>` : esc(t)}</span>
+        ${teamCell(g.away, 'away' + (final && hw ? ' loser' : ''), tag(g.away, 'away'))}
         <span class="probs num">
           <span class="pline"><b class="${favA ? 'fav' : ''}">${pct(g.model.away)}</b>${probBar(g.model.home, bh, label)}<b class="${favA ? '' : 'fav'}">${pct(g.model.home)}</b></span>
-          <span class="dk">${bh != null ? `DK ${pct(1 - bh)} · ${pct(bh)}` : 'No DraftKings line yet'}</span>
+          <span class="dk">${bh != null ? `${dkName} ${pct(1 - bh)} · ${pct(bh)}` : 'No DraftKings line yet'}</span>
         </span>
-        ${teamCell(g.home, 'home', tag(g.home))}
+        ${teamCell(g.home, 'home' + (final && aw ? ' loser' : ''), tag(g.home, 'home'))}
         ${gap}
         <span class="chev" aria-hidden="true"></span>
       </button>
