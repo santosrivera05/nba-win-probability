@@ -1,0 +1,14 @@
+# Frontend: Render free static site. Set API_BASE to the Railway backend's public URL in the Render dashboard.
+services:
+  - type: web
+    name: nba-win-probability
+    runtime: static
+    buildCommand: echo "window.API_BASE = '${API_BASE}';" > site/config.js
+    staticPublishPath: ./site
+    envVars:
+      - key: API_BASE
+        sync: false
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
