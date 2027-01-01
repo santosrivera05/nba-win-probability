@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31 20:58 EST",
+ "updated": "2026-12-31 23:20 EST",
  "season": "2026-27",
  "games_played": 497,
  "books": {
@@ -10,12 +10,12 @@
   "hustle": true,
   "matchup": true,
   "nba_age_hours": {
-   "nba_hustle_2026-27": 4.1,
-   "nba_matchup_2026-27": 4.1
+   "nba_hustle_2026-27": 6.4,
+   "nba_matchup_2026-27": 6.4
   },
   "nba_games_behind": 1
  },
- "odds_remaining": "499",
+ "odds_remaining": "498",
  "record": {
   "games": 497,
   "through": "2026-12-30",
@@ -1684,8 +1684,8 @@
    "arena": "Smoothie King Center",
    "city": "New Orleans",
    "label": "",
-   "status": "4:08 - 2nd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "NOP",
     "city": "New Orleans",
@@ -1925,8 +1925,8 @@
    "arena": "Paycom Center",
    "city": "Oklahoma City",
    "label": "",
-   "status": "5:27 - 2nd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "OKC",
     "city": "Oklahoma City",
@@ -2194,8 +2194,8 @@
    "arena": "Mortgage Matchup Center",
    "city": "Phoenix",
    "label": "",
-   "status": "12/31 - 9:00 PM EST",
-   "state": "pre",
+   "status": "7:35 - 4th",
+   "state": "in",
    "home": {
     "abbr": "PHX",
     "city": "Phoenix",
@@ -2379,16 +2379,16 @@
       "rating": -2.15,
       "rated": true,
       "questionable": false
-     },
-     {
-      "name": "Jordan Clarkson",
-      "pos": "G",
-      "rating": -4.71,
-      "rated": true,
-      "questionable": false
      }
     ],
     "injuries": [
+     {
+      "name": "Jordan Clarkson",
+      "status": "Out",
+      "detail": "Clarkson (foot) won't return to Thursday's game against Phoenix. He finished with three points (1-4 FG, 1-2 FT), one rebound and one assist over 12 minutes.",
+      "rating": -4.71,
+      "rated": true
+     },
      {
       "name": "Landry Shamet",
       "status": "Out",
@@ -2435,22 +2435,20 @@
     "HB2B": 1.0,
     "Elo Diff G": -31.93,
     "Starters Mean rtg Diff": -1.188,
-    "Bench Mean rtg Diff": 3.261,
-    "Bench Std Diff": 0.192,
+    "Bench Mean rtg Diff": 2.767,
+    "Bench Std Diff": 0.236,
     "Starters Std Diff": -0.343
    },
    "parts": {
-    "margin": 1.93
+    "margin": 1.48
    },
    "books": {
     "draftkings": {
      "home": 0.478,
-     "away": 0.522,
-     "ml_home": 101,
-     "ml_away": -119,
-     "updated": "2027-01-01T01:58:08Z"
+     "away": 0.522
     }
-   }
+   },
+   "pregame": true
   }
  ]
 }
