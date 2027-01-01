@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31 16:54 EST",
+ "updated": "2026-12-31 20:58 EST",
  "season": "2026-27",
  "games_played": 497,
  "books": {
@@ -8,9 +8,14 @@
  },
  "sources": {
   "hustle": true,
-  "matchup": true
+  "matchup": true,
+  "nba_age_hours": {
+   "nba_hustle_2026-27": 4.1,
+   "nba_matchup_2026-27": 4.1
+  },
+  "nba_games_behind": 1
  },
- "odds_remaining": "444",
+ "odds_remaining": "499",
  "record": {
   "games": 497,
   "through": "2026-12-30",
@@ -95,6 +100,13 @@
       "questionable": false
      },
      {
+      "name": "Grant Williams",
+      "pos": "F",
+      "rating": 0.0,
+      "rated": true,
+      "questionable": true
+     },
+     {
       "name": "Christian Anderson",
       "pos": "G",
       "rating": -2.23,
@@ -126,7 +138,7 @@
     "injuries": [
      {
       "name": "Grant Williams",
-      "status": "Out",
+      "status": "Day-To-Day",
       "detail": "Williams (personal) has been ruled out for Thursday's game against the Spurs.",
       "rating": 0.0,
       "rated": true
@@ -270,20 +282,20 @@
     ]
    },
    "model": {
-    "home": 0.2011,
-    "away": 0.7989
+    "home": 0.2067,
+    "away": 0.7933
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff G": -214.01,
     "Starters Mean rtg Diff": -3.936,
-    "Bench Mean rtg Diff": -0.582,
-    "Bench Std Diff": -0.653,
+    "Bench Mean rtg Diff": -0.312,
+    "Bench Std Diff": -0.648,
     "Starters Std Diff": -2.501
    },
    "parts": {
-    "margin": -10.24
+    "margin": -9.99
    },
    "books": {
     "draftkings": {
@@ -299,8 +311,8 @@
    "arena": "State Farm Arena",
    "city": "Atlanta",
    "label": "",
-   "status": "9:45 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "ATL",
     "city": "Atlanta",
@@ -371,6 +383,13 @@
       "questionable": false
      },
      {
+      "name": "Jock Landale",
+      "pos": "C",
+      "rating": -1.0,
+      "rated": true,
+      "questionable": true
+     },
+     {
       "name": "RayJ Dennis",
       "pos": "G",
       "rating": -3.39,
@@ -381,7 +400,7 @@
     "injuries": [
      {
       "name": "Jock Landale",
-      "status": "Out",
+      "status": "Day-To-Day",
       "detail": "Landale (knee) has been ruled out for Thursday's game against the Bucks.",
       "rating": -1.0,
       "rated": true
@@ -479,6 +498,13 @@
     ],
     "bench": [
      {
+      "name": "Ryan Rollins",
+      "pos": "G",
+      "rating": -0.71,
+      "rated": true,
+      "questionable": true
+     },
+     {
       "name": "Pete Nance",
       "pos": "F",
       "rating": -3.75,
@@ -517,7 +543,7 @@
     "injuries": [
      {
       "name": "Ryan Rollins",
-      "status": "Out",
+      "status": "Day-To-Day",
       "detail": "Rollins (lumbar spine spasm) is out for Thursday's game against the Hawks.",
       "rating": -0.71,
       "rated": true
@@ -546,20 +572,20 @@
     ]
    },
    "model": {
-    "home": 0.7676,
-    "away": 0.2324
+    "home": 0.7672,
+    "away": 0.2328
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff G": 285.93,
     "Starters Mean rtg Diff": 1.744,
-    "Bench Mean rtg Diff": 0.324,
-    "Bench Std Diff": -0.43,
+    "Bench Mean rtg Diff": 0.314,
+    "Bench Std Diff": -0.462,
     "Starters Std Diff": 0.682
    },
    "parts": {
-    "margin": 8.68
+    "margin": 8.66
    },
    "books": {
     "draftkings": {
@@ -575,8 +601,8 @@
    "arena": "Rocket Arena",
    "city": "Cleveland",
    "label": "",
-   "status": "10:54 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "CLE",
     "city": "Cleveland",
@@ -748,6 +774,13 @@
       "questionable": false
      },
      {
+      "name": "Baba Miller",
+      "pos": "F",
+      "rating": -2.06,
+      "rated": true,
+      "questionable": true
+     },
+     {
       "name": "Gradey Dick",
       "pos": "G",
       "rating": -2.76,
@@ -779,7 +812,7 @@
     "injuries": [
      {
       "name": "Baba Miller",
-      "status": "Out",
+      "status": "Day-To-Day",
       "detail": "Miller (right foot injury management) is out for Thursday's game against the Cavaliers, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports.",
       "rating": -2.06,
       "rated": true
@@ -801,20 +834,20 @@
     ]
    },
    "model": {
-    "home": 0.8832,
-    "away": 0.1168
+    "home": 0.8828,
+    "away": 0.1172
    },
    "features": {
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff G": 190.19,
     "Starters Mean rtg Diff": 3.956,
-    "Bench Mean rtg Diff": 1.435,
-    "Bench Std Diff": -0.322,
+    "Bench Mean rtg Diff": 1.387,
+    "Bench Std Diff": -0.256,
     "Starters Std Diff": -0.592
    },
    "parts": {
-    "margin": 14.76
+    "margin": 14.73
    },
    "books": {
     "draftkings": {
@@ -830,8 +863,8 @@
    "arena": "Gainbridge Fieldhouse",
    "city": "Indianapolis",
    "label": "",
-   "status": "11:41 - 4th",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "IND",
     "city": "Indiana",
@@ -1127,8 +1160,8 @@
    "arena": "Target Center",
    "city": "Minneapolis",
    "label": "",
-   "status": "7:49 - 2nd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "MIN",
     "city": "Minnesota",
@@ -1389,8 +1422,8 @@
    "arena": "Golden 1 Center",
    "city": "Sacramento",
    "label": "",
-   "status": "12/31 - 6:00 PM EST",
-   "state": "pre",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "SAC",
     "city": "Sacramento",
@@ -1640,12 +1673,10 @@
    "books": {
     "draftkings": {
      "home": 0.3635,
-     "away": 0.6365,
-     "ml_home": 164,
-     "ml_away": -197,
-     "updated": "2026-12-31T21:55:13Z"
+     "away": 0.6365
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910232",
@@ -1653,8 +1684,8 @@
    "arena": "Smoothie King Center",
    "city": "New Orleans",
    "label": "",
-   "status": "12/31 - 8:00 PM EST",
-   "state": "pre",
+   "status": "4:08 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "NOP",
     "city": "New Orleans",
@@ -1702,34 +1733,20 @@
       "questionable": false
      },
      {
-      "name": "Michael Porter Jr.",
-      "pos": "F",
-      "rating": -0.13,
-      "rated": true,
-      "questionable": true
-     }
-    ],
-    "bench": [
-     {
       "name": "Saddiq Bey",
       "pos": "F",
       "rating": -0.02,
       "rated": true,
-      "questionable": true
-     },
+      "questionable": false
+     }
+    ],
+    "bench": [
      {
       "name": "Derik Queen",
       "pos": "C",
       "rating": -0.31,
       "rated": true,
       "questionable": false
-     },
-     {
-      "name": "Herbert Jones",
-      "pos": "F",
-      "rating": -3.24,
-      "rated": true,
-      "questionable": true
      },
      {
       "name": "Trendon Watford",
@@ -1749,9 +1766,16 @@
     "injuries": [
      {
       "name": "Herbert Jones",
-      "status": "Day-To-Day",
-      "detail": "Jones (ankle) is listed as questionable for Thursday's game against the Lakers.",
+      "status": "Out",
+      "detail": "Jones (ankle) has been ruled out for Thursday's game against the Lakers.",
       "rating": -3.24,
+      "rated": true
+     },
+     {
+      "name": "Michael Porter Jr.",
+      "status": "Out",
+      "detail": "Porter (illness) has been ruled out for Thursday's game against the Lakers.",
+      "rating": -0.13,
       "rated": true
      },
      {
@@ -1759,20 +1783,6 @@
       "status": "Out",
       "detail": "Williamson (lower back pain) is out for Thursday's game against the Lakers.",
       "rating": 1.73,
-      "rated": true
-     },
-     {
-      "name": "Saddiq Bey",
-      "status": "Day-To-Day",
-      "detail": "Bey (illness) is questionable for Thursday's game against the Lakers.",
-      "rating": -0.02,
-      "rated": true
-     },
-     {
-      "name": "Michael Porter Jr.",
-      "status": "Day-To-Day",
-      "detail": "Porter (illness) is questionable for Thursday's game against the Lakers.",
-      "rating": -0.13,
       "rated": true
      }
     ]
@@ -1803,13 +1813,6 @@
       "questionable": false
      },
      {
-      "name": "Walker Kessler",
-      "pos": "C",
-      "rating": 2.13,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Matisse Thybulle",
       "pos": "G",
       "rating": 3.39,
@@ -1829,16 +1832,16 @@
       "rating": 1.71,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Quentin Grimes",
       "pos": "G",
       "rating": -0.32,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Ziaire Williams",
       "pos": "F",
@@ -1878,8 +1881,8 @@
     "injuries": [
      {
       "name": "Walker Kessler",
-      "status": "Day-To-Day",
-      "detail": "Kessler (illness) has been downgraded to questionable for Thursday's game at New Orleans, Trevor Lane of LakersNation.com reports.",
+      "status": "Out",
+      "detail": "Kessler (illness) is listed as out for Thursday's game versus New Orleans, Khobi Price of The California Post reports.",
       "rating": 2.13,
       "rated": true
      },
@@ -1900,23 +1903,21 @@
     "AB2B": 0.0,
     "HB2B": 1.0,
     "Elo Diff G": -325.09,
-    "Starters Mean rtg Diff": -4.752,
-    "Bench Mean rtg Diff": -0.938,
-    "Bench Std Diff": 0.125,
-    "Starters Std Diff": -2.271
+    "Starters Mean rtg Diff": -4.24,
+    "Bench Mean rtg Diff": -0.844,
+    "Bench Std Diff": -0.268,
+    "Starters Std Diff": -2.529
    },
    "parts": {
-    "margin": -15.12
+    "margin": -13.77
    },
    "books": {
     "draftkings": {
      "home": 0.1834,
-     "away": 0.8166,
-     "ml_home": 424,
-     "ml_away": -566,
-     "updated": "2026-12-31T21:55:13Z"
+     "away": 0.8166
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910233",
@@ -1924,8 +1925,8 @@
    "arena": "Paycom Center",
    "city": "Oklahoma City",
    "label": "",
-   "status": "12/31 - 8:00 PM EST",
-   "state": "pre",
+   "status": "5:27 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "OKC",
     "city": "Oklahoma City",
@@ -2151,20 +2152,13 @@
       "rating": 1.95,
       "rated": true,
       "questionable": false
-     },
-     {
-      "name": "Tim Hardaway Jr.",
-      "pos": "G",
-      "rating": -2.09,
-      "rated": true,
-      "questionable": true
      }
     ],
     "injuries": [
      {
       "name": "Tim Hardaway Jr.",
-      "status": "Day-To-Day",
-      "detail": "Hardaway (illness) has been downgraded to questionable for Thursday's game at Oklahoma City.",
+      "status": "Out",
+      "detail": "Hardaway (illness) is listed as out for Thursday's game versus the Thunder.",
       "rating": -2.09,
       "rated": true
      }
@@ -2179,22 +2173,20 @@
     "HB2B": 0.0,
     "Elo Diff G": 105.85,
     "Starters Mean rtg Diff": 0.834,
-    "Bench Mean rtg Diff": -1.077,
-    "Bench Std Diff": 0.656,
+    "Bench Mean rtg Diff": -1.234,
+    "Bench Std Diff": 0.597,
     "Starters Std Diff": 0.822
    },
    "parts": {
-    "margin": 3.77
+    "margin": 3.61
    },
    "books": {
     "draftkings": {
      "home": 0.5427,
-     "away": 0.4573,
-     "ml_home": -130,
-     "ml_away": 110,
-     "updated": "2026-12-31T21:55:13Z"
+     "away": 0.4573
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910234",
@@ -2251,21 +2243,14 @@
       "questionable": false
      },
      {
-      "name": "Dejounte Murray",
-      "pos": "G",
-      "rating": -1.96,
-      "rated": true,
-      "questionable": false
-     }
-    ],
-    "bench": [
-     {
       "name": "Jordan Goodwin",
       "pos": "G",
       "rating": 0.44,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Oso Ighodaro",
       "pos": "F",
@@ -2296,6 +2281,13 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Dejounte Murray",
+      "status": "Out",
+      "detail": "Murray (illness) is listed as out for Thursday's game versus New York, Duane Rankin of The Arizona Republic reports.",
+      "rating": -1.96,
+      "rated": true
+     },
      {
       "name": "Koa Peat",
       "status": "Out",
@@ -2363,7 +2355,7 @@
       "pos": "G",
       "rating": 3.02,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Jose Alvarado",
@@ -2405,13 +2397,6 @@
       "rated": true
      },
      {
-      "name": "Jalen Brunson",
-      "status": "Day-To-Day",
-      "detail": "Brunson (neck) is listed as questionable for Thursday's game against the Suns.",
-      "rating": 3.02,
-      "rated": true
-     },
-     {
       "name": "OG Anunoby",
       "status": "Out",
       "detail": "Anunoby (left toe sprain) is out for Thursday's game against the Suns.",
@@ -2442,28 +2427,28 @@
     ]
    },
    "model": {
-    "home": 0.5309,
-    "away": 0.4691
+    "home": 0.5687,
+    "away": 0.4313
    },
    "features": {
     "AB2B": 1.0,
     "HB2B": 1.0,
     "Elo Diff G": -31.93,
-    "Starters Mean rtg Diff": -1.668,
-    "Bench Mean rtg Diff": 3.441,
-    "Bench Std Diff": 0.107,
-    "Starters Std Diff": -0.007
+    "Starters Mean rtg Diff": -1.188,
+    "Bench Mean rtg Diff": 3.261,
+    "Bench Std Diff": 0.192,
+    "Starters Std Diff": -0.343
    },
    "parts": {
-    "margin": 0.81
+    "margin": 1.93
    },
    "books": {
     "draftkings": {
-     "home": 0.5427,
-     "away": 0.4573,
-     "ml_home": -130,
-     "ml_away": 110,
-     "updated": "2026-12-31T21:55:13Z"
+     "home": 0.478,
+     "away": 0.522,
+     "ml_home": 101,
+     "ml_away": -119,
+     "updated": "2027-01-01T01:58:08Z"
     }
    }
   }
