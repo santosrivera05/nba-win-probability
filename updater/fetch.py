@@ -17,7 +17,50 @@ NBA_HEADERS = {"User-Agent": UA, "Accept": "application/json, text/plain, */*", 
 S = requests.Session()
 
 
+# Some hosts' firewalls refuse cloud servers for one header set or hostname but not another (ESPN answered 403 to
+# Railway). On a 403 from ESPN, try the other header sets and ESPN's alternate API host; remember what worked.
+ESPN_HOSTS = ("site.api.espn.com", "site.web.api.espn.com")
+ESPN_PROFILES = {
+    "chrome": {"User-Agent": UA, "Accept": "application/json, text/plain, */*", "Accept-Language": "en-US,en;q=0.9",
+               "Origin": "https://www.espn.com", "Referer": "https://www.espn.com/"},
+    "plain": {"User-Agent": "nba-win-probability/1.0", "Accept": "application/json"},
+    "bare": {},
+}
+ESPN_OK = {}            # original host -> (host, profile) that last worked
+
+
+def _espn_variants(url):
+    host = url.split("/")[2]
+    alts = [host] + ([h for h in ESPN_HOSTS if h != host] if host in ESPN_HOSTS else [])
+    combos = [(h, p) for h in alts for p in ESPN_PROFILES]
+    if host in ESPN_OK:
+        combos.remove(ESPN_OK[host])
+        combos.insert(0, ESPN_OK[host])
+    return host, combos
+
+
 def _get(url, params=None, headers=None, timeout=30, tries=3, pause=3.0, as_json=True):
+    if "espn.com" in url.split("/")[2] and headers is None:
+        host, combos = _espn_variants(url)
+        errs = []
+        for h, prof in combos:
+            try:
+                out = _get_once(url.replace(host, h, 1), params, ESPN_PROFILES[prof] or {"User-Agent": None},
+                                timeout, tries if not errs else 1, pause, as_json)
+                if ESPN_OK.get(host) != (h, prof):
+                    if errs:
+                        print(f"ESPN: {h} with {prof} headers works ({'; '.join(errs)})", flush=True)
+                    ESPN_OK[host] = (h, prof)
+                return out
+            except RuntimeError as e:
+                errs.append(f"{h}/{prof}: {str(e).split('failed: ')[-1]}")
+                if "HTTP 403" not in str(e):
+                    raise
+        raise RuntimeError(f"{url.split('?')[0]} failed: " + "; ".join(errs))
+    return _get_once(url, params, headers, timeout, tries, pause, as_json)
+
+
+def _get_once(url, params=None, headers=None, timeout=30, tries=3, pause=3.0, as_json=True):
     last = None
     for i in range(tries):
         try:

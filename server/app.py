@@ -219,8 +219,18 @@ def scheduler():
 
 # ------------------------------------------------------------------ API
 app = FastAPI(title="NBA win probabilities", docs_url=None, redoc_url=None)
-app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("ALLOWED_ORIGINS", "*").split(","),
-                   allow_methods=["GET", "POST"], allow_headers=["*"])
+
+
+def _origins():
+    """ALLOWED_ORIGINS as a clean list: no blanks or trailing slashes (a browser's Origin never has one). NBA.com is
+    always allowed, since the Mac browser uploads from an nba.com page. Empty or unset = any site may read."""
+    got = [o.strip().rstrip("/") for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+    if not got or "*" in got:
+        return ["*"]
+    return sorted(set(got) | {"https://www.nba.com"})
+
+
+app.add_middleware(CORSMiddleware, allow_origins=_origins(), allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
 @app.on_event("startup")
@@ -258,6 +268,41 @@ def _auth(request: Request):
     token = os.environ.get("UPLOAD_TOKEN")
     if not token or request.headers.get("authorization") != f"Bearer {token}":
         raise HTTPException(401, "bad or missing token")
+
+
+@app.get("/api/diag")
+def diag(token: str = ""):
+    """Which data sources answer this server (open in a browser with ?token=<UPLOAD_TOKEN>)."""
+    if not os.environ.get("UPLOAD_TOKEN") or token != os.environ["UPLOAD_TOKEN"]:
+        raise HTTPException(401, "bad or missing token")
+    import requests
+    day = dt.datetime.now(ET).strftime("%Y%m%d")
+    checks = []
+    for h in F.ESPN_HOSTS:
+        for prof, hdr in F.ESPN_PROFILES.items():
+            checks.append((f"ESPN scoreboard {h} ({prof})",
+                           f"https://{h}/apis/site/v2/sports/basketball/nba/scoreboard?dates={day}", hdr))
+    checks += [("ESPN odds (sports.core)", "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events",
+                F.ESPN_PROFILES["chrome"]),
+               ("ESPN cdn scoreboard", "https://cdn.espn.com/core/nba/scoreboard?xhr=1", F.ESPN_PROFILES["chrome"]),
+               ("Basketball-Reference", f"https://www.basketball-reference.com/leagues/NBA_{C.BBREF_YEAR}_totals.html",
+                {"User-Agent": F.UA}),
+               ("NBA.com stats", "https://stats.nba.com/stats/scoreboardv3?GameDate=" + day[:4] + "-" + day[4:6] + "-"
+                + day[6:] + "&LeagueID=00", F.NBA_HEADERS)]
+    out = {}
+    for name, url, hdr in checks:
+        t0 = time.time()
+        try:
+            r = requests.get(url, headers=hdr or {"User-Agent": None}, timeout=10)
+            out[name] = f"HTTP {r.status_code} ({time.time() - t0:.1f}s)"
+        except Exception as e:
+            out[name] = f"{type(e).__name__} ({time.time() - t0:.1f}s)"
+    try:
+        out["outbound IP"] = requests.get("https://api.ipify.org", timeout=5).text
+    except Exception:
+        pass
+    out["ESPN working variant"] = {k: list(v) for k, v in F.ESPN_OK.items()}
+    return out
 
 
 @app.get("/api/nba/matchup/games")
