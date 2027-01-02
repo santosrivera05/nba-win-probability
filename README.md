@@ -1,87 +1,152 @@
-# Tipline: daily NBA win probabilities
+# NBA win probabilities from player RAPTOR ratings
 
-A static site that lists today's NBA games with the home/away win probability from Santos's RAPTOR + Elo
-point-margin model, next to the no-vig probability at DraftKings, FanDuel, BetMGM and Caesars, plus a
-season-to-date player RAPTOR table.
+A website that predicts the winner of every NBA game, using a model built on player ratings, and puts each
+prediction next to the DraftKings betting line.
 
-https://santosrivera05.github.io/nba-win-probability/#games
+**Live site:** https://nba-win-probability-9gap.onrender.com
+(the original GitHub Pages copy: https://santosrivera05.github.io/nba-win-probability/)
 
-## How it updates
-NBA.com and cdn.nba.com refuse requests from GitHub's own servers (tested: HTTP 403 / timeouts), so the data job runs on a
-**self-hosted runner** on your computer (Settings > Actions > Runners > New self-hosted runner). The computer must be on
-and awake at the scheduled times; a missed run just means the site shows the last update.
+Each day the site shows:
 
-`.github/workflows/update.yml` runs `python -m updater.main` three times a day (8:00 AM, 4:30 PM, 6:30 PM ET),
-commits the new data and redeploys the site to GitHub Pages.
+- **Games:** every game on the schedule, with the model's win probability for each team, DraftKings' probability
+  (with the bookmaker's margin removed) and where the two disagree. Scores update live during games, and finished
+  games show whether the model picked the winner. Earlier days show the model's results.
+- **Season record:** how many winners the model and DraftKings have each picked this season, with log loss (a measure
+  of how good the probabilities are, not just the picks).
+- **Player ratings:** every player's offensive, defensive and total rating, with a 30-day trend.
+- **Team Elo:** a results-only team strength rating for all 30 teams.
 
-Each run:
-1. Pulls the schedule, scores and new box scores from ESPN (cached in `data/cache/`).
-2. Pulls season totals: Basketball-Reference per-100, totals (for possessions) and advanced; NBA.com hustle totals and per-game matchup lines
-   (charges, contests, defensive box outs; shots defended). NBA.com refuses the runner's scripted requests, so these are
-   refreshed through a browser on the runner's computer into `~/nba-data/` (`nba_hustle_<season>.csv`,
-   `nba_matchup_<season>.csv`); the newest of that copy and `data/cache/` is used, with a warning past 36 hours.
-3. Computes each player's offensive and defensive RAPTOR with the formulas in `updater/config.py`
-   (DWS/OWS scaled to an 82-game pace; `adj_fg_pct_matchup` = (2PM x 0.5 / league 2P% + 3PM x 0.5 / league 3P%) / FGA
-   of shots defended, 20+ FGA defended, else league average), re-centres each half to a minutes-weighted mean of 0, then
-   shrinks toward last season's rating (`seeds/prior_ratings_2027.csv`, the end-of-2025-26 ratings from the rolling
-   training chain): w = minutes / (minutes + k), k = 850 offense, 1090 defense for returning players (prior moved for
-   age and team changes), 390 / 250 for new players (prior = 25th percentile). Same settings the game model was trained with.
-4. Runs Elo (K 30, home advantage 60, FiveThirtyEight margin-of-victory multiplier G) from the end of 2025-26, regressed 25% to 1500.
-5. Projects lineups: last game's starters minus players ESPN lists as Out (next-most-used player fills in); bench =
-   non-starters with 5+ minutes in 3 of the last 5 games.
-6. Builds the 7 model features (home - away) and the win probability: ridge regression predicts the home point margin,
-   then a 1-variable logistic turns it into P(home win) (`seeds/margin_model.json`, fit on all 2017-18..2025-26 games of
-   game_winner_dataset_rolling.csv, pre-game ratings, by `tools/train_model.py`); fetches h2h odds from The Odds API and removes the vig.
-7. Writes `site/data/today.json`, `ratings.json`, `teams.json` (Elo) and `results.json` (last 14 days of picks vs results), and appends `data/predictions.csv` and `data/ratings_daily.csv`.
+## The idea
 
-If a source fails, the last cached copy is used and a warning is written into `today.json`.
+Most game models rate teams. This one rates **players** and builds each team from the players who are actually
+expected to play. When a star is injured or a team changes its lineup, the prediction changes with it, and the
+ratings keep updating through the season.
 
-## Live hosting (Railway backend + Render frontend)
-Replaces the Mac runner and GitHub Pages. The backend (`server/app.py`) runs the same updater on a schedule and serves
-the JSON; the frontend is the same `site/` folder, reading from the backend.
+The player rating is **RAPTOR**, a metric FiveThirtyEight published until 2023: how many points per 100 possessions a
+player adds compared with an average player, split into offense and defense. FiveThirtyEight no longer publishes it,
+so this project recreates it from public stats.
 
-**Backend, Railway (Hobby plan)**
-1. New project > Deploy from GitHub repo > this repo. Railway builds the `Dockerfile` (`railway.json` keeps one replica
-   and a `/health` check).
-2. Add a volume to the service, mounted at `/data`. The first start copies `data/` and `site/data/` onto it.
-3. Variables: `UPLOAD_TOKEN` (any long random string; needed to upload NBA.com data), optionally `ODDS_API_KEY`
-   (backup line source) and `ALLOWED_ORIGINS` (the Render address; default allows any site to read).
-4. Settings > Networking > Generate domain. Check `https://<domain>/api/status`.
+## How it works
 
-Jobs (US Eastern): 5 AM nightly rebuild with fresh Basketball-Reference stats; from 10 AM a pricing run every 15 minutes
-while games are still to tip, plus one about 5 minutes before each tip-off; live scores every 60 s while games are
-on. Once a game starts, its pick is frozen and the DraftKings line switches to ESPN's closing line. DraftKings lines
-come from ESPN (`ODDS_SOURCE=espn`); The Odds API only fills games ESPN has no line for.
+```mermaid
+flowchart LR
+    A[Box scores and season stats<br/>ESPN, Basketball-Reference] --> C[Player RAPTOR<br/>offense + defense]
+    B[Hustle and matchup stats<br/>NBA.com] --> C
+    C --> D[Shrink toward last season<br/>by minutes played]
+    E[Game results] --> F[Team Elo]
+    G[Injury report and recent lineups] --> H[Projected starters and bench]
+    D --> H
+    H --> I[Point-margin model]
+    F --> I
+    I --> J[Win probability]
+    K[DraftKings line] --> L[Site]
+    J --> L
+```
 
-**NBA.com data** (NBA.com refuses cloud servers, so it is still pulled through the browser on your Mac):
-- `GET /api/nba/matchup/games` lists the NBA game ids already loaded.
-- `POST /api/nba/matchup?mode=append` with the new games' `boxscoredefensivev2` rows as CSV
-  (GAME_ID, PLAYER_ID, PLAYER_NAME, TEAM_ID, MFGM, MFGA, MFG3M, MFG3A).
-- `POST /api/nba/hustle` with the full `leaguehustlestatsplayer` season totals as CSV.
-- Both need the header `Authorization: Bearer <UPLOAD_TOKEN>` and start a rebuild. The site says how many games the
-  NBA.com stats cover; until the next upload the ratings use the latest copy.
-- `POST /api/run` (same header) starts a rebuild by hand.
+### 1. Player ratings
 
-**Frontend, Render (free static site)**: New > Blueprint > this repo (`render.yaml`), then set `API_BASE` to the
-Railway address. The build writes it into `site/config.js`. With `API_BASE` empty (GitHub Pages) the page reads the
-JSON files next to it, as before.
+**Recreating RAPTOR.** Linear regressions were fitted in R on FiveThirtyEight's published RAPTOR for 2014 to 2022,
+using stats that are still public today. Each half of the rating has its own formula (the coefficients are in
+[`updater/config.py`](updater/config.py)):
 
-Run the backend locally: `pip install -r requirements.txt -r requirements-server.txt`, then
-`DATA_DIR=var UPLOAD_TOKEN=test uvicorn server.app:app --port 8000` and set `window.API_BASE = 'http://localhost:8000'`.
+- **Offense** uses two-point attempts, effective field goal %, turnovers, points and assists per 100 possessions, plus
+  offensive box plus-minus and offensive win shares.
+- **Defense** uses charges drawn, contested shots, defensive box outs, steals, defensive rating, defensive win shares
+  and defensive box plus-minus, plus how well opponents shot when this player was the one guarding them (each make
+  is scaled by the league's shooting percentage for that type of shot).
 
-## Setup (GitHub Pages + Mac runner)
-- Repository secret `ODDS_API_KEY` (Settings > Secrets and variables > Actions).
-- Settings > Pages > Source: GitHub Actions.
-- Run it by hand from Actions > Daily update > Run workflow.
+Each half is then re-centred so the average player, weighted by minutes, is 0.
 
-## Run locally
+**Shrinkage.** Early in the season a player's stats are noisy, so each rating is a blend of this season's number and
+last season's final rating:
+
+> weight on this season = minutes / (minutes + k)
+
+k is 850 minutes for offense and 1,090 for defense, fitted on the 2017 to 2026 seasons. A player with 850 minutes
+is half this season, half last season on offense. Last season's rating is first adjusted for the player's age and
+for a team change. Rookies and other new players start from a below-average prior (the 25th percentile) and move
+faster toward their own numbers.
+
+### 2. Team Elo
+
+A standard Elo rating from game results: K = 30, 60 points of home-court advantage and FiveThirtyEight's
+margin-of-victory multiplier. Ratings carry over from last season, pulled 25% back toward 1500.
+
+### 3. Lineups
+
+Before each game the model projects who will play: the team's starters from its last game, minus anyone ESPN
+lists as out (the next most-used player fills in). The bench is every other player who played 5+ minutes in at least
+3 of the team's last 5 games.
+
+### 4. The game model
+
+For each game the model compares the two teams on 7 numbers (home minus away):
+
+| Feature | What it measures |
+| --- | --- |
+| Starters mean rating | Average rating of the projected starters |
+| Bench mean rating | Average rating of the projected bench |
+| Starters and bench spread | How uneven each group is (standard deviation) |
+| Elo difference | Team strength from results |
+| Back-to-back (home, away) | Whether each team played the day before |
+
+A ridge regression predicts the home team's **point margin** from these, and a logistic curve turns that margin into
+a **win probability**. It was trained on every game from 2017-18 to 2025-26, using each player's rating as it stood on
+the morning of each game, so the model never sees information from the future.
+
+### 5. Comparing with DraftKings
+
+DraftKings' moneyline is converted to a probability for each team, and the bookmaker's margin is removed so the two
+add up to 100%. Once a game starts, the model's pick is frozen and the site shows DraftKings' closing line.
+
+## How it has done
+
+In 2026-27 through December 31 (506 games), the model picked **337 winners (66.6%)** with a log loss of 0.602.
+DraftKings' closing line picked 340 (67.2%) with a log loss of 0.600. Each game is scored with the ratings as they
+stood that morning and that game's actual starting lineup. The site's header always has the current numbers.
+
+## How the site stays up to date
+
+A small Python backend on Railway runs the whole pipeline on a schedule (US Eastern time):
+
+- **5 AM:** rebuild every player rating, Elo and the season record from the night's box scores.
+- **From 10 AM until tip-off:** reprice the day's games every 15 minutes, with the latest injuries and DraftKings
+  lines, plus once more about 5 minutes before each game.
+- **During games:** update scores every minute.
+
+The frontend is a plain HTML/CSS/JavaScript page on Render that reads the backend's data. NBA.com refuses requests
+from cloud servers, so its hustle and matchup stats are collected through a browser and uploaded to the backend
+from time to time. The site says how many games those stats cover.
+
+## Data sources
+
+- **ESPN:** schedule, live scores, box scores, injury report and DraftKings lines
+- **Basketball-Reference:** per-100-possession stats, advanced stats (box plus-minus, win shares) and season totals
+- **NBA.com:** hustle stats (charges, contested shots, box outs) and defensive matchup data
+- **FiveThirtyEight:** historical RAPTOR (2014 to 2022), used to fit the rating formulas
+
+## Repository layout
+
+| Path | What's there |
+| --- | --- |
+| [`updater/`](updater) | The pipeline: fetch data, compute ratings and Elo, project lineups, price games, write JSON |
+| [`updater/config.py`](updater/config.py) | Every model setting: RAPTOR formulas, shrinkage, Elo, lineup rules |
+| [`server/`](server) | The hosted backend (FastAPI): serves the data and runs the schedule |
+| [`site/`](site) | The website (no framework) |
+| [`seeds/`](seeds) | Starting points: last season's ratings and Elo, the trained model |
+| [`tools/`](tools) | Model training and diagnostics |
+| [`data/`](data) | Saved predictions, daily ratings and cached source data |
+
+## Running it yourself
+
 ```
 pip install -r requirements.txt
-ODDS_API_KEY=... python -m updater.main            # or --date 2026-12-25
-python -m http.server -d site 8000                  # open http://localhost:8000
+python -m updater.main                  # builds site/data/*.json for today (or --date 2026-12-25)
+python -m http.server -d site 8000      # open http://localhost:8000
 ```
 
-## Files
-- `seeds/elo_end_2025-26.json`: team Elo (K 30 with G) after the 2025-26 playoffs (from game_winner/tlogs.txt).
-- `seeds/prior_ratings_2026.csv`: 2025-26 shrunk off/def RAPTOR by NBA player id (from raptor_shrunk.csv + match.csv).
-- `updater/config.py`: model coefficients, RAPTOR formulas, shrinkage and lineup settings.
+Hosting, the update schedule, NBA.com uploads and every file the updater writes are covered in
+[docs/OPERATIONS.md](docs/OPERATIONS.md).
+
+*This is a personal project and not betting advice. It isn't affiliated with the NBA, ESPN, DraftKings or
+FiveThirtyEight.*
