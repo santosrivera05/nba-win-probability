@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "updated": "2027-01-01 21:05 EST",
+ "updated": "2027-01-01 22:38 EST",
  "season": "2026-27",
  "games_played": 506,
  "books": {
@@ -10,12 +10,12 @@
   "hustle": true,
   "matchup": true,
   "nba_age_hours": {
-   "nba_hustle_2026-27": 28.2,
-   "nba_matchup_2026-27": 28.2
+   "nba_hustle_2026-27": 29.7,
+   "nba_matchup_2026-27": 29.7
   },
   "nba_games_behind": 10
  },
- "odds_remaining": "496",
+ "odds_remaining": "495",
  "record": {
   "games": 506,
   "through": "2026-12-31",
@@ -93,6 +93,13 @@
     ],
     "bench": [
      {
+      "name": "Will Riley",
+      "pos": "G",
+      "rating": -2.72,
+      "rated": true,
+      "questionable": true
+     },
+     {
       "name": "Bub Carrington",
       "pos": "G",
       "rating": -3.12,
@@ -117,7 +124,7 @@
     "injuries": [
      {
       "name": "Will Riley",
-      "status": "Out",
+      "status": "Day-To-Day",
       "detail": "Riley (head) is listed as out for Friday's game against the Spurs.",
       "rating": -2.72,
       "rated": true
@@ -192,6 +199,13 @@
     },
     "starters": [
      {
+      "name": "Julian Champagnie",
+      "pos": "F",
+      "rating": 0.59,
+      "rated": true,
+      "questionable": true
+     },
+     {
       "name": "Victor Wembanyama",
       "pos": "F",
       "rating": 11.66,
@@ -206,12 +220,21 @@
       "questionable": false
      },
      {
+      "name": "Stephon Castle",
+      "pos": "G",
+      "rating": 3.57,
+      "rated": true,
+      "questionable": true
+     },
+     {
       "name": "Dylan Harper",
       "pos": "G",
       "rating": 2.19,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Tobias Harris",
       "pos": "F",
@@ -225,9 +248,7 @@
       "rating": -1.08,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Luke Kornet",
       "pos": "C",
@@ -246,9 +267,16 @@
     "injuries": [
      {
       "name": "Julian Champagnie",
-      "status": "Out",
+      "status": "Day-To-Day",
       "detail": "Champagnie is out for Friday's game against the Wizards due to rest.",
       "rating": 0.59,
+      "rated": true
+     },
+     {
+      "name": "Stephon Castle",
+      "status": "Day-To-Day",
+      "detail": "Castle is out for Friday's game against the Wizards due to rest.",
+      "rating": 3.57,
       "rated": true
      },
      {
@@ -256,13 +284,6 @@
       "status": "Out",
       "detail": "Johnson (hamstring) is out for Friday's game against the Wizards.",
       "rating": -0.79,
-      "rated": true
-     },
-     {
-      "name": "Stephon Castle",
-      "status": "Out",
-      "detail": "Castle is out for Friday's game against the Wizards due to rest.",
-      "rating": 3.57,
       "rated": true
      },
      {
@@ -296,13 +317,13 @@
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff G": -425.39,
-    "Starters Mean rtg Diff": -4.45,
-    "Bench Mean rtg Diff": -1.995,
-    "Bench Std Diff": -0.848,
-    "Starters Std Diff": -2.177
+    "Starters Mean rtg Diff": -5.37,
+    "Bench Mean rtg Diff": -2.1,
+    "Bench Std Diff": -0.574,
+    "Starters Std Diff": -1.68
    },
    "parts": {
-    "margin": -12.72
+    "margin": -15.18
    },
    "books": {
     "draftkings": {
@@ -318,8 +339,8 @@
    "arena": "Little Caesars Arena",
    "city": "Detroit",
    "label": "",
-   "status": "8:14 - 3rd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "DET",
     "city": "Detroit",
@@ -387,7 +408,7 @@
       "pos": "F",
       "rating": 3.62,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Ronald Holland II",
@@ -426,6 +447,13 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Paul Reed",
+      "status": "Day-To-Day",
+      "detail": "Reed will not return to Friday's game against the Magic due to a head injury, Coty M. Davis of The Detroit News reports.",
+      "rating": 3.62,
+      "rated": true
+     },
      {
       "name": "Ugonna Onyenso",
       "status": "Day-To-Day",
@@ -622,8 +650,8 @@
    "arena": "Scotiabank Arena",
    "city": "Toronto",
    "label": "",
-   "status": "5:42 - 3rd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "TOR",
     "city": "Toronto",
@@ -813,7 +841,7 @@
       "pos": "G",
       "rating": -0.76,
       "rated": true,
-      "questionable": false
+      "questionable": true
      },
      {
       "name": "Yanic Konan Niederhauser",
@@ -831,6 +859,13 @@
      }
     ],
     "injuries": [
+     {
+      "name": "Jalen Pickett",
+      "status": "Day-To-Day",
+      "detail": "Pickett has been ruled out for the remainder of Friday's game against the Raptors due to a left calf contusion, per NBA writer Justin Russo.",
+      "rating": -0.76,
+      "rated": true
+     },
      {
       "name": "Baba Miller",
       "status": "Out",
@@ -891,8 +926,8 @@
    "arena": "Fiserv Forum",
    "city": "Milwaukee",
    "label": "",
-   "status": "44.8 - 2nd",
-   "state": "in",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "MIL",
     "city": "Milwaukee",
@@ -1139,7 +1174,7 @@
    "arena": "Toyota Center (Houston)",
    "city": "Houston",
    "label": "",
-   "status": "1:21 - 1st",
+   "status": "4:51 - 4th",
    "state": "in",
    "home": {
     "abbr": "HOU",
@@ -1415,8 +1450,8 @@
    "arena": "Delta Center",
    "city": "Salt Lake City",
    "label": "",
-   "status": "1/1 - 9:30 PM EST",
-   "state": "pre",
+   "status": "58.7 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "UTA",
     "city": "Utah",
@@ -1673,12 +1708,10 @@
    "books": {
     "draftkings": {
      "home": 0.2596,
-     "away": 0.7404,
-     "ml_home": 270,
-     "ml_away": -336,
-     "updated": "2027-01-02T02:05:30Z"
+     "away": 0.7404
     }
-   }
+   },
+   "pregame": true
   }
  ]
 }
