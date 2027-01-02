@@ -230,3 +230,4 @@ date,run_at,game_id,home,away,p_model,p_draftkings,p_fanduel,p_betmgm,p_williamh
 2027-01-01,2027-01-01 15:37,401910238,MIL,PHI,0.252,0.188,,,,ensemble
 2027-01-01,2027-01-01 15:37,401910239,HOU,DAL,0.755,0.8424,,,,ensemble
 2027-01-01,2027-01-01 15:37,401910240,UTA,BOS,0.2009,0.2808,,,,ensemble
+2027-01-01,2027-01-01 21:05,401910240,UTA,BOS,0.2009,0.2596,,,,ensemble

@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "updated": "2027-01-01 15:37 EST",
+ "updated": "2027-01-01 21:05 EST",
  "season": "2026-27",
  "games_played": 506,
  "books": {
@@ -10,12 +10,12 @@
   "hustle": true,
   "matchup": true,
   "nba_age_hours": {
-   "nba_hustle_2026-27": 22.7,
-   "nba_matchup_2026-27": 22.7
+   "nba_hustle_2026-27": 28.2,
+   "nba_matchup_2026-27": 28.2
   },
   "nba_games_behind": 10
  },
- "odds_remaining": "497",
+ "odds_remaining": "496",
  "record": {
   "games": 506,
   "through": "2026-12-31",
@@ -35,8 +35,8 @@
    "arena": "Capital One Arena",
    "city": "Washington",
    "label": "",
-   "status": "1/1 - 5:00 PM EST",
-   "state": "pre",
+   "status": "Final",
+   "state": "post",
    "home": {
     "abbr": "WAS",
     "city": "Washington",
@@ -67,7 +67,7 @@
       "pos": "C",
       "rating": 0.7,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Trae Young",
@@ -93,13 +93,6 @@
     ],
     "bench": [
      {
-      "name": "Will Riley",
-      "pos": "G",
-      "rating": -2.72,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Bub Carrington",
       "pos": "G",
       "rating": -3.12,
@@ -123,6 +116,13 @@
     ],
     "injuries": [
      {
+      "name": "Will Riley",
+      "status": "Out",
+      "detail": "Riley (head) is listed as out for Friday's game against the Spurs.",
+      "rating": -2.72,
+      "rated": true
+     },
+     {
       "name": "Draymond Green",
       "status": "Out",
       "detail": "The Wizards will allow Green to remain away from the team while both sides navigate a potential trade, Shams Charania of ESPN reports.",
@@ -141,20 +141,6 @@
       "status": "Out",
       "detail": "Porzingis and the Wizards are working on and expected to finalize a contract buyout in the coming days, per Shams Charania of ESPN.",
       "rating": 3.89,
-      "rated": true
-     },
-     {
-      "name": "Will Riley",
-      "status": "Day-To-Day",
-      "detail": "Riley (head) is listed as questionable for Friday's game against the Spurs.",
-      "rating": -2.72,
-      "rated": true
-     },
-     {
-      "name": "Alex Sarr",
-      "status": "Day-To-Day",
-      "detail": "Sarr (thumb) is listed as questionable for Friday's game against the Spurs.",
-      "rating": 0.7,
       "rated": true
      },
      {
@@ -311,22 +297,20 @@
     "HB2B": 0.0,
     "Elo Diff G": -425.39,
     "Starters Mean rtg Diff": -4.45,
-    "Bench Mean rtg Diff": -2.143,
-    "Bench Std Diff": -0.913,
+    "Bench Mean rtg Diff": -1.995,
+    "Bench Std Diff": -0.848,
     "Starters Std Diff": -2.177
    },
    "parts": {
-    "margin": -12.87
+    "margin": -12.72
    },
    "books": {
     "draftkings": {
      "home": 0.1907,
-     "away": 0.8093,
-     "ml_home": 404,
-     "ml_away": -534,
-     "updated": "2027-01-01T20:37:41Z"
+     "away": 0.8093
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910236",
@@ -334,8 +318,8 @@
    "arena": "Little Caesars Arena",
    "city": "Detroit",
    "label": "",
-   "status": "1/1 - 7:30 PM EST",
-   "state": "pre",
+   "status": "8:14 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "DET",
     "city": "Detroit",
@@ -627,12 +611,10 @@
    "books": {
     "draftkings": {
      "home": 0.6924,
-     "away": 0.3076,
-     "ml_home": -259,
-     "ml_away": 212,
-     "updated": "2027-01-01T20:37:41Z"
+     "away": 0.3076
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910237",
@@ -640,8 +622,8 @@
    "arena": "Scotiabank Arena",
    "city": "Toronto",
    "label": "",
-   "status": "1/1 - 7:30 PM EST",
-   "state": "pre",
+   "status": "5:42 - 3rd",
+   "state": "in",
    "home": {
     "abbr": "TOR",
     "city": "Toronto",
@@ -675,13 +657,6 @@
       "questionable": false
      },
      {
-      "name": "Jakob Poeltl",
-      "pos": "C",
-      "rating": -0.24,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Jamal Shead",
       "pos": "G",
       "rating": -1.41,
@@ -694,22 +669,22 @@
       "rating": -0.61,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Allen Graves",
       "pos": "F",
       "rating": -1.63,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Immanuel Quickley",
       "pos": "G",
       "rating": 2.89,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Alijah Martin",
@@ -736,16 +711,9 @@
     "injuries": [
      {
       "name": "Jakob Poeltl",
-      "status": "Day-To-Day",
-      "detail": "Poeltl (rib) is listed as questionable for Friday's game against the Clippers.",
+      "status": "Out",
+      "detail": "Poeltl (rib) is out for Friday's game against the Clippers, Michael Grange of Sportsnet.ca reports.",
       "rating": -0.24,
-      "rated": true
-     },
-     {
-      "name": "Immanuel Quickley",
-      "status": "Day-To-Day",
-      "detail": "Quickley (finger) is questionable for Friday's game against the Clippers, Michael Grange of Sportsnet.ca reports.",
-      "rating": 2.89,
       "rated": true
      },
      {
@@ -901,23 +869,21 @@
     "AB2B": 1.0,
     "HB2B": 0.0,
     "Elo Diff G": 142.31,
-    "Starters Mean rtg Diff": 0.892,
-    "Bench Mean rtg Diff": 0.94,
-    "Bench Std Diff": 1.409,
-    "Starters Std Diff": -0.323
+    "Starters Mean rtg Diff": 0.614,
+    "Bench Mean rtg Diff": 1.039,
+    "Bench Std Diff": 1.65,
+    "Starters Std Diff": -0.25
    },
    "parts": {
-    "margin": 8.42
+    "margin": 7.84
    },
    "books": {
     "draftkings": {
      "home": 0.7611,
-     "away": 0.2389,
-     "ml_home": -382,
-     "ml_away": 302,
-     "updated": "2027-01-01T20:37:41Z"
+     "away": 0.2389
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910238",
@@ -925,8 +891,8 @@
    "arena": "Fiserv Forum",
    "city": "Milwaukee",
    "label": "",
-   "status": "1/1 - 8:00 PM EST",
-   "state": "pre",
+   "status": "44.8 - 2nd",
+   "state": "in",
    "home": {
     "abbr": "MIL",
     "city": "Milwaukee",
@@ -990,13 +956,6 @@
       "questionable": false
      },
      {
-      "name": "Ryan Rollins",
-      "pos": "G",
-      "rating": -0.7,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Nate Ament",
       "pos": "F",
       "rating": -4.51,
@@ -1028,8 +987,8 @@
     "injuries": [
      {
       "name": "Ryan Rollins",
-      "status": "Day-To-Day",
-      "detail": "Rollins (lumbar spine spasm) is questionable for Friday's game against the 76ers.",
+      "status": "Out",
+      "detail": "Rollins (lumbar spine spasm) is out for Friday's game against Philadelphia.",
       "rating": -0.7,
       "rated": true
      },
@@ -1103,34 +1062,20 @@
       "questionable": false
      },
      {
-      "name": "VJ Edgecombe",
-      "pos": "G",
-      "rating": 1.12,
-      "rated": true,
-      "questionable": true
-     }
-    ],
-    "bench": [
-     {
       "name": "Anfernee Simons",
       "pos": "G",
       "rating": -1.99,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Dean Wade",
       "pos": "F",
       "rating": -0.11,
       "rated": true,
       "questionable": false
-     },
-     {
-      "name": "Kentavious Caldwell-Pope",
-      "pos": "G",
-      "rating": -2.99,
-      "rated": true,
-      "questionable": true
      },
      {
       "name": "Jabari Walker",
@@ -1143,15 +1088,15 @@
     "injuries": [
      {
       "name": "Kentavious Caldwell-Pope",
-      "status": "Day-To-Day",
-      "detail": "Caldwell-Pope (toe) is listed as questionable for Friday's game against the Bucks.",
+      "status": "Out",
+      "detail": "Caldwell-Pope (toe) is out for Friday's game versus the Bucks, Adam Aaronson of PhillyVoice.com reports.",
       "rating": -2.99,
       "rated": true
      },
      {
       "name": "VJ Edgecombe",
-      "status": "Day-To-Day",
-      "detail": "Edgecombe (lumbar spine contusion) is questionable for Friday's game in Milwaukee, Austin Krell of Vertical 76 reports.",
+      "status": "Out",
+      "detail": "Edgecombe (back) is listed as out for Friday's game in Milwaukee.",
       "rating": 1.12,
       "rated": true
      },
@@ -1172,23 +1117,21 @@
     "AB2B": 0.0,
     "HB2B": 1.0,
     "Elo Diff G": -262.97,
-    "Starters Mean rtg Diff": -2.144,
-    "Bench Mean rtg Diff": -0.867,
-    "Bench Std Diff": 0.598,
-    "Starters Std Diff": -0.605
+    "Starters Mean rtg Diff": -1.522,
+    "Bench Mean rtg Diff": -1.981,
+    "Bench Std Diff": 0.6,
+    "Starters Std Diff": -0.831
    },
    "parts": {
-    "margin": -8.1
+    "margin": -7.52
    },
    "books": {
     "draftkings": {
      "home": 0.188,
-     "away": 0.812,
-     "ml_home": 411,
-     "ml_away": -545,
-     "updated": "2027-01-01T20:37:41Z"
+     "away": 0.812
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910239",
@@ -1196,8 +1139,8 @@
    "arena": "Toyota Center (Houston)",
    "city": "Houston",
    "label": "",
-   "status": "1/1 - 8:30 PM EST",
-   "state": "pre",
+   "status": "1:21 - 1st",
+   "state": "in",
    "home": {
     "abbr": "HOU",
     "city": "Houston",
@@ -1231,13 +1174,6 @@
       "questionable": false
      },
      {
-      "name": "Marcus Smart",
-      "pos": "G",
-      "rating": -1.32,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Amen Thompson",
       "pos": "G",
       "rating": 2.95,
@@ -1250,16 +1186,16 @@
       "rating": 3.34,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Kevin Durant",
       "pos": "F",
       "rating": 3.16,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Fred VanVleet",
       "pos": "G",
@@ -1272,7 +1208,7 @@
       "pos": "F",
       "rating": 0.98,
       "rated": true,
-      "questionable": true
+      "questionable": false
      },
      {
       "name": "Bogdan Bogdanovic",
@@ -1306,16 +1242,9 @@
     "injuries": [
      {
       "name": "Marcus Smart",
-      "status": "Day-To-Day",
-      "detail": "Smart is questionable for Friday's game against the Mavericks due to an illness.",
+      "status": "Out",
+      "detail": "Smart (illness) has been ruled out for Friday's game against the Mavericks, per Michael C. Wright of ESPN.com.",
       "rating": -1.32,
-      "rated": true
-     },
-     {
-      "name": "Tari Eason",
-      "status": "Day-To-Day",
-      "detail": "Eason (thigh) is listed as questionable for Friday's game against the Rockets.",
-      "rating": 0.98,
       "rated": true
      },
      {
@@ -1346,20 +1275,6 @@
     },
     "starters": [
      {
-      "name": "Caleb Martin",
-      "pos": "F",
-      "rating": -1.47,
-      "rated": true,
-      "questionable": true
-     },
-     {
-      "name": "Daniel Gafford",
-      "pos": "F",
-      "rating": 1.32,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Morez Johnson Jr.",
       "pos": "F",
       "rating": -3.33,
@@ -1367,21 +1282,12 @@
       "questionable": false
      },
      {
-      "name": "Cooper Flagg",
-      "pos": "F",
-      "rating": 5.69,
-      "rated": true,
-      "questionable": true
-     },
-     {
       "name": "Zaccharie Risacher",
       "pos": "F",
       "rating": -1.3,
       "rated": true,
       "questionable": false
-     }
-    ],
-    "bench": [
+     },
      {
       "name": "Santi Aldama",
       "pos": "F",
@@ -1402,7 +1308,9 @@
       "rating": -0.25,
       "rated": true,
       "questionable": false
-     },
+     }
+    ],
+    "bench": [
      {
       "name": "Walter Clayton Jr.",
       "pos": "G",
@@ -1420,31 +1328,31 @@
     ],
     "injuries": [
      {
-      "name": "Tobi Lawal",
-      "status": "Out",
-      "detail": "Lawal (ankle) has been ruled out for Friday's game against the Rockets.",
-      "rating": -3.53,
-      "rated": true
-     },
-     {
-      "name": "Cooper Flagg",
-      "status": "Day-To-Day",
-      "detail": "Flagg (arm) is listed as doubtful for Friday's game against the Rockets.",
-      "rating": 5.69,
-      "rated": true
-     },
-     {
       "name": "Caleb Martin",
-      "status": "Day-To-Day",
-      "detail": "Martin (left ankle contusion) is doubtful for Friday's game against the Rockets.",
+      "status": "Out",
+      "detail": "Martin (ankle) has been ruled out for Friday's game against Houston.",
       "rating": -1.47,
       "rated": true
      },
      {
       "name": "Daniel Gafford",
-      "status": "Day-To-Day",
-      "detail": "Gafford (left knee sprain) is doubtful for Friday's game against the Rockets.",
+      "status": "Out",
+      "detail": "Gafford (knee) is listed as out for Friday's game against the Rockets.",
       "rating": 1.32,
+      "rated": true
+     },
+     {
+      "name": "Cooper Flagg",
+      "status": "Out",
+      "detail": "Flagg (arm) won't play in Friday's game against Houston.",
+      "rating": 5.69,
+      "rated": true
+     },
+     {
+      "name": "Tobi Lawal",
+      "status": "Out",
+      "detail": "Lawal (ankle) has been ruled out for Friday's game against the Rockets.",
+      "rating": -3.53,
       "rated": true
      },
      {
@@ -1485,23 +1393,21 @@
     "AB2B": 0.0,
     "HB2B": 0.0,
     "Elo Diff G": 24.58,
-    "Starters Mean rtg Diff": 2.066,
-    "Bench Mean rtg Diff": 0.708,
-    "Bench Std Diff": 0.806,
-    "Starters Std Diff": -0.696
+    "Starters Mean rtg Diff": 4.278,
+    "Bench Mean rtg Diff": 1.678,
+    "Bench Std Diff": 0.852,
+    "Starters Std Diff": 0.336
    },
    "parts": {
-    "margin": 8.17
+    "margin": 14.52
    },
    "books": {
     "draftkings": {
      "home": 0.8424,
-     "away": 0.1576,
-     "ml_home": -710,
-     "ml_away": 510,
-     "updated": "2027-01-01T20:37:41Z"
+     "away": 0.1576
     }
-   }
+   },
+   "pregame": true
   },
   {
    "game_id": "401910240",
@@ -1766,11 +1672,11 @@
    },
    "books": {
     "draftkings": {
-     "home": 0.2808,
-     "away": 0.7192,
-     "ml_home": 242,
-     "ml_away": -298,
-     "updated": "2027-01-01T20:37:41Z"
+     "home": 0.2596,
+     "away": 0.7404,
+     "ml_home": 270,
+     "ml_away": -336,
+     "updated": "2027-01-02T02:05:30Z"
     }
    }
   }
